@@ -7,9 +7,11 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Yuba County c
 ## Where the data comes from
 
 The precinct map is the Statewide Database's for the June 2026 primary, made from the precinct information the county
-sends the Statewide Database. The county publishes its consolidated precincts, which group several registration
-precincts for an election, but not the registration precincts themselves. The addresses are the county's public address
-points. A registration precinct layer would let the lookup use the county's own lines.
+sends the Statewide Database. The Statewide Database serves redistricting, which is based on Census population, so its
+lines are fit to Census blocks and can differ from the county's own along precinct edges. The county publishes its
+consolidated precincts, which group several registration precincts for an election, but not the registration precincts
+themselves. The addresses are the county's public address points. A registration precinct layer would let the lookup use
+the county's own lines.
 
 - SWDB: [`mprec_115_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c115/mprec_115_p26_v01.geojson.zip)
 - GIS: https://gis.yuba.org, https://services5.arcgis.com

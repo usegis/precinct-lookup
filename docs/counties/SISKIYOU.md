@@ -7,11 +7,12 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Siskiyou Coun
 ## Where the data comes from
 
 The precinct map is the Statewide Database's for the June 2026 primary, made from the precinct information the county
-sends the Statewide Database. The county's own Election Precincts 2022 layer has the June 2022 lines: it shows Dunsmuir
-and Weed each as one area with no precinct number, where the 2026 map has 2102 and 3111, and it has three precincts the
-2026 map doesn't, 1028 (Panther Meadows), 1030 (Edgewood 1) and 3028 (Haystack), which hold almost no addresses. The
-addresses are the county's public address points. If the county's layer is updated after each redraw, the lookup can use
-the county's own map.
+sends the Statewide Database. The Statewide Database serves redistricting, which is based on Census population, so its
+lines are fit to Census blocks and can differ from the county's own along precinct edges. The county's own Election
+Precincts 2022 layer has the June 2022 lines: it shows Dunsmuir and Weed each as one area with no precinct number, where
+the 2026 map has 2102 and 3111, and it has three precincts the 2026 map doesn't, 1028 (Panther Meadows), 1030 (Edgewood
+1) and 3028 (Haystack), which hold almost no addresses. The addresses are the county's public address points. If the
+county's layer is updated after each redraw, the lookup can use the county's own map.
 
 - SWDB: [`mprec_093_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c093/mprec_093_p26_v01.geojson.zip)
 - GIS: https://services3.arcgis.com (siskiyou)

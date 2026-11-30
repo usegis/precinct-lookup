@@ -7,9 +7,11 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Lassen County
 ## Where the data comes from
 
 The precinct map is the Statewide Database's for the June 2026 primary, made from the precinct information the county
-sends the Statewide Database. Lassen publishes no addresses, so the lookup reads Census address ranges, filled in from
-the county's rural house numbers, which follow map coordinates. Checked against a parcel vendor's copy, that's about 79%
-right. Address points, parcels with site addresses, or the street data extract would raise that to nearly 100%.
+sends the Statewide Database. The Statewide Database serves redistricting, which is based on Census population, so its
+lines are fit to Census blocks and can differ from the county's own along precinct edges. Lassen publishes no addresses,
+so the lookup reads Census address ranges, filled in from the county's rural house numbers, which follow map
+coordinates. Checked against a parcel vendor's copy, that's about 79% right. Address points, parcels with site
+addresses, or the street data extract would raise that to nearly 100%.
 
 - SWDB: [`mprec_035_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c035/mprec_035_p26_v01.geojson.zip)
 - GIS: ArcGIS Online (lassencogis), nothing public for precincts or addresses

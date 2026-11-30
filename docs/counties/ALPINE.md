@@ -7,9 +7,10 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Alpine County
 ## Where the data comes from
 
 The precinct map is the Statewide Database's for the June 2026 primary, made from the precinct information the county
-sends the Statewide Database, since the county doesn't publish its own. The addresses are site addresses on the county's
-public parcel layer, each parcel's middle standing in for the home. A precinct layer next to the parcels would let the
-lookup use the county's own lines.
+sends the Statewide Database, since the county doesn't publish its own. The Statewide Database serves redistricting,
+which is based on Census population, so its lines are fit to Census blocks and can differ from the county's own along
+precinct edges. The addresses are site addresses on the county's public parcel layer, each parcel's middle standing in
+for the home. A precinct layer next to the parcels would let the lookup use the county's own lines.
 
 - SWDB: [`mprec_003_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c003/mprec_003_p26_v01.geojson.zip)
 - GIS: https://services1.arcgis.com (AlpineCounty)

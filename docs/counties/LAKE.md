@@ -6,10 +6,11 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Lake County c
 
 ## Where the data comes from
 
-The precinct map is the Statewide Database's for the November 2024 general. The county's 2025 precinct layer names each
-precinct but doesn't number it, so its lines can't be matched to registration precincts. The addresses are site
-addresses on the county's public parcel layer, with its road layer filling in. Numbers on the county's precinct layer
-would let the lookup use the county's own lines.
+The precinct map is the Statewide Database's for the November 2024 general. The Statewide Database serves redistricting,
+which is based on Census population, so its lines are fit to Census blocks and can differ from the county's own along
+precinct edges. The county's 2025 precinct layer names each precinct but doesn't number it, so its lines can't be
+matched to registration precincts. The addresses are site addresses on the county's public parcel layer, with its road
+layer filling in. Numbers on the county's precinct layer would let the lookup use the county's own lines.
 
 - SWDB: [`mprec_033_g24_v01.geojson.zip`](https://statewidedatabase.org/pub/data/G24/c033/mprec_033_g24_v01.geojson.zip)
 - GIS: https://gis.lakecountyca.gov
