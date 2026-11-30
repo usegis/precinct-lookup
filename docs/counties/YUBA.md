@@ -2,10 +2,26 @@
 
 [All counties](../GIS_DATA.md)
 
-The 77 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Yuba County comes from, and each precinct it draws.
 
-**Precinct map:** [a June 2026 snapshot from the Statewide Database](https://statewidedatabase.org/).
+## Where the data comes from
+
+The precinct map is the Statewide Database's for the June 2026 primary, made from the precinct information the county
+sends the Statewide Database. The county publishes its consolidated precincts, which group several registration
+precincts for an election, but not the registration precincts themselves. The addresses are the county's public address
+points. A registration precinct layer would let the lookup use the county's own lines.
+
+- SWDB: [`mprec_115_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c115/mprec_115_p26_v01.geojson.zip)
+- GIS: https://gis.yuba.org, https://services5.arcgis.com
+- Shapes: [`services5.arcgis.com ConsolidatedVotingPrecinct_082026 0`](https://services5.arcgis.com/THtdW72WxYCCmIVL/arcgis/rest/services/ConsolidatedVotingPrecinct_082026/FeatureServer/0) (consolidated precincts only)
+- Shapes: [`gis.yuba.org Public_MapService_MIL1`](https://gis.yuba.org/arcgis/rest/services/Public_MapService_MIL1/MapServer) (`Precinct` layer, not current)
+- Address: [`gis.yuba.org Addressing/Addressing_public 0`](https://gis.yuba.org/arcgis/rest/services/Addressing/Addressing_public/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (33,838 of 33,839); on SWDB's map
+
+## Precincts
+
+The 77 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

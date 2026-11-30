@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 411 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for San Luis Obispo County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by San Luis Obispo County](https://gis.slocounty.ca.gov/arcgis/rest/services/Public/opendata/MapServer/94).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://gis.slocounty.ca.gov
+- Shapes: [`Public/opendata 94`](https://gis.slocounty.ca.gov/arcgis/rest/services/Public/opendata/MapServer/94) (no date)
+- Address: [`Public/opendata 0`](https://gis.slocounty.ca.gov/arcgis/rest/services/Public/opendata/MapServer/0)
+- Lookup: 99.9% of the county's address points (110,756 of 110,762)
+
+## Precincts
+
+The 411 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

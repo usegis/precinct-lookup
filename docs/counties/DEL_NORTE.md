@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 19 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Del Norte County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Del Norte County, last edited May 2022](https://services3.arcgis.com/IkUDY1vRIUWiVvcz/arcgis/rest/services/Precincts2021/FeatureServer/0).
+## Where the data comes from
+
+Both come from the county's public layers: its precinct layer, with the same precincts as the Statewide Database's June
+2026 map, and its parcels with site addresses, each parcel's middle standing in for the home.
+
+- GIS: https://services3.arcgis.com
+- Shapes: [`Precincts2021 0`](https://services3.arcgis.com/IkUDY1vRIUWiVvcz/arcgis/rest/services/Precincts2021/FeatureServer/0) (5/22)
+- Parcel: [`Parcels_20241125 0`](https://services3.arcgis.com/IkUDY1vRIUWiVvcz/arcgis/rest/services/Parcels_20241125/FeatureServer/0)
+- Lookup: 99.9% of the county's parcel addresses (all 12,511)
+
+## Precincts
+
+The 19 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 2,032 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Orange County comes from, and each precinct it draws.
 
-**Precinct map:** [an August 2026 snapshot published by Orange County](https://ocvote.gov/maps).
+## Where the data comes from
+
+The precinct map is the Registrar's download, August 2026, saved by hand each election. The addresses are the Sheriff's
+public address points. A precinct layer would keep the lookup current without a new download.
+
+- GIS: https://www.ocgis.com, https://services7.arcgis.com (the Sheriff)
+- Shapes: [`OC_Precinct_2026_GE.zip`](https://ocvote.gov/bin/maps/shapefiles/zip/Precincts_KMZ/OC_Precinct_2026_GE.zip) (8/26)
+- Address: [`services7.arcgis.com OC_Addresses_20260811 0`](https://services7.arcgis.com/vhU7TaevMOAtV9Qd/arcgis/rest/services/OC_Addresses_20260811/FeatureServer/0)
+- Lookup: 99.9% of the Sheriff's address points (851,303 of 851,402)
+
+## Precincts
+
+The 2,032 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

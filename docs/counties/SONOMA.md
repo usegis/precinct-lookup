@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 1,416 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Sonoma County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Sonoma County](https://socogis.sonomacounty.ca.gov/map/rest/services/rovpublic/Precincts/FeatureServer/0).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://socogis.sonomacounty.ca.gov
+- Shapes: [`rovpublic/Precincts 0`](https://socogis.sonomacounty.ca.gov/map/rest/services/rovpublic/Precincts/FeatureServer/0) (no date)
+- Address: [`BASEPublic/Addresses_Public 0`](https://socogis.sonomacounty.ca.gov/map/rest/services/BASEPublic/Addresses_Public/MapServer/0)
+- Lookup: 99.9% of the county's address points (194,027 of 194,035)
+
+## Precincts
+
+The 1,416 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

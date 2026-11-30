@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 175 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Plumas County comes from, and each precinct it draws.
 
-**Precinct map:** a February 2026 snapshot provided by Plumas County.
+## Where the data comes from
+
+The precinct map is a file from the county, February 2026, which the lookup uses but doesn't post. The addresses are the
+county's free address point download, July 2026. A precinct layer would keep the lookup current after each redraw
+without a new file.
+
+- Shapes: a file from the county (GIS Coordinator), February 2026; used to build the lookup, not posted
+- Form: [`plumascounty.us Plumas-County-Data-Use-Agreement-2017`](https://www.plumascounty.us/DocumentCenter/View/10339/Plumas-County-Data-Use-Agreement-2017) (data release form)
+- Address: [`plumascounty.us View/8506`](https://plumascounty.us/DocumentCenter/View/8506) (`Address_Points_7_14_26.kml`, 7/26)
+- Lookup: 99.4% of the county's address points (25,228 of 25,374)
+
+## Precincts
+
+The 175 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

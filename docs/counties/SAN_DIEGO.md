@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 7,252 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for San Diego County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by San Diego County, last edited August 2026](https://geo.sandag.org/server/rest/services/Hosted/Voter_Home_Precinct_2026_08_03/FeatureServer/0).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://geo.sandag.org
+- Shapes: [`Hosted/Voter_Home_Precinct_2026_08_03 0`](https://geo.sandag.org/server/rest/services/Hosted/Voter_Home_Precinct_2026_08_03/FeatureServer/0) (8/26)
+- Address: [`Hosted/Address_Points 0`](https://geo.sandag.org/server/rest/services/Hosted/Address_Points/FeatureServer/0)
+- Lookup: 99.9% of the county's address points with a zipcode
+
+## Precincts
+
+The 7,252 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

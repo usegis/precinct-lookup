@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 107 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Amador County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Amador County, last edited December 2024](https://services9.arcgis.com/Z65sx307Hunxj6eq/arcgis/rest/services/Elections/FeatureServer/3).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://services9.arcgis.com
+- Shapes: [`Elections 3`](https://services9.arcgis.com/Z65sx307Hunxj6eq/arcgis/rest/services/Elections/FeatureServer/3) (6/24)
+- Address: [`Address_Points 0`](https://services9.arcgis.com/Z65sx307Hunxj6eq/arcgis/rest/services/Address_Points/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (19,333 of 19,346)
+
+## Precincts
+
+The 107 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

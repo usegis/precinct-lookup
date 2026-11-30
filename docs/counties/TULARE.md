@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 2,098 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Tulare County comes from, and each precinct it draws.
 
-**Precinct map:** an October 2026 snapshot provided by Tulare County.
+## Where the data comes from
+
+The precinct map is a file from the county, October 2026, from a records request, which the lookup uses but doesn't
+post. The addresses are the county's public address points.
+
+- GIS: https://services2.arcgis.com (TulareCounty)
+- Shapes: a file from the county, October 2026; used to build the lookup, not posted
+- Form: [`countyoftulareca.nextrequest.com requests/new`](https://countyoftulareca.nextrequest.com/requests/new) (online records request; [26-1288](https://countyoftulareca.nextrequest.com/requests/26-1288) brought the map)
+- Address: [`SiteStructureAddressPoints 0`](https://services2.arcgis.com/bYBANhmQGwSSLC0l/ArcGIS/rest/services/SiteStructureAddressPoints/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (144,567 of 144,587)
+
+## Precincts
+
+The 2,098 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

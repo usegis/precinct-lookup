@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 1,790 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Alameda County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Alameda County, last edited October 2026](https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/ArcGIS/rest/services/Voter_Precincts/FeatureServer/0).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://services5.arcgis.com
+- Shapes: [`Voter_Precincts 0`](https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/ArcGIS/rest/services/Voter_Precincts/FeatureServer/0) (10/26)
+- Address: [`Address_Points 0`](https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/ArcGIS/rest/services/Address_Points/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (469,602 of 469,631)
+
+## Precincts
+
+The 1,790 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

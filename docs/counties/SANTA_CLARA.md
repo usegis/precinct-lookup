@@ -2,10 +2,26 @@
 
 [All counties](../GIS_DATA.md)
 
-The 2,515 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Santa Clara County comes from, and each precinct it draws.
 
-**Precinct map:** a November 2026 snapshot provided by Santa Clara County.
+## Where the data comes from
+
+The precinct map is a file from the county, November 2026, which the lookup uses but doesn't post. The addresses are the
+county's public address points, from 2020, with FY2026 parcels filling in homes built since. Current address points
+would cover new homes directly.
+
+- GIS: https://maps.santaclaracounty.gov
+- Shapes: a file from the county, November 2026; used to build the lookup, not posted
+- Form: [`vote.santaclaracounty.gov precinct-data-and-gis-maps`](https://vote.santaclaracounty.gov/precinct-data-and-gis-maps) (Option 2)
+- Address: [`opendata/SCCGISHUB 8`](https://maps.santaclaracounty.gov/server/rest/services/opendata/SCCGISHUB/MapServer/8) (2020)
+- Parcel: [`data.sccgov.org Parcels`](https://data.sccgov.org/Government/Parcels/ubcd-cewv/about_data) (filling in)
+- Form: [`gis.santaclaracounty.gov request-gis-map-data`](https://gis.santaclaracounty.gov/access-countywide-gis-map-data/request-gis-map-data) (current address points)
+- Lookup: 99.9% of the county's 2020 address points and FY2026 parcel addresses (468,260 of 468,455)
+
+## Precincts
+
+The 2,515 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

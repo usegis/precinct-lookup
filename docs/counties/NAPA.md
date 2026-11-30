@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 213 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Napa County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Napa County](https://gis.napacounty.gov/arcgis/rest/services/Hosted/Precincts_2022/FeatureServer/8).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://gis.napacounty.gov, https://services1.arcgis.com (napacounty)
+- Shapes: [`gis.napacounty.gov Hosted/Precincts_2022 8`](https://gis.napacounty.gov/arcgis/rest/services/Hosted/Precincts_2022/FeatureServer/8) (11/26)
+- Address: [`services1.arcgis.com Addresses_Public 0`](https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Addresses_Public/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (53,520 of 53,529)
+
+## Precincts
+
+The 213 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

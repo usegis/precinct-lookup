@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 420 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Yolo County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Yolo County](https://gis.yolocounty.gov/ext/rest/services/Public/Elections___Public/FeatureServer/3).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://gis.yolocounty.gov
+- Shapes: [`Public/Elections___Public 3`](https://gis.yolocounty.gov/ext/rest/services/Public/Elections___Public/FeatureServer/3) (8/26)
+- Form: [`Request for Street Data Extract`](https://ace.yolocounty.gov/DocumentCenter/View/277/Non-Confidential-Data-Request-Form-PDF) ($20)
+- Address: [`Public/Addresses 0`](https://gis.yolocounty.gov/ext/rest/services/Public/Addresses/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (68,021 of 68,034)
+
+## Precincts
+
+The 420 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

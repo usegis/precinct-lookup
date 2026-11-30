@@ -2,10 +2,24 @@
 
 [All counties](../GIS_DATA.md)
 
-The 450 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for El Dorado County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by El Dorado County](https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Precincts/FeatureServer/0).
+## Where the data comes from
+
+The precinct map is the county's public layer. Each address's precinct comes from the street data the county sent,
+November 2026, which the lookup uses but doesn't post; the county's public parcels fill in addresses it doesn't list.
+Every address in the street data comes back in its own precinct.
+
+- GIS: https://services.arcgis.com (ELDORADOCOUNTY)
+- Shapes: [`services.arcgis.com Precincts 0`](https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Precincts/FeatureServer/0) (8/26)
+- Street: a file from the county (Precinct Planning), November 2026; used to build the lookup, not posted
+- Parcel: [`services.arcgis.com Parcels 1`](https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Parcels/FeatureServer/1) (filling in)
+- Lookup: 100%, against the county's own precinct for each address (96,640 of 96,645)
+
+## Precincts
+
+The 450 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

@@ -2,10 +2,24 @@
 
 [All counties](../GIS_DATA.md)
 
-The 60 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Colusa County comes from, and each precinct it draws.
 
-**Precinct map:** a December 2022 snapshot provided by Colusa County.
+## Where the data comes from
+
+The precinct map is a file from the county, December 2022, which the lookup uses but doesn't post. It has the same 65
+precincts as the Statewide Database's June 2026 map. The addresses are site addresses on Public Works' public parcel
+layer, each parcel's middle standing in for the home. A precinct layer next to the parcels would keep the lookup current
+after each redraw without a new file.
+
+- GIS: https://services5.arcgis.com
+- Shapes: a file from the county (Clerk), December 2022; used to build the lookup, not posted
+- Parcel: [`Colusa_County_Tax_Parcels 0`](https://services5.arcgis.com/RHVBVx0fVmUtvfJV/arcgis/rest/services/Colusa_County_Tax_Parcels/FeatureServer/0)
+- Lookup: 99.7% of the county's parcel addresses (7,240 of 7,259)
+
+## Precincts
+
+The 60 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

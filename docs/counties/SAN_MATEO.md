@@ -2,14 +2,28 @@
 
 [All counties](../GIS_DATA.md)
 
-The 1,001 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for San Mateo County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by San Mateo County](https://gis.smcgov.org/maps25/rest/services/ACRE/ACRE_GIS/MapServer/0).
+## Where the data comes from
+
+The precinct map is the county's public layer. Each address's precinct comes from the street data extract the county
+sent, November 2026, which the lookup uses but doesn't post; the county's public address points fill in addresses the
+extract doesn't list, such as businesses. Every address with a voter comes back in its own precinct.
+
+- GIS: https://gis.smcgov.org
+- Shapes: [`ACRE/ACRE_GIS 0`](https://gis.smcgov.org/maps25/rest/services/ACRE/ACRE_GIS/MapServer/0) (no date)
+- Street: a file from the county (Elections, `SGMJ001`), November 2026; used to build the lookup, not posted
+- Address: [`PLANNING/PLN_LAYERS_DMZ 33`](https://gis.smcgov.org/maps25/rest/services/PLANNING/PLN_LAYERS_DMZ/MapServer/33) (filling in)
+- Lookup: 100%, against the county's own precinct for each address with voters (169,255); 99.9% of the county's address points (188,564 of 188,565)
+
+## Precincts
+
+The 1,009 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.
-446,527 of SWDB's 446,554 voters are in a precinct listed here.
+446,554 of SWDB's 446,554 voters are in a precinct listed here.
 
 | No. | Description | Voters |
 | --- | --- | --- |
@@ -18,7 +32,7 @@ highways, streets, lakes).
 | [10003](https://lookup.usegis.org/#41-10003) | Burlingame; Carolan Ave, Rollins Rd | 737 |
 | [10004](https://lookup.usegis.org/#41-10004) | Burlingame; Anza Blvd, Marin Dr | 630 |
 | [10005](https://lookup.usegis.org/#41-10005) | Burlingame; Dwight Rd, Airport Blvd | 731 |
-| [10006](https://lookup.usegis.org/#41-10006) | Burlingame; Humboldt St, Channing Rd | 601 |
+| [10006](https://lookup.usegis.org/#41-10006) | Burlingame; Channing Rd, Victoria Rd | 601 |
 | [10007](https://lookup.usegis.org/#41-10007) | Burlingame; Anita Rd, Bloomfield Rd | 819 |
 | [10008](https://lookup.usegis.org/#41-10008) | Burlingame; Lorton Ave, Primrose Rd | 660 |
 | [10009](https://lookup.usegis.org/#41-10009) | Burlingame; Barroilhet Ave, Chapin Ln | 751 |
@@ -45,6 +59,7 @@ highways, streets, lakes).
 | [10031](https://lookup.usegis.org/#41-10031) | Burlingame; Bernal Ave, Vancouver Ave | 550 |
 | [10032](https://lookup.usegis.org/#41-10032) | Along Newhall Rd | 4 |
 | [10033](https://lookup.usegis.org/#41-10033) | Hillsborough; near Roosevelt Ave | 8 |
+| [10034](https://lookup.usegis.org/#41-10034) | Burlingame; near Jackling Dr | 2 |
 | [10035](https://lookup.usegis.org/#41-10035) | Burlingame; Hoover Ave, Columbus Ave | 286 |
 | [10036](https://lookup.usegis.org/#41-10036) | Burlingame; Morrell Ave, Carolan Ave | 535 |
 | [10037](https://lookup.usegis.org/#41-10037) | Burlingame; Davis Dr, Valdivia Way | 839 |
@@ -122,6 +137,7 @@ highways, streets, lakes).
 | [17004](https://lookup.usegis.org/#41-17004) | Highlands; Lexington Ave, Ticonderoga Dr | 848 |
 | [17005](https://lookup.usegis.org/#41-17005) | Highlands and Baywood Park; Paul Scannel Dr, Polhemus Rd | 4 |
 | [17006](https://lookup.usegis.org/#41-17006) | Baywood Park; Queens Ln, Kings Ln | 269 |
+| [17007](https://lookup.usegis.org/#41-17007) | Highlands; near Bunker Hill Dr | 8 |
 | [17008](https://lookup.usegis.org/#41-17008) | Highlands; Ticonderoga Dr, Ticonderoga Ct | 3 |
 | [17010](https://lookup.usegis.org/#41-17010) | Fairfield Ct | 6 |
 | [17101](https://lookup.usegis.org/#41-17101) | Newton Dr, Adeline Dr, Blackhawk Ln | 289 |
@@ -284,7 +300,7 @@ highways, streets, lakes).
 | [26028](https://lookup.usegis.org/#41-26028) | San Mateo; E 4th Ave, S Fremont St | 768 |
 | [26029](https://lookup.usegis.org/#41-26029) | San Mateo; N Delaware St, Tilton Ave | 663 |
 | [26030](https://lookup.usegis.org/#41-26030) | San Mateo; Indian Ave, E Santa Inez Ave | 672 |
-| [26031](https://lookup.usegis.org/#41-26031) | San Mateo; N Idaho St, Peninsula Ave | 487 |
+| [26031](https://lookup.usegis.org/#41-26031) | San Mateo; N Idaho St, Humboldt St | 487 |
 | [26032](https://lookup.usegis.org/#41-26032) | San Mateo; N Humboldt St, E Poplar Ave | 520 |
 | [26033](https://lookup.usegis.org/#41-26033) | San Mateo and Burlingame; Studio Cir, N Claremont St | 791 |
 | [26034](https://lookup.usegis.org/#41-26034) | San Mateo; N Ellsworth Ave, Ramona St | 667 |
@@ -327,7 +343,7 @@ highways, streets, lakes).
 | [26078](https://lookup.usegis.org/#41-26078) | San Mateo; De Anza Blvd, Canyon Oak Ct | 341 |
 | [26079](https://lookup.usegis.org/#41-26079) | San Mateo; Countryside Dr, Shasta Dr | 510 |
 | [26080](https://lookup.usegis.org/#41-26080) | San Mateo; Laurelwood Dr, Verdun Ave | 650 |
-| [26081](https://lookup.usegis.org/#41-26081) | San Mateo; Fairfax Ave, Virginia Ave | 824 |
+| [26081](https://lookup.usegis.org/#41-26081) | San Mateo; Fairfax Ave, Eaton Rd | 824 |
 | [26082](https://lookup.usegis.org/#41-26082) | San Mateo; N Rochester St, S Quebec St | 583 |
 | [26083](https://lookup.usegis.org/#41-26083) | San Mateo; 19th Ave, Ginnever St | 722 |
 | [26084](https://lookup.usegis.org/#41-26084) | San Mateo and Burlingame; W Ellsworth Ct, E Ellsworth Ct | 464 |
@@ -561,6 +577,7 @@ highways, streets, lakes).
 | [37111](https://lookup.usegis.org/#41-37111) | El Granada; El Granada Blvd, Isabella Rd | 655 |
 | [37112](https://lookup.usegis.org/#41-37112) | El Granada; Ferdinand Ave, Ave del Oro | 697 |
 | [37113](https://lookup.usegis.org/#41-37113) | Harbour Dr, Shelter Cove Dr, Bridgeport Dr | 256 |
+| [37114](https://lookup.usegis.org/#41-37114) | Montara; along Park St | 9 |
 | [37115](https://lookup.usegis.org/#41-37115) | El Granada; Escalona Ave, Navarra Ave | 275 |
 | [37116](https://lookup.usegis.org/#41-37116) | Half Moon Bay and Moss Beach; Johnson Pier | 34 |
 | [37120](https://lookup.usegis.org/#41-37120) | Along Purisima Way | 2 |
@@ -570,7 +587,9 @@ highways, streets, lakes).
 | [37126](https://lookup.usegis.org/#41-37126) | El Granada; California, Capistrano Rd | 2 |
 | [37128](https://lookup.usegis.org/#41-37128) | El Granada; Sonora Ave, Ave Alhambra | 202 |
 | [37129](https://lookup.usegis.org/#41-37129) | El Granada; Highland Ave | 0 |
+| [37130](https://lookup.usegis.org/#41-37130) | El Granada Blvd | 0 |
 | [37131](https://lookup.usegis.org/#41-37131) | Along San Juan Ave | 3 |
+| [37134](https://lookup.usegis.org/#41-37134) | Near El Granada Blvd | 2 |
 | [37135](https://lookup.usegis.org/#41-37135) | Near El Granada Blvd | 0 |
 | [37136](https://lookup.usegis.org/#41-37136) | Moss Beach; along Etheldore St and St Etheldore St | 2 |
 | [37137](https://lookup.usegis.org/#41-37137) | Denniston Creek Rd, Highway 1 | 1 |
@@ -581,6 +600,7 @@ highways, streets, lakes).
 | [37206](https://lookup.usegis.org/#41-37206) | Montara; Sunshine Valley Rd, Date St | 560 |
 | [37207](https://lookup.usegis.org/#41-37207) | Along June Hollow Rd and June Hollow | 3 |
 | [37208](https://lookup.usegis.org/#41-37208) | El Granada and Moss Beach; Princeton Ave, Yale Ave | 64 |
+| [37209](https://lookup.usegis.org/#41-37209) | Moss Beach; W Point St | 0 |
 | [37210](https://lookup.usegis.org/#41-37210) | Moss Beach; Culebra St, Culebra Ln | 371 |
 | [37211](https://lookup.usegis.org/#41-37211) | Moss Beach; Sunshine Valley Rd, Vue de Mar Ave | 125 |
 | [37212](https://lookup.usegis.org/#41-37212) | Irving St, Hill St, Fir St | 21 |
@@ -634,6 +654,7 @@ highways, streets, lakes).
 | [37421](https://lookup.usegis.org/#41-37421) | Langley Hill Rd, Rapley Ranch Rd, Rapley Rd | 30 |
 | [37422](https://lookup.usegis.org/#41-37422) | Near Langley Hill Rd | 1 |
 | [37423](https://lookup.usegis.org/#41-37423) | Rapley Trl | 5 |
+| [37424](https://lookup.usegis.org/#41-37424) | Alpine Rd | 5 |
 | [37430](https://lookup.usegis.org/#41-37430) | Menlo Park; Pep Ring Rd, Rural Ln | 232 |
 | [37431](https://lookup.usegis.org/#41-37431) | Searsville Lake, Lakeshore Dr, Sand Hill Rd | 0 |
 | [37432](https://lookup.usegis.org/#41-37432) | Ansel Ln, Sand Hill Rd, Searsville Lake | 17 |
@@ -995,6 +1016,7 @@ highways, streets, lakes).
 | [57105](https://lookup.usegis.org/#41-57105) | Broadmoor; along Sullivan Ave and 92nd St | 85 |
 | [57106](https://lookup.usegis.org/#41-57106) | Daly City; Reiner St, Albert M Teglia Blvd | 545 |
 | [57107](https://lookup.usegis.org/#41-57107) | Broadmoor; Thornhill Dr, Larchmont Dr | 457 |
+| [57201](https://lookup.usegis.org/#41-57201) | San Bruno | 1 |
 | [57901](https://lookup.usegis.org/#41-57901) | Brisbane; Radio Rd, Guadalupe Canyon Pkwy | 0 |
 | [57904](https://lookup.usegis.org/#41-57904) | Guadalupe Canyon Pkwy, Radio Rd | 0 |
 | [58022](https://lookup.usegis.org/#41-58022) | South San Francisco and Colma; Clay Ave, Longford Dr | 418 |

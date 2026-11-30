@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 192 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for San Benito County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by San Benito County, last edited August 2026](https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/San_Benito_County_Base_Precincts_2026/FeatureServer/2).
+## Where the data comes from
+
+The county publishes every address with its precinct as a public layer, next to its precinct map, so the lookup gives
+the county's own answer for each address.
+
+- GIS: https://services2.arcgis.com (COSB)
+- Shapes: [`San_Benito_County_Base_Precincts_2026 2`](https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/San_Benito_County_Base_Precincts_2026/FeatureServer/2) (6/26)
+- Street: [`ArcOnline_Addresses 0`](https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/ArcOnline_Addresses/FeatureServer/0)
+- Lookup: 99.9%, against the county's own precinct for each address (21,667 of 21,687)
+
+## Precincts
+
+The 192 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

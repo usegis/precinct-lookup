@@ -2,10 +2,26 @@
 
 [All counties](../GIS_DATA.md)
 
-The 81 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Lake County comes from, and each precinct it draws.
 
-**Precinct map:** [a November 2024 snapshot from the Statewide Database](https://statewidedatabase.org/).
+## Where the data comes from
+
+The precinct map is the Statewide Database's for the November 2024 general. The county's 2025 precinct layer names each
+precinct but doesn't number it, so its lines can't be matched to registration precincts. The addresses are site
+addresses on the county's public parcel layer, with its road layer filling in. Numbers on the county's precinct layer
+would let the lookup use the county's own lines.
+
+- SWDB: [`mprec_033_g24_v01.geojson.zip`](https://statewidedatabase.org/pub/data/G24/c033/mprec_033_g24_v01.geojson.zip)
+- GIS: https://gis.lakecountyca.gov
+- Shapes: [`Districts/Districts 1`](https://gis.lakecountyca.gov/server/rest/services/Districts/Districts/MapServer/1) (2025, names only, no numbers)
+- Parcel: [`Parcels 0`](https://gis.lakecountyca.gov/server/rest/services/Parcels/MapServer/0)
+- Roads: [`Elections/Roads 1`](https://gis.lakecountyca.gov/server/rest/services/Elections/Roads/MapServer/1)
+- Lookup: 99.9% of the county's parcel addresses (63,225 of 63,235); on SWDB's map
+
+## Precincts
+
+The 81 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the November 5, 2024 general, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

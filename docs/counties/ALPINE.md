@@ -2,10 +2,26 @@
 
 [All counties](../GIS_DATA.md)
 
-The 5 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Alpine County comes from, and each precinct it draws.
 
-**Precinct map:** [a June 2026 snapshot from the Statewide Database](https://statewidedatabase.org/).
+## Where the data comes from
+
+The precinct map is the Statewide Database's for the June 2026 primary, made from the precinct information the county
+sends the Statewide Database, since the county doesn't publish its own. The addresses are site addresses on the county's
+public parcel layer, each parcel's middle standing in for the home. A precinct layer next to the parcels would let the
+lookup use the county's own lines.
+
+- SWDB: [`mprec_003_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c003/mprec_003_p26_v01.geojson.zip)
+- GIS: https://services1.arcgis.com (AlpineCounty)
+- Shapes: available from the county on request
+- Parcel: [`AlpineCountyParcels_Viewer 0`](https://services1.arcgis.com/9z9tEfqo0TExR9C8/arcgis/rest/services/AlpineCountyParcels_Viewer/FeatureServer/0)
+- Roads: [`CountyStreets911_22_23 1`](https://services1.arcgis.com/9z9tEfqo0TExR9C8/arcgis/rest/services/CountyStreets911_22_23/FeatureServer/1)
+- Lookup: 99.9% of the county's parcel addresses (all 1,299); on SWDB's map
+
+## Precincts
+
+The 5 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

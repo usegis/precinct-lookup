@@ -2,10 +2,29 @@
 
 [All counties](../GIS_DATA.md)
 
-The 1,810 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Kern County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Kern County, last edited September 2026](https://services5.arcgis.com/Y8jwjGUWbRjuqpG5/arcgis/rest/services/Precinct_Boundaries_gdb/FeatureServer/0).
+## Where the data comes from
+
+The precinct map is the county's public layer. Kern has no countywide public address layer, so the addresses are pieced
+together: Bakersfield's address points, parcels from Ridgecrest, Shafter, Delano, Tehachapi and Arvin, and the county's
+road ranges for everything else. About 79% of voters are in precincts with real addresses; road ranges are rougher, so
+the lookup is about 96% right overall. Site addresses on the county's own parcel layer would cover the whole county.
+
+- GIS: https://services5.arcgis.com
+- Shapes: [`Precinct_Boundaries_gdb 0`](https://services5.arcgis.com/Y8jwjGUWbRjuqpG5/arcgis/rest/services/Precinct_Boundaries_gdb/FeatureServer/0) (9/26)
+- Address: [`General/Addresses 0`](https://gis.bakersfieldcity.us/webmaps/rest/services/General/Addresses/MapServer/0) (Bakersfield)
+- Parcel: [`Ridgecrest_Parcels 0`](https://services7.arcgis.com/CIKEHhFZvmGqSSdD/arcgis/rest/services/Ridgecrest_Parcels/FeatureServer/0) (Ridgecrest)
+- Parcel: [`Shafter_Parcels_2026 0`](https://services1.arcgis.com/4usxdjWKL0Lq9x6D/arcgis/rest/services/Shafter_Parcels_2026/FeatureServer/0) (Shafter)
+- Parcel: [`delano_tax_parcels_smartgov_2025 1`](https://services3.arcgis.com/DBTMLM7aNO6MIQcc/arcgis/rest/services/delano_tax_parcels_smartgov_2025/FeatureServer/1) (Delano)
+- Parcel: [`2026FinalParcels 0`](https://services5.arcgis.com/Ocbw5yCqFWsnoj5b/arcgis/rest/services/2026FinalParcels/FeatureServer/0) (Tehachapi, Arvin)
+- Roads: [`Centerline_Roads 0`](https://services5.arcgis.com/Y8jwjGUWbRjuqpG5/arcgis/rest/services/Centerline_Roads/FeatureServer/0)
+- Lookup: ~96%, an estimate: about 79% of voters are in precincts with real addresses (99.98%); the rest have only road ranges, about 72% right in the towns checked before their parcels
+
+## Precincts
+
+The 1,810 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

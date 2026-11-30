@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 23 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Modoc County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Modoc County, last edited October 2025](https://services6.arcgis.com/MIuDOWgDqUpHjCEg/arcgis/rest/services/Voting_Precincts___10_14_25_WFL1/FeatureServer/13).
+## Where the data comes from
+
+The precinct map is the county's public layer. Modoc publishes no addresses, so the lookup reads Census address ranges,
+about 60% right; most of what Census misses is on numbered county roads. Parcels with site addresses, an address layer,
+or the street data extract would raise that to nearly 100%.
+
+- GIS: https://services6.arcgis.com (modocca)
+- Shapes: [`Voting_Precincts___10_14_25_WFL1 13`](https://services6.arcgis.com/MIuDOWgDqUpHjCEg/arcgis/rest/services/Voting_Precincts___10_14_25_WFL1/FeatureServer/13) (10/25)
+- Address: none; Census TIGER address ranges stand in
+- Lookup: ~60%, an estimate: Census ranges only; against a parcel vendor's copy, 59.8% right, missing mostly numbered county roads
+
+## Precincts
+
+The 23 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

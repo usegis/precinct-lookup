@@ -2,10 +2,26 @@
 
 [All counties](../GIS_DATA.md)
 
-The 57 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Lassen County comes from, and each precinct it draws.
 
-**Precinct map:** [a June 2026 snapshot from the Statewide Database](https://statewidedatabase.org/).
+## Where the data comes from
+
+The precinct map is the Statewide Database's for the June 2026 primary, made from the precinct information the county
+sends the Statewide Database. Lassen publishes no addresses, so the lookup reads Census address ranges, filled in from
+the county's rural house numbers, which follow map coordinates. Checked against a parcel vendor's copy, that's about 79%
+right. Address points, parcels with site addresses, or the street data extract would raise that to nearly 100%.
+
+- SWDB: [`mprec_035_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c035/mprec_035_p26_v01.geojson.zip)
+- GIS: ArcGIS Online (lassencogis), nothing public for precincts or addresses
+- Shapes: Not published
+- Form: [`lassencounty.gov Application-for-Voter-Registration-Information-DOCS`](https://www.lassencounty.gov/DocumentCenter/View/1594/Application-for-Voter-Registration-Information-DOCS) (via email, $125)
+- Address: none; Census TIGER address ranges stand in
+- Lookup: ~79%, an estimate: Census ranges, filled in from the county's rural house numbers, which follow UTM coordinates; against a parcel vendor's copy, 79.4% right, 1.6% wrong, the rest unanswered
+
+## Precincts
+
+The 57 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 705 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Merced County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Merced County](https://gis.countyofmerced.com/server/rest/services/Hosted/Precincts_2026/FeatureServer/0).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://gis.countyofmerced.com
+- Shapes: [`Hosted/Precincts_2026 0`](https://gis.countyofmerced.com/server/rest/services/Hosted/Precincts_2026/FeatureServer/0) (no date)
+- Address: [`Site_Address_Points 0`](https://gis.countyofmerced.com/server/rest/services/Site_Address_Points/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (92,188 of 92,208)
+
+## Precincts
+
+The 705 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

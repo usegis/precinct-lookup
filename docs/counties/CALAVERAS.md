@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 29 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Calaveras County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Calaveras County, last edited June 2024](https://gisportal.calaverascounty.gov/server/rest/services/Hosted/ELECTIONS_PRECINCTS_PUBLIC/FeatureServer/2).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://gisportal.calaverascounty.gov
+- Shapes: [`Hosted/ELECTIONS_PRECINCTS_PUBLIC 2`](https://gisportal.calaverascounty.gov/server/rest/services/Hosted/ELECTIONS_PRECINCTS_PUBLIC/FeatureServer/2) (6/24)
+- Address: [`Hosted/ADDRESSING_POINTS_PUBLIC 0`](https://gisportal.calaverascounty.gov/server/rest/services/Hosted/ADDRESSING_POINTS_PUBLIC/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (38,286 of 38,321)
+
+## Precincts
+
+The 29 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

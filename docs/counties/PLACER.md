@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 881 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Placer County comes from, and each precinct it draws.
 
-**Precinct map:** a September 2026 snapshot provided by Placer County.
+## Where the data comes from
+
+The precinct map is a file from the county, September 2026, which the lookup uses but doesn't post; the county's March
+2026 map was a public layer. The addresses are the county's public address points.
+
+- GIS: https://services3.arcgis.com (woolpertinc)
+- Shapes: a file from the county (Elections), September 2026; used to build the lookup, not posted
+- Form: [`MapRequests2023.pdf`](https://placercountyelections.gov/uploads/documents/MapRequests2023.pdf) ($50)
+- Address: [`Placer_County_Address_Points 0`](https://services3.arcgis.com/KkgpUIloCxkczPwY/arcgis/rest/services/Placer_County_Address_Points/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (178,053 of 178,080)
+
+## Precincts
+
+The 881 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

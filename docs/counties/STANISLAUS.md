@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 1,321 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Stanislaus County comes from, and each precinct it draws.
 
-**Precinct map:** a July 2026 snapshot provided by Stanislaus County.
+## Where the data comes from
+
+The precinct map is a file from the county, July 2026, which the lookup uses but doesn't post. The addresses are the
+county's public address points.
+
+- GIS: https://services.arcgis.com (stancounty-gis)
+- Shapes: a file from the county, July 2026; used to build the lookup, not posted
+- Form: [`ApplicationforVoterRegistrationTrustees2026.pdf`](https://resources.finalsite.net/images/v1783435135/pattersonk12caus/ftv5xt3lkrqoyeoq49yw/ApplicationforVoterRegistrationTrustees2026.pdf) (the application, a copy on Patterson's school district site)
+- Address: [`Addresses_AGOL 0`](https://services.arcgis.com/EeYBJFxLdUojipYa/arcgis/rest/services/Addresses_AGOL/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (170,890 of 170,925)
+
+## Precincts
+
+The 1,321 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

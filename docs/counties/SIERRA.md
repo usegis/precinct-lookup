@@ -2,10 +2,24 @@
 
 [All counties](../GIS_DATA.md)
 
-The 19 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Sierra County comes from, and each precinct it draws.
 
-**Precinct map:** a January 2022 snapshot provided by Sierra County.
+## Where the data comes from
+
+The precinct map is a file from the county, January 2022, which the lookup uses but doesn't post; it has the same 19
+precincts as the Statewide Database's June 2026 map. The parcels came from the county too. Their site addresses are a
+surveying firm's copy, the only public one, which could change or go away. Parcel numbers with site addresses from the
+county, or the street data extract, would replace it.
+
+- Shapes: a file from the county (Clerk-Recorder), January 2022; used to build the lookup, not posted
+- Address: [`SierraParcelAd_ExportFeature 1`](https://services2.arcgis.com/2yQutf5QqkjGa5Rs/arcgis/rest/services/SierraParcelAd_ExportFeature/FeatureServer/1) (a surveying firm's copy, 9/25)
+- Parcel: a file from the county (Elections' parcels), January 2022; used to build the lookup, not posted
+- Lookup: 99.5% of the county's parcel addresses (2,500 of 2,512)
+
+## Precincts
+
+The 19 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

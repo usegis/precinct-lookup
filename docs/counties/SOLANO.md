@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 681 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Solano County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Solano County, last edited November 2026](https://services8.arcgis.com/yZMpWjUY470LlO5I/arcgis/rest/services/current_election_precincts/FeatureServer/0).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://services8.arcgis.com (solano-county), https://services2.arcgis.com (DoITGIS)
+- Shapes: [`services8.arcgis.com current_election_precincts 0`](https://services8.arcgis.com/yZMpWjUY470LlO5I/arcgis/rest/services/current_election_precincts/FeatureServer/0) (10/26)
+- Address: [`services2.arcgis.com Address_Points 0`](https://services2.arcgis.com/SCn6czzcqKAFwdGU/arcgis/rest/services/Address_Points/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (153,155 of 153,235)
+
+## Precincts
+
+The 681 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

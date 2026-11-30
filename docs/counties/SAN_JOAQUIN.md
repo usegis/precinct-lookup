@@ -2,10 +2,25 @@
 
 [All counties](../GIS_DATA.md)
 
-The 1,176 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for San Joaquin County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by San Joaquin County, last edited September 2026](https://services2.arcgis.com/GQhSReJEO6f7tsvy/arcgis/rest/services/Precincts_24G_JV/FeatureServer/16).
+## Where the data comes from
+
+The precinct map is the county's public layer. The addresses are pieced together: the District Viewer's address points,
+Public Works' parcels with site addresses, and the county's street ranges. Stockton's 2020 address points, not used to
+build, agree with the lookup on 99.59% of the addresses it answers.
+
+- GIS: https://sjmap.org, https://services2.arcgis.com (sjc-gis)
+- Shapes: [`services2.arcgis.com Precincts_24G_JV 16`](https://services2.arcgis.com/GQhSReJEO6f7tsvy/arcgis/rest/services/Precincts_24G_JV/FeatureServer/16) (9/26)
+- Address: [`sjmap.org Apps/DistrictViewerSvc 1`](https://sjmap.org/server/rest/services/Apps/DistrictViewerSvc/MapServer/1)
+- Parcel: [`sjc-gis hub, parcels item`](https://san-joaquin-county-public-works-sjc-gis.hub.arcgis.com/api/download/v1/items/03f97b03d2614a6b8505dd16962a0922/geojson?layers=0) (filling in)
+- Roads: [`Streets.zip`](https://sjmap.org/gisdata/Streets.zip)
+- Lookup: 99.9% of the county's address points and parcel addresses (254,347 of 254,371); Stockton's 2020 points, not used to build, are an independent check: 99.59% right where answered
+
+## Precincts
+
+The 1,176 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

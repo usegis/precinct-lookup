@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 1,708 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for San Bernardino County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by San Bernardino County, last edited September 2026](https://services.arcgis.com/aA3snZwJfFkVyDuP/ArcGIS/rest/services/ROV_Precincts/FeatureServer/0).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://maps.sbcounty.gov, https://services.arcgis.com (sbcounty)
+- Shapes: [`services.arcgis.com ROV_Precincts 0`](https://services.arcgis.com/aA3snZwJfFkVyDuP/ArcGIS/rest/services/ROV_Precincts/FeatureServer/0) (9/26)
+- Address: [`maps.sbcounty.gov AddressDataManagement/SBC_Site_Addresses 0`](https://maps.sbcounty.gov/gis/rest/services/AddressDataManagement/SBC_Site_Addresses/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (661,791 of 662,000)
+
+## Precincts
+
+The 1,708 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

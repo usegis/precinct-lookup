@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 991 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Contra Costa County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Contra Costa County, last edited July 2026](https://services3.arcgis.com/42Dx6OWonqK9LoEE/arcgis/rest/services/Precinct_Boundary/FeatureServer/0).
+## Where the data comes from
+
+The precinct map is the county's public layer. The addresses are the county's address point download, October 2025; the
+same points are on the county's map server, but behind a sign-in, so the lookup can't read them there.
+
+- GIS: https://gis.cccounty.us, https://services3.arcgis.com
+- Shapes: [`services3.arcgis.com Precinct_Boundary 0`](https://services3.arcgis.com/42Dx6OWonqK9LoEE/arcgis/rest/services/Precinct_Boundary/FeatureServer/0) (7/26)
+- Address: [`CCC_DOIT_AddressData.zip`](https://gis.cccounty.us/Downloads/General%20County%20Data/CCC_DOIT_AddressData.zip) (10/25)
+- Lookup: 99.9% of the county's address points
+
+## Precincts
+
+The 991 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

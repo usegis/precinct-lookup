@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 420 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Mendocino County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Mendocino County, last edited September 2026](https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Voter_Precincts_2026_view/FeatureServer/0).
+## Where the data comes from
+
+The precinct map is the county's public layer. The addresses are address points the county sent, November 2026, which
+the lookup uses but doesn't post. The same points as a public layer would keep the lookup current without a new file.
+
+- GIS: https://services5.arcgis.com (mendocino-county)
+- Shapes: [`Voter_Precincts_2026_view 0`](https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Voter_Precincts_2026_view/FeatureServer/0) (9/26)
+- Address: a file from the county (GIS Coordinator), November 2026; used to build the lookup, not posted
+- Lookup: 99.8% of the county's address points (42,751 of 42,801)
+
+## Precincts
+
+The 420 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

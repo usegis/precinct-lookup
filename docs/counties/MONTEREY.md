@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 457 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Monterey County comes from, and each precinct it draws.
 
-**Precinct map:** [an August 2026 snapshot published by Monterey County](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/).
+## Where the data comes from
+
+Both come from the Elections Department's downloads, August 2026: the precinct shapefile and the street data extract,
+each address with its precinct. So the lookup gives the county's own answer for each address. The files are saved by
+hand each election, since the site turns away scripts.
+
+- Shapes: [`countyofmonterey.gov voter-data-and-gis-shape-files`](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/) (`2026-11-03 Precincts.zip`, 8/26)
+- Street: [`countyofmonterey.gov voter-data-and-gis-shape-files`](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/) (`SGMJ001 Street Data.zip`, 8/26)
+- Lookup: 100%, against the county's own precinct for each address (116,261 of 116,263)
+
+## Precincts
+
+The 457 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

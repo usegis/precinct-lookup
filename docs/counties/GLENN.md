@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 112 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Glenn County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Glenn County, last edited February 2026](https://services3.arcgis.com/GUHJKBhKMcD5JjTe/arcgis/rest/services/Precincts_2_19_26/FeatureServer/0).
+## Where the data comes from
+
+Both come from the county's public layers: its precinct layer and its parcels with site addresses, from November 2023.
+Homes built since then fall back on Census address ranges, so newer parcels would help.
+
+- GIS: https://services3.arcgis.com (countyofglenn)
+- Shapes: [`Precincts_2_19_26 0`](https://services3.arcgis.com/GUHJKBhKMcD5JjTe/arcgis/rest/services/Precincts_2_19_26/FeatureServer/0) (2/26)
+- Parcel: [`Zoning_Finder 0`](https://services3.arcgis.com/GUHJKBhKMcD5JjTe/arcgis/rest/services/Zoning_Finder/FeatureServer/0)
+- Lookup: 99.9% of the county's parcel addresses (9,269 of 9,277)
+
+## Precincts
+
+The 112 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

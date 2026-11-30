@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 26 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Mariposa County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Mariposa County, last edited June 2026](https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Voting_Precincts_2021_public_view/FeatureServer/15).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://services2.arcgis.com (MariposaCounty)
+- Shapes: [`Voting_Precincts_2021_public_view 15`](https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Voting_Precincts_2021_public_view/FeatureServer/15) (9/25)
+- Address: [`Mariposa_County_Current_Site_Addresses_and_Entrance_Points_view 0`](https://services2.arcgis.com/wEula7SYiezXcdRv/arcgis/rest/services/Mariposa_County_Current_Site_Addresses_and_Entrance_Points_view/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (13,008 of 13,020)
+
+## Precincts
+
+The 26 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

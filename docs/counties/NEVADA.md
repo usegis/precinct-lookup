@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 464 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Nevada County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Nevada County, last edited August 2026](https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/Voter_Precincts_PUBLIC/FeatureServer/0).
+## Where the data comes from
+
+Both come from the county's public layers: its precinct layer and its parcels with site addresses, each parcel's middle
+standing in for the home, with its road layer filling in.
+
+- GIS: https://maps.nevadacountyca.gov, https://services1.arcgis.com (nevcounty)
+- Shapes: [`services1.arcgis.com Voter_Precincts_PUBLIC 0`](https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/Voter_Precincts_PUBLIC/FeatureServer/0) (8/26)
+- Parcel: [`maps.nevadacountyca.gov web_public/Open_Data_Layers_Nevada_County 100`](https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County/FeatureServer/100)
+- Roads: [`maps.nevadacountyca.gov web_public/Open_Data_Layers_Nevada_County 1200`](https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County/FeatureServer/1200)
+- Lookup: 99.8% of the county's parcel addresses (61,753)
+
+## Precincts
+
+The 464 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

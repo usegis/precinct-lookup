@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 3,957 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Riverside County comes from, and each precinct it draws.
 
-**Precinct map:** [a June 2026 snapshot published by Riverside County](https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Regular_Precincts_from_Feb_2/FeatureServer/0).
+## Where the data comes from
+
+Both come from the county's public layers: precincts as of February 2026, and its address points. When November's lines
+are in the same layer, the lookup will follow on its own.
+
+- GIS: https://gis.countyofriverside.us, https://services1.arcgis.com (CountyofRiverside)
+- Shapes: [`services1.arcgis.com Regular_Precincts_from_Feb_2 0`](https://services1.arcgis.com/pWmBUdSlVpXStHU6/arcgis/rest/services/Regular_Precincts_from_Feb_2/FeatureServer/0) (6/26)
+- Form: [`Order Form For GIS Data or Maps_2023.pdf`](https://voteinfo.net/sites/g/files/aldnop371/files/2023-09/Order%20Form%20For%20GIS%20Data%20or%20Maps_2023.pdf) (November's map)
+- Address: [`gis.countyofriverside.us OpenData/General 10`](https://gis.countyofriverside.us/arcgis_mapping/rest/services/OpenData/General/MapServer/10)
+- Lookup: 99.9% of the county's address points (757,650 of 757,698)
+
+## Precincts
+
+The 3,957 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

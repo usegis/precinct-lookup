@@ -2,10 +2,25 @@
 
 [All counties](../GIS_DATA.md)
 
-The 335 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Humboldt County comes from, and each precinct it draws.
 
-**Precinct map:** [a June 2026 snapshot from the Statewide Database](https://statewidedatabase.org/).
+## Where the data comes from
+
+The precinct map is the Statewide Database's for the June 2026 primary, made from the precinct information the county
+sends the Statewide Database. The county's own precinct download is the 2017 special election's, so it isn't used. The
+addresses come from the county's parcel and site address downloads. A current precinct download, or a public layer,
+would let the lookup use the county's own lines.
+
+- SWDB: [`mprec_023_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c023/mprec_023_p26_v01.geojson.zip)
+- Shapes: [`humboldtgov.org View/587`](https://humboldtgov.org/DocumentCenter/View/587) (Election Precincts shapefile, the 2017 special election's, not used)
+- Address: [`humboldtgov.org View/568`](https://humboldtgov.org/DocumentCenter/View/568) (LIS database, site addresses by parcel number, `lis3_Mod_20261102`)
+- Parcel: [`humboldtgov.org View/562`](https://humboldtgov.org/DocumentCenter/View/562) (shapefile, `apnhum153sp`, 10/26)
+- Lookup: 99.9% of the county's parcel addresses (52,398 of 52,410); on SWDB's map
+
+## Precincts
+
+The 335 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

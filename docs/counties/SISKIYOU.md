@@ -2,15 +2,27 @@
 
 [All counties](../GIS_DATA.md)
 
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Siskiyou County comes from, and each precinct it draws.
+
+## Where the data comes from
+
+The precinct map is the Statewide Database's for the June 2026 primary, made from the precinct information the county
+sends the Statewide Database. The county's own Election Precincts 2022 layer has the June 2022 lines: it shows Dunsmuir
+and Weed each as one area with no precinct number, where the 2026 map has 2102 and 3111, and it has three precincts the
+2026 map doesn't, 1028 (Panther Meadows), 1030 (Edgewood 1) and 3028 (Haystack), which hold almost no addresses. The
+addresses are the county's public address points. If the county's layer is updated after each redraw, the lookup can use
+the county's own map.
+
+- SWDB: [`mprec_093_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c093/mprec_093_p26_v01.geojson.zip)
+- GIS: https://services3.arcgis.com (siskiyou)
+- Shapes: [`ElectionPrecincts2022 108`](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/ElectionPrecincts2022/FeatureServer/108) (June 2022, out of date)
+- Address: [`Siskiyou_County_Public_Address_Points 0`](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_County_Public_Address_Points/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (21,522 of 21,523); on SWDB's map
+
+## Precincts
+
 The 83 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
-
-**Sources:**
-
-- **SWDB:** [`mprec_093_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c093/mprec_093_p26_v01.geojson.zip)
-- **GIS:** https://services3.arcgis.com (siskiyou)
-- **Shapes:** [`ElectionPrecincts2022 108`](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/ElectionPrecincts2022/FeatureServer/108) (June 2022, out of date)
-- **Address:** [`Siskiyou_County_Public_Address_Points 0`](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_County_Public_Address_Points/FeatureServer/0)
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

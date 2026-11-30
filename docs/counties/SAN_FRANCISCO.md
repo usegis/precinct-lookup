@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 512 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for San Francisco County comes from, and each precinct it draws.
 
-**Precinct map:** [a December 2025 snapshot published by San Francisco County](https://sfelections.org/tools/election_data/datasets.php).
+## Where the data comes from
+
+Both come from the Department of Elections' downloads: the precinct shapefile and the street data extract, each address
+with its precinct. So the lookup gives the county's own answer for each address. The files are saved by hand each
+election, since the site turns away scripts.
+
+- Shapes: [`sfelections.org datasets.php`](https://sfelections.org/tools/election_data/datasets.php) (`SF_DOE_PREC_2025_12_10_pg.zip`, 12/25)
+- Street: [`sfelections.org datasets.php`](https://sfelections.org/tools/election_data/datasets.php) (`SGMJ001_StreetExtract`, 10/26)
+- Lookup: 100%, against the county's own precinct for each address (223,562 of 223,565)
+
+## Precincts
+
+The 512 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

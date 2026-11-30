@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 12 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Mono County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Mono County](https://gis.mono.ca.gov/webgis/rest/services/OpenData/Districts/MapServer/22).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://gis.mono.ca.gov
+- Shapes: [`OpenData/Districts 22`](https://gis.mono.ca.gov/webgis/rest/services/OpenData/Districts/MapServer/22) (6/24)
+- Address: [`OpenData/e911 2`](https://gis.mono.ca.gov/webgis/rest/services/OpenData/e911/MapServer/2)
+- Lookup: 99.9% of the county's address points (9,150 of 9,152)
+
+## Precincts
+
+The 12 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 722 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Santa Barbara County comes from, and each precinct it draws.
 
-**Precinct map:** [an October 2026 snapshot published by Santa Barbara County](https://www.countyofsb.org/acr-elections-maps).
+## Where the data comes from
+
+The precinct map is the Elections Department's download for each election, October 2026, saved by hand. The addresses
+are the county's public address points.
+
+- GIS: https://services.arcgis.com (COSB-ent)
+- Shapes: [`countyofsb.org acr-elections-maps`](https://www.countyofsb.org/acr-elections-maps) (Box folder, `RegPrecincts_202610.zip`, 10/26)
+- Form: [`Request for Street Data Extract`](https://content.civicplus.com/api/assets/756e4674-9a35-417f-9e8f-c462f0a8fbf3) ($19)
+- Address: [`Address_Points 0`](https://services.arcgis.com/KkJhFbLnXVqahKz2/arcgis/rest/services/Address_Points/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (115,177 of 115,215)
+
+## Precincts
+
+The 722 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

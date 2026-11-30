@@ -2,10 +2,24 @@
 
 [All counties](../GIS_DATA.md)
 
-The 226 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Tuolumne County comes from, and each precinct it draws.
 
-**Precinct map:** [a September 2022 snapshot published by Tuolumne County](https://www.tuolumnecounty.ca.gov/526/File-Access-List).
+## Where the data comes from
+
+The precinct map is the county's September 2022 download, which the county's GIS staff confirmed is current. The
+addresses are site addresses on the county's public parcel layer, with its road layer filling in.
+
+- GIS: https://services3.arcgis.com (Tuolumne)
+- Shapes: [`tuolumnecounty.ca.gov View/3080`](https://www.tuolumnecounty.ca.gov/DocumentCenter/View/3080) (9/22)
+- Form: [`File Access Request Form`](https://www.tuolumnecounty.ca.gov/FormCenter/GIS-5/File-Access-Request-Form-39)
+- Parcel: [`Parcels_WithSiteAddress 2`](https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress/FeatureServer/2)
+- Roads: [`Road_Operational_Status_and_Closures_2023_VIEW 1`](https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Road_Operational_Status_and_Closures_2023_VIEW/FeatureServer/1)
+- Lookup: 99.8% of the county's parcel addresses (31,146)
+
+## Precincts
+
+The 226 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

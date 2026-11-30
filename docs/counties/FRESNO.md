@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 2,296 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Fresno County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Fresno County, last edited November 2026](https://services3.arcgis.com/ibgDyuD2DLBge82s/arcgis/rest/services/ELECTIONS_PRECINCT_VW/FeatureServer/15).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://services3.arcgis.com (cofgisonline)
+- Shapes: [`ELECTIONS_PRECINCT_VW 15`](https://services3.arcgis.com/ibgDyuD2DLBge82s/arcgis/rest/services/ELECTIONS_PRECINCT_VW/FeatureServer/15) (11/26)
+- Address: [`REGIONAL_ADDRESS_VW 1`](https://services3.arcgis.com/ibgDyuD2DLBge82s/arcgis/rest/services/REGIONAL_ADDRESS_VW/FeatureServer/1)
+- Lookup: 99.9% of the county's address points (301,227 of 301,249)
+
+## Precincts
+
+The 2,296 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 69 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Tehama County comes from, and each precinct it draws.
 
-**Precinct map:** [a 2025 snapshot published by Tehama County](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Precinct_Blocks_2025_By_Registered_Voters/FeatureServer/0).
+## Where the data comes from
+
+The county publishes every address with its precinct as a public layer, September 2025, next to its 2025 precinct map,
+so the lookup gives the county's own answer for each address; 2026 parcels fill in addresses added since.
+
+- GIS: https://services2.arcgis.com (tehama, the Transportation Commission)
+- Shapes: [`Precinct_Blocks_2025_By_Registered_Voters 0`](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Precinct_Blocks_2025_By_Registered_Voters/FeatureServer/0) (9/25)
+- Street: [`Tehama_Voter_Registration_Precincts_2025_UMWjJf 0`](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Tehama_Voter_Registration_Precincts_2025_UMWjJf/FeatureServer/0)
+- Parcel: [`Tehama_County_Parcels_Public_2025_11_04 0`](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Tehama_County_Parcels_Public_2025_11_04/FeatureServer/0) (filling in)
+- Lookup: 100%, against the county's own precinct for each address (20,501 of 20,504)
+
+## Precincts
+
+The 69 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

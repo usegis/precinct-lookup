@@ -2,10 +2,23 @@
 
 [All counties](../GIS_DATA.md)
 
-The 355 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Butte County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Butte County, last edited November 2026](https://services.arcgis.com/3t3QfTXFRFX44zo8/arcgis/rest/services/Election_Precincts_BCD/FeatureServer/0).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://gisportal.buttecounty.net, https://services.arcgis.com
+- Shapes: [`services.arcgis.com Election_Precincts_BCD 0`](https://services.arcgis.com/3t3QfTXFRFX44zo8/arcgis/rest/services/Election_Precincts_BCD/FeatureServer/0) (11/26)
+- Form: [`Request for Street Data Extract`](https://buttevotes.ca.gov/DocumentCenter/View/204/Election-Material-Purchase-Application-PDF) (by check or in person)
+- Address: [`gisportal.buttecounty.net Addresses_with_Supervisor 0`](https://gisportal.buttecounty.net/arcgis/rest/services/Addresses_with_Supervisor/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (87,057 of 87,072)
+
+## Precincts
+
+The 355 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 331 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Madera County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Madera County](https://gis.maderacounty.com/server/rest/services/Election_Information/Election/FeatureServer/6).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://gis.maderacounty.com
+- Shapes: [`Election_Information/Election 6`](https://gis.maderacounty.com/server/rest/services/Election_Information/Election/FeatureServer/6) (7/26)
+- Address: [`Election_Information/Election 0`](https://gis.maderacounty.com/server/rest/services/Election_Information/Election/FeatureServer/0)
+- Lookup: 99.9% of the county's address points (57,929 of 57,953)
+
+## Precincts
+
+The 331 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

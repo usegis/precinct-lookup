@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 276 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Shasta County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Shasta County](https://gis.shastacounty.gov/arcgis/rest/services/Internet/November_2026_General_Election/FeatureServer/8).
+## Where the data comes from
+
+Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
+time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+
+- GIS: https://gis.shastacounty.gov
+- Shapes: [`Internet/November_2026_General_Election 8`](https://gis.shastacounty.gov/arcgis/rest/services/Internet/November_2026_General_Election/FeatureServer/8) (no date)
+- Address: [`OpenData/Address_Points 1`](https://gis.shastacounty.gov/arcgis/rest/services/OpenData/Address_Points/FeatureServer/1)
+- Lookup: 99.9% of the county's address points (all 78,294)
+
+## Precincts
+
+The 276 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.

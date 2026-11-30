@@ -2,10 +2,22 @@
 
 [All counties](../GIS_DATA.md)
 
-The 290 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
-highways, streets, lakes).
+Where the [precinct lookup](https://lookup.usegis.org/)'s data for Imperial County comes from, and each precinct it draws.
 
-**Precinct map:** [a live layer published by Imperial County, last edited October 2026](https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/ElectionGeography_public_15dd531d79d148a29be12ba72c150cc2/FeatureServer/1).
+## Where the data comes from
+
+Both come from the county's public layers: its current precinct layer and its parcels with site addresses, from October
+2023. Homes built since then fall back on Census address ranges, so newer parcels would help.
+
+- GIS: https://services7.arcgis.com (IMPERIALCOUNTY)
+- Shapes: [`ElectionGeography_public_15dd531d79d148a29be12ba72c150cc2 1`](https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/ElectionGeography_public_15dd531d79d148a29be12ba72c150cc2/FeatureServer/1) (10/26)
+- Parcel: [`Parcels_Oct_2023 0`](https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/Parcels_Oct_2023/FeatureServer/0)
+- Lookup: 99.9% of the county's parcel addresses (62,966 of 62,980); the parcels are from 2023, so newer homes fall back on road ranges
+
+## Precincts
+
+The 290 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.
