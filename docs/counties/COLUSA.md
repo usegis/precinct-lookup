@@ -6,10 +6,9 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Colusa County
 
 ## Where the data comes from
 
-The precinct map is a file from the county, December 2022, which the lookup uses but doesn't post. It has the same 65
-precincts as the Statewide Database's June 2026 map. The addresses are site addresses on Public Works' public parcel
-layer, each parcel's middle standing in for the home. A precinct layer next to the parcels would keep the lookup current
-after each redraw without a new file.
+The precinct map is a file from the county, December 2022, which the lookup uses but doesn't post. The addresses are
+site addresses on Public Works' public parcel layer, each parcel's middle standing in for the home. A precinct layer
+next to the parcels would keep the lookup current after each redraw without a new file.
 
 - GIS: https://services5.arcgis.com
 - Shapes: a file from the county (Clerk), December 2022; used to build the lookup, not posted

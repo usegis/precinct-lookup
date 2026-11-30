@@ -6,8 +6,8 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Del Norte Cou
 
 ## Where the data comes from
 
-Both come from the county's public layers: its precinct layer, with the same precincts as the Statewide Database's June
-2026 map, and its parcels with site addresses, each parcel's middle standing in for the home.
+Both come from the county's public layers: its precinct layer and its parcels with site addresses, each parcel's middle
+standing in for the home.
 
 - GIS: https://services3.arcgis.com
 - Shapes: [`Precincts2021 0`](https://services3.arcgis.com/IkUDY1vRIUWiVvcz/arcgis/rest/services/Precincts2021/FeatureServer/0) (5/22)
