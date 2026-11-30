@@ -21,6 +21,9 @@ precinct on a map.
   no server.
 - **Privacy:** the address never leaves the device. Only that zipcode's files are fetched, and the
   ranges hold no voter data.
+- **Forgiving input:** addresses can be typed or pasted the way people write them. `12 Oak Court, Apt 3`
+  finds `OAK CT`, `100 West Main St` finds `MAIN ST W`, `Hwy 1` and `CA-1` are the same road, and a
+  place name copied from Google Maps is skipped.
 - **Data compliance:** each county's `DISCLAIMER.txt` carries the county's own words, its sources
   and how current they are, and any license, linked with each answer.
 - **Small counties:** a county that keeps its precinct map and addresses as public layers can run
