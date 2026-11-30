@@ -22,13 +22,21 @@ is fine), and the street ranges for your county will be built from them.
 
 Make a folder with two files.
 
-`districts.json` is yours: each of your precincts, by the number your county uses, with what to
-show for it (these numbers are made up):
+`districts.json` is yours, in the [district list](https://usegis.org/tools/districts) format: each
+district named once, with its kind and name, and each precinct, by the number your county uses, with
+its districts (these numbers are made up):
 
 ```json
 {
-  "17001": ["Supervisor District 1", "Lakeport Unified School District"],
-  "17002": ["Supervisor District 1", "Kelseyville Unified School District"]
+  "names": {
+    "SUP-1": ["Supervisorial district", "Supervisor District 1"],
+    "LUSD": ["School districts", "Lakeport Unified School District"],
+    "KUSD": ["School districts", "Kelseyville Unified School District"]
+  },
+  "precincts": {
+    "17001": ["SUP-1", "LUSD"],
+    "17002": ["SUP-1", "KUSD"]
+  }
 }
 ```
 
@@ -57,9 +65,10 @@ your districts for it:
     event.preventDefault()
     const answer = await lookup(document.getElementById('address').value, source)
     document.getElementById('answer').textContent = answer.text
-    const list = answer.found ? (await districts)[answer.found.number] ?? [] : []
+    const { names, precincts } = await districts
+    const list = answer.found ? precincts[answer.found.number] ?? [] : []
     document.getElementById('districts').replaceChildren(
-      ...list.map((name) => Object.assign(document.createElement('li'), { textContent: name })))
+      ...list.map((id) => Object.assign(document.createElement('li'), { textContent: names[id][1] })))
   })
 </script>
 </html>
