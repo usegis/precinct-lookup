@@ -10,8 +10,10 @@ The precinct map is the Statewide Database's for the June 2026 primary, made fro
 sends the Statewide Database. The Statewide Database serves redistricting, which is based on Census population, so its
 lines are fit to Census blocks and can differ from the county's own along precinct edges. The county publishes its
 consolidated precincts, which group several registration precincts for an election, but not the registration precincts
-themselves. The addresses are the county's public address points. A registration precinct layer would let the lookup use
-the county's own lines.
+themselves. The county's November 2026 consolidated precincts fit the Statewide Database's June map closely: by address,
+68 of its 77 precincts fall inside a single consolidated precinct. Five (1008, 3002, 3004, 3008 and 3009) are split
+between two, which suggests their lines changed for November. The addresses are the county's public address points. A
+registration precinct layer would let the lookup use the county's own lines.
 
 - SWDB: [`mprec_115_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c115/mprec_115_p26_v01.geojson.zip)
 - GIS: https://gis.yuba.org, https://services5.arcgis.com
