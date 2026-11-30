@@ -7,9 +7,10 @@ highways, streets, lakes).
 
 **Sources:**
 
-- **Precinct map:** [a June 2026 snapshot from the Statewide Database](https://statewidedatabase.org/), `mprec_093_p26_v01.geojson.zip`.
-- **Address points:** [a live layer published by Siskiyou County, last edited August 2026](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_County_Public_Address_Points/FeatureServer/0), `Siskiyou_County_Public_Address_Points` layer 0.
-- **Not used:** [the county's own precinct layer](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/ElectionPrecincts2022/FeatureServer/108), `ElectionPrecincts2022` layer 108: the June 2022 lines, out of date.
+- **SWDB:** [`mprec_093_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c093/mprec_093_p26_v01.geojson.zip)
+- **GIS:** https://services3.arcgis.com (siskiyou)
+- **Shapes:** [`ElectionPrecincts2022 108`](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/ElectionPrecincts2022/FeatureServer/108) (June 2022, out of date)
+- **Address:** [`Siskiyou_County_Public_Address_Points 0`](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_County_Public_Address_Points/FeatureServer/0)
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.
