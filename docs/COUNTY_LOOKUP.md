@@ -5,9 +5,6 @@ district, school and fire districts, a polling place), on a free host. The
 lookup reads the street ranges published here, which are rebuilt from the county's own public
 layers, so the county keeps its data current and owns the page.
 
-This guide is a first draft. An npm package will replace the script link in step 2 once it's
-published.
-
 ## 1. Keep two public layers current
 
 On whatever GIS system the county already uses:
@@ -51,20 +48,14 @@ your districts for it:
 </form>
 <p id="answer" role="status"></p>
 <ul id="districts"></ul>
-<script src="https://lookup.usegis.org/main.js"></script>
-<script>
-  const DATA = 'https://lookup.usegis.org/counties/'
-  const get = (path) => fetch(`${DATA}${path}.json`).then((reply) => reply.ok ? reply.json() : {})
-  const source = {
-    index: () => get('index'),
-    file: (county, zip) => get(`${county}/streets/${zip}`),
-    mapIndex: () => ({}),
-    maps: () => ({ type: 'FeatureCollection', features: [] })
-  }
+<script type="module">
+  import { lookup, remoteSource } from 'https://cdn.jsdelivr.net/npm/precinct-lookup/+esm'
+
+  const source = remoteSource()
   const districts = fetch('districts.json').then((reply) => reply.json())
   document.getElementById('find').addEventListener('submit', async (event) => {
     event.preventDefault()
-    const answer = await StreetRanges.lookup(document.getElementById('address').value, source)
+    const answer = await lookup(document.getElementById('address').value, source)
     document.getElementById('answer').textContent = answer.text
     const list = answer.found ? (await districts)[answer.found.number] ?? [] : []
     document.getElementById('districts').replaceChildren(
