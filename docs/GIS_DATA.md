@@ -58,6 +58,7 @@ map; otherwise a (possibly out-of-date) SWDB map is used. This is very accurate.
 | [Santa Clara](counties/SANTA_CLARA.md) 1.9M | Request, 11/26 | [Layer, 2020 + parcels](https://maps.santaclaracounty.gov/server/rest/services/opendata/SCCGISHUB/MapServer/8)† |
 | [Santa Cruz](counties/SANTA_CRUZ.md) 259K | [Live layer](https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Precincts/FeatureServer/4) | [Live layer](https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Address_Point/FeatureServer/1) |
 | [Shasta](counties/SHASTA.md) 182K | [Live layer](https://gis.shastacounty.gov/arcgis/rest/services/Internet/November_2026_General_Election/FeatureServer/8) | [Live layer](https://gis.shastacounty.gov/arcgis/rest/services/OpenData/Address_Points/FeatureServer/1) |
+| [Sierra](counties/SIERRA.md) 3.1K | Request, 1/22 | Request, 11/26 |
 | [Siskiyou](counties/SISKIYOU.md) 42K | [SWDB, 6/26](https://statewidedatabase.org/) | [Live layer](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_County_Public_Address_Points/FeatureServer/0) |
 | [Solano](counties/SOLANO.md) 455K | [Live layer](https://services8.arcgis.com/yZMpWjUY470LlO5I/arcgis/rest/services/current_election_precincts/FeatureServer/0) | [Live layer](https://services2.arcgis.com/SCn6czzcqKAFwdGU/arcgis/rest/services/Address_Points/FeatureServer/0) |
 | [Sonoma](counties/SONOMA.md) 486K | [Live layer](https://socogis.sonomacounty.ca.gov/map/rest/services/rovpublic/Precincts/FeatureServer/0) | [Live layer](https://socogis.sonomacounty.ca.gov/map/rest/services/BASEPublic/Addresses_Public/MapServer/0) |
@@ -85,7 +86,6 @@ holds, and on a large lot its middle can sit in another precinct. This is mostly
 | [Imperial](counties/IMPERIAL.md) 181K | [Live layer](https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/ElectionGeography_public_15dd531d79d148a29be12ba72c150cc2/FeatureServer/1) | [Parcels, 2023](https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/Parcels_Oct_2023/FeatureServer/0) |
 | [Lake](counties/LAKE.md) 68K | [SWDB, 11/24](https://statewidedatabase.org/) | [Parcels, 2026](https://gis.lakecountyca.gov/server/rest/services/Parcels/MapServer/0) |
 | [Nevada](counties/NEVADA.md) 102K | [Live layer](https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/Voter_Precincts_PUBLIC/FeatureServer/0) | [Parcels, 2026](https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County/FeatureServer/100) |
-| [Sierra](counties/SIERRA.md) 3.1K | Request, 1/22 | Request, composite |
 | [Tuolumne](counties/TUOLUMNE.md) 53K | [File, 9/22](https://www.tuolumnecounty.ca.gov/526/File-Access-List) | [Parcels, 2026](https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress/FeatureServer/2) |
 
 ## Census TIGER and SWDB

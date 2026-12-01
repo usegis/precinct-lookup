@@ -9,6 +9,6 @@ before making decisions based on this information.
 SOURCES
 
 Precinct map is a January 2022 snapshot provided by Sierra County. Address file
-is pieced together from Sierra County parcels and a copy of their site
-addresses. Census TIGER address ranges and Statewide Database voters by block.
+is a November 2026 snapshot provided by Sierra County. Census TIGER address
+ranges and Statewide Database voters by block.
 https://github.com/usegis/precinct-lookup#sources

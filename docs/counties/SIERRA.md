@@ -6,14 +6,15 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Sierra County
 
 ## Where the data comes from
 
-The precinct map is a file from the county, January 2022, which the lookup uses but doesn't post. The parcels came from
-the county too. Their site addresses are a surveying firm's copy, the only public one, which could change or go away.
-Parcel numbers with site addresses from the county, or the street data extract, would replace it.
+The precinct map is a file from the county, January 2022, which the lookup uses but doesn't post. The addresses are the
+county's own: the situs list from the Master Street Address Guide that Planning sent, November 2026, placed on the
+parcels Elections sent, neither of them posted. Every address the lookup answers comes back in its parcel's precinct. A
+download of the situs list on the county's GIS page would keep the lookup current without a new file.
 
 - Shapes: a file from the county (Clerk-Recorder), January 2022; used to build the lookup, not posted
-- Address: [`SierraParcelAd_ExportFeature 1`](https://services2.arcgis.com/2yQutf5QqkjGa5Rs/arcgis/rest/services/SierraParcelAd_ExportFeature/FeatureServer/1) (a surveying firm's copy, 9/25)
+- Address: a file from the county (Planning), November 2026; used to build the lookup, not posted
 - Parcel: a file from the county (Elections' parcels), January 2022; used to build the lookup, not posted
-- Lookup: 99.5% of the county's parcel addresses (2,500 of 2,512)
+- Lookup: 99.3% of the county's site addresses (2,674 of 2,694)
 
 ## Precincts
 
