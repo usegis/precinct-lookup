@@ -13,8 +13,9 @@ contact a licensed surveyor.
 
 SOURCES
 
-Precinct map is a November 2024 snapshot from the Statewide Database. Address
-file is a 2026 snapshot of parcels published by Lake County. Road centerlines
-are a live layer published by Lake County. Census TIGER address ranges and
-Statewide Database voters by block.
+Precinct map is a live layer published by Lake County, with pieces of a November
+2024 snapshot from the Statewide Database where the layer is incomplete or may
+be out of date. Address file is a 2026 snapshot of parcels published by Lake
+County. Road centerlines are a live layer published by Lake County. Census TIGER
+address ranges and Statewide Database voters by block.
 https://github.com/usegis/precinct-lookup#sources

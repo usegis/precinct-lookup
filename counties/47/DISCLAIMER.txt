@@ -9,7 +9,7 @@ completeness of any of the spatial or database information provided.
 SOURCES
 
 Precinct map is a live layer published by Siskiyou County, with pieces of a June
-2026 snapshot from the Statewide Database where the layer may be out of date.
-Address file is a live layer published by Siskiyou County, last edited August
-2026. Census TIGER address ranges and Statewide Database voters by block.
-https://github.com/usegis/precinct-lookup#sources
+2026 snapshot from the Statewide Database where the layer is incomplete or may
+be out of date. Address file is a live layer published by Siskiyou County, last
+edited August 2026. Census TIGER address ranges and Statewide Database voters by
+block. https://github.com/usegis/precinct-lookup#sources
