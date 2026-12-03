@@ -6,9 +6,9 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Modoc County 
 
 ## Where the data comes from
 
-The precinct map is the county's public layer. Modoc publishes no addresses, so the lookup reads Census address ranges,
-about 60% right; most of what Census misses is on numbered county roads. Parcels with site addresses, an address layer,
-or the street data extract would raise that to nearly 100%.
+The precinct map is the county's public layer. The addresses are the site addresses the Assessor's Office sent, November
+2026, placed on its 2010 parcel map, which it sent in December 2026. The lookup uses both but doesn't post them. About
+99.5% of the addresses with a house number are found; nearly all the rest are on parcel numbers that map doesn't have.
 
 - GIS: https://services6.arcgis.com (modocca)
 - Shapes: [`Voting_Precincts___10_14_25_WFL1 13`](https://services6.arcgis.com/MIuDOWgDqUpHjCEg/arcgis/rest/services/Voting_Precincts___10_14_25_WFL1/FeatureServer/13) (10/25)
