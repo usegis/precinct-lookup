@@ -12,8 +12,8 @@ The precinct map is the county's public layer. The addresses are the site addres
 
 - GIS: https://services6.arcgis.com (modocca)
 - Shapes: [`Voting_Precincts___10_14_25_WFL1 13`](https://services6.arcgis.com/MIuDOWgDqUpHjCEg/arcgis/rest/services/Voting_Precincts___10_14_25_WFL1/FeatureServer/13) (10/25)
-- Address: none; Census TIGER address ranges stand in
-- Lookup: ~60%, an estimate: Census ranges only; against a parcel vendor's copy, 59.8% right, missing mostly numbered county roads
+- Address: site addresses (November 2026) and parcels (2010) from the county (Assessor's Office); used to build the lookup, not posted
+- Lookup: 99.5% of the county's site addresses (4,482 of 4,503)
 
 ## Precincts
 
