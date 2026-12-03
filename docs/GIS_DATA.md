@@ -74,7 +74,9 @@ map; otherwise a (possibly out-of-date) SWDB map is used. This is very accurate.
 
 Each parcel with a site address, its middle placed on a precinct map. The county publishes the parcels and its
 precinct map; otherwise a (possibly out-of-date) SWDB map is used. A parcel has one address however many homes it
-holds, and on a large lot its middle can sit in another precinct. This is mostly accurate.
+holds, and on a large lot its middle can sit in another precinct. This is mostly accurate. Until a
+county's site addresses are available, Census TIGER's ranges of possible house numbers stand in, which is less
+reliable, especially in rural areas.
 
 | County | Precinct map | Addresses |
 | --- | --- | --- |
@@ -85,17 +87,9 @@ holds, and on a large lot its middle can sit in another precinct. This is mostly
 | [Humboldt](counties/HUMBOLDT.md) 132K | [Live layer](https://cty-gis-web.co.humboldt.ca.us/server/rest/services/Web/Jurisdiction_Boundaries_Public/MapServer/18) + [SWDB, 6/26](https://statewidedatabase.org/) | [Parcels, 10/26](https://humboldtgov.org/276/GIS-Data-Download) |
 | [Imperial](counties/IMPERIAL.md) 181K | [Live layer](https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/ElectionGeography_public_15dd531d79d148a29be12ba72c150cc2/FeatureServer/1) | [Parcels, 2023](https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/Parcels_Oct_2023/FeatureServer/0) |
 | [Lake](counties/LAKE.md) 68K | [Live layer](https://gis.lakecountyca.gov/server/rest/services/Districts/Districts/MapServer/1) | [Parcels, 2026](https://gis.lakecountyca.gov/server/rest/services/Parcels/MapServer/0) |
+| [Lassen](counties/LASSEN.md) 28K | [SWDB, 6/26](https://statewidedatabase.org/) | [Census TIGER/UTM](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) |
 | [Modoc](counties/MODOC.md) 8.4K | [Live layer](https://services6.arcgis.com/MIuDOWgDqUpHjCEg/arcgis/rest/services/Voting_Precincts___10_14_25_WFL1/FeatureServer/13) | Request, 2010 |
 | [Nevada](counties/NEVADA.md) 102K | [Live layer](https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/Voter_Precincts_PUBLIC/FeatureServer/0) | [Parcels, 2026](https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County/FeatureServer/100) |
 | [Tuolumne](counties/TUOLUMNE.md) 53K | [File, 9/22](https://www.tuolumnecounty.ca.gov/526/File-Access-List) | [Parcels, 2026](https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress/FeatureServer/2) |
-
-## Census TIGER and SWDB
-
-No public addresses. Census TIGER's ranges of possible house numbers stand in, placed on whatever precinct map is
-available. This is often unreliable, especially in rural areas.
-
-| County | Precinct map | Addresses |
-| --- | --- | --- |
-| [Lassen](counties/LASSEN.md) 28K | [SWDB, 6/26](https://statewidedatabase.org/) | [Census TIGER/UTM](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) |
 
 † Public GIS layer may reject web browsers.
