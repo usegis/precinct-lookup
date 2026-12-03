@@ -24,6 +24,8 @@ highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** active registered voters on December 2, 2026, from the county's Elections office.
 
+**Name:** the county's own name for the precinct, as the county writes it.
+
 | No. | Name | Description | Voters |
 | --- | --- | --- | --- |
 | [101](https://lookup.usegis.org/#17-101) | CL Old Hwy | Clearlake; Lakeside Dr, Huron Ave | 587 |
