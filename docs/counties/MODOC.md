@@ -8,13 +8,14 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Modoc County 
 
 The precinct map is the county's public layer. The addresses are the site addresses the Assessor's Office sent, November
 2026, placed on its 2010 parcel map, which it sent in December 2026. The lookup uses both but doesn't post them. About
-99.5% of the addresses with a house number are found; nearly all the rest are on parcel numbers that map doesn't have.
+99.9% of the addresses with a house number are found. A parcel number the 2010 map doesn't have takes the precinct of
+the Assessor's block around it, when that block is all in one precinct.
 
 - GIS: https://services6.arcgis.com (modocca)
 - Shapes: [`Voting_Precincts___10_14_25_WFL1 13`](https://services6.arcgis.com/MIuDOWgDqUpHjCEg/arcgis/rest/services/Voting_Precincts___10_14_25_WFL1/FeatureServer/13) (10/25)
 - Address: a file from the county (Assessor's Office), November 2026; used to build the lookup, not posted
 - Parcel: a file from the county (Assessor's Office), June 2010; used to build the lookup, not posted
-- Lookup: 99.5% of the county's site addresses (4,482 of 4,503)
+- Lookup: 99.9% of the county's site addresses (4,497 of 4,503)
 
 ## Precincts
 
