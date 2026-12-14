@@ -12,6 +12,7 @@ build, agree with the lookup on 99.59% of the addresses it answers.
 
 - GIS: https://sjmap.org, https://services2.arcgis.com (sjc-gis)
 - Shapes: [`services2.arcgis.com Precincts_24G_JV 16`](https://services2.arcgis.com/GQhSReJEO6f7tsvy/arcgis/rest/services/Precincts_24G_JV/FeatureServer/16) (9/26)
+- Form: [`Street Guide Data Request`](https://www.sanjoaquin.gov/department/rov/resources/forms-documents/online-forms/street-guide-data-request) (free on the July 2026 fee schedule)
 - Address: [`sjmap.org Apps/DistrictViewerSvc 1`](https://sjmap.org/server/rest/services/Apps/DistrictViewerSvc/MapServer/1)
 - Parcel: [`sjc-gis hub, parcels item`](https://san-joaquin-county-public-works-sjc-gis.hub.arcgis.com/api/download/v1/items/03f97b03d2614a6b8505dd16962a0922/geojson?layers=0) (filling in)
 - Roads: [`Streets.zip`](https://sjmap.org/gisdata/Streets.zip)

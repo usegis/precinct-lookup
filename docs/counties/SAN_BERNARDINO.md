@@ -11,6 +11,7 @@ time it's rebuilt. When the county updates either layer, the lookup follows with
 
 - GIS: https://maps.sbcounty.gov, https://services.arcgis.com (sbcounty)
 - Shapes: [`services.arcgis.com ROV_Precincts 0`](https://services.arcgis.com/aA3snZwJfFkVyDuP/ArcGIS/rest/services/ROV_Precincts/FeatureServer/0) (9/26)
+- Form: [`Form_AutomatedReportAndMapRequest.pdf`](https://uploads.rov.sbcounty.gov/rov/VoterRegistration/Form_AutomatedReportAndMapRequest.pdf) (Street Details, $31.40 setup and $5.76 for a thumb drive on the [7/1/25 price list](https://uploads.rov.sbcounty.gov/ROV/AboutUs/ProductsAndServices/List_ProductsAndServices.pdf))
 - Address: [`maps.sbcounty.gov AddressDataManagement/SBC_Site_Addresses 0`](https://maps.sbcounty.gov/gis/rest/services/AddressDataManagement/SBC_Site_Addresses/FeatureServer/0)
 - Lookup: 99.9% of the county's address points (661,791 of 662,000)
 

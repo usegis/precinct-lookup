@@ -11,6 +11,7 @@ public address points. A precinct layer would keep the lookup current without a 
 
 - GIS: https://www.ocgis.com, https://services7.arcgis.com (the Sheriff)
 - Shapes: [`OC_Precinct_2026_GE.zip`](https://ocvote.gov/bin/maps/shapefiles/zip/Precincts_KMZ/OC_Precinct_2026_GE.zip) (8/26)
+- Form: [`fees 2016.pdf`](https://ocvote.gov/sites/default/files/2023-VDS/fees%202016.pdf) (Master Street File, a special request, $49 on the 2016 list)
 - Address: [`services7.arcgis.com OC_Addresses_20260811 0`](https://services7.arcgis.com/vhU7TaevMOAtV9Qd/arcgis/rest/services/OC_Addresses_20260811/FeatureServer/0)
 - Lookup: 99.9% of the Sheriff's address points (851,303 of 851,402)
 
