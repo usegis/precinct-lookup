@@ -73,7 +73,7 @@ map; otherwise a (possibly out-of-date) SWDB map is used. This is very accurate.
 | [Tulare](counties/TULARE.md) 485K | [Layer, LIVE](https://services2.arcgis.com/bYBANhmQGwSSLC0l/ArcGIS/rest/services/SiteStructureAddressPoints/FeatureServer/0) | Request, 10/26 |
 | [Ventura](counties/VENTURA.md) 831K | [Layer, LIVE](https://maps.ventura.org/arcgis/rest/services/DataDownloads/Address/FeatureServer/0) | [Layer, LIVE](https://maps.ventura.org/arcgis/rest/services/DataDownloads/Political/MapServer/1) |
 | [Yolo](counties/YOLO.md) 224K | [Layer, LIVE](https://gis.yolocounty.gov/ext/rest/services/Public/Addresses/FeatureServer/0) | [Layer, LIVE](https://gis.yolocounty.gov/ext/rest/services/Public/Elections___Public/FeatureServer/3) |
-| [Yuba](counties/YUBA.md) 89K | [Layer, LIVE](https://gis.yuba.org/arcgis/rest/services/Addressing/Addressing_public/FeatureServer/0) | [SWDB, 6/26](https://statewidedatabase.org/pub/data/P26/c115/?P=mprec*) |
+| [Yuba](counties/YUBA.md) 89K | [Layer, LIVE](https://gis.yuba.org/arcgis/rest/services/Addressing/Addressing_public/FeatureServer/0) | Request, 12/26 |
 
 ## Parcels
 
