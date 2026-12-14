@@ -48,7 +48,7 @@ Inyo County Elections, 168 N Edwards Street, Independence, CA 93526
 # Kern: Live map layer, County street centerlines
 Kern County Elections, 1115 Truxtun Avenue, Bakersfield, CA 93301
 
-# Kings: SWDB map, Live address points
+# Kings: Map file by request, Live address points
 Kings County Elections, 1400 W Lacey Blvd, Hanford, CA 93230
 
 # Lake: SWDB map, Parcels
@@ -190,5 +190,5 @@ Ventura County Elections, 800 S Victoria Ave, Ventura, CA 93003
 # Yolo: Live map layer, Live address points
 Yolo County Elections, 625 Court Street, Woodland, CA 95695
 
-# Yuba: SWDB map, Live address points
+# Yuba: Map file by request, Live address points
 Yuba County Elections, 915 8th Street, Marysville, CA 95901
