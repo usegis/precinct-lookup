@@ -6,16 +6,16 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Yuba County c
 
 ## Where the data comes from
 
-The precinct map is a file from the county, December 2026, from a records request, which the lookup uses but doesn't
-post. The county publishes its consolidated precincts, which group several registration precincts for an election, but
-not the registration precincts themselves; a registration precinct layer next to them would keep the lookup current
-after each redraw without a new file. The addresses are the county's public address points.
+The precinct map is a file from the county, August 2026, from a records request, which the lookup uses but doesn't post.
+The county publishes its consolidated precincts, which group several registration precincts for an election, but not the
+registration precincts themselves; a registration precinct layer next to them would keep the lookup current after each
+redraw without a new file. The addresses are the county's public address points.
 
 - GIS: https://gis.yuba.org, https://services5.arcgis.com
 - Shapes: [`services5.arcgis.com ConsolidatedVotingPrecinct_082026 0`](https://services5.arcgis.com/THtdW72WxYCCmIVL/arcgis/rest/services/ConsolidatedVotingPrecinct_082026/FeatureServer/0) (consolidated precincts only)
 - Shapes: [`gis.yuba.org Public_MapService_MIL1`](https://gis.yuba.org/arcgis/rest/services/Public_MapService_MIL1/MapServer) (`Precinct` layer, not current)
 - Address: [`gis.yuba.org Addressing/Addressing_public 0`](https://gis.yuba.org/arcgis/rest/services/Addressing/Addressing_public/FeatureServer/0)
-- Shapes: a file from the county, December 2026; used to build the lookup, not posted
+- Shapes: a file from the county, August 2026; used to build the lookup, not posted
 - Lookup: 99.9% of the county's address points (33,834 of 33,835)
 
 ## Precincts
