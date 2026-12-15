@@ -13,7 +13,9 @@ information easier to use, for any purpose; a county could use it to launch its 
 
 That design is private by default:
 
-- **No voter data.** The ranges come from public map layers, never from the voter file.
+- **No voter records.** The ranges come from county map layers and files, and from the county's street
+  extract (`SGMJ001`) where it shares one, which lets us increase accuracy and avoids ever touching the
+  Confidential Voter File.
 - **The address stays on the device.** The lookup runs in the browser and fetches only the
   files for the typed zipcode; the map's tiles show the area on screen, never the address.
 - **No scraping.** Where a county publishes a layer, tools like this one read it as is,
@@ -34,7 +36,8 @@ sources stand in for it:
 [GIS data by county](GIS_DATA.md) lists what each county publishes and which way it's built.
 
 - **Street data:** the most accurate source, each address with the precinct the county itself
-  assigns it. Ranges are just runs of house numbers in one precinct, with nothing to guess.
+  assigns it. Each side of a street starts as TIGER's possible numbers, and the county's addresses
+  decide its precinct and where it changes, so no range is wrong for an address the county placed.
 - **Address points:** most counties publish each address with its location, but not its
   precinct. Each point is placed on the precinct map, and neighbors on one side of a street are
   joined into ranges, with TIGER filling the rest of each street. Where points are a few years
