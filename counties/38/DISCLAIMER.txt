@@ -10,4 +10,5 @@ SOURCES
 
 Precinct map is a December 2025 snapshot published by San Francisco County.
 Street file is an October 2026 snapshot published by San Francisco County.
+Census TIGER address ranges and Statewide Database voters by block.
 https://github.com/usegis/precinct-lookup#sources
