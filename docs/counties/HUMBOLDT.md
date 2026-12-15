@@ -9,10 +9,9 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Humboldt Coun
 The precinct map is the county's own Election Precincts layer, which has the 2017 special election's precincts, with
 pieces of the Statewide Database's map for the June 2026 primary where the Statewide Database's lines changed after
 November 2022, where a 2017 precinct is no longer in use, and where no 2017 precinct reaches. The Statewide Database
-serves redistricting, which is based on Census population, so its lines are fit to Census blocks and can differ from the
-county's own along precinct edges; everywhere else the lookup uses the county's lines. The addresses come from the
-county's parcel and site address downloads. The current precincts in the same layer would let the lookup use the
-county's own lines everywhere.
+adjusts its precinct shapes to fit Census blocks, so its lines can differ from the county's own along precinct edges;
+everywhere else the lookup uses the county's lines. The addresses come from the county's parcel and site address
+downloads. The current precincts in the same layer would let the lookup use the county's own lines everywhere.
 
 - SWDB: [`mprec_023_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c023/mprec_023_p26_v01.geojson.zip)
 - GIS: https://cty-gis-web.co.humboldt.ca.us
