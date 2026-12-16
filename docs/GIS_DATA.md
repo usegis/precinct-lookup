@@ -63,13 +63,13 @@ map; otherwise a (possibly out-of-date) SWDB map is used. This is very accurate.
 | [Santa Clara](counties/SANTA_CLARA.md) 1.9M | [Layer, 2020](https://maps.santaclaracounty.gov/server/rest/services/opendata/SCCGISHUB/MapServer/8)†\* | Request, 11/26 |
 | [Santa Cruz](counties/SANTA_CRUZ.md) 259K | [Layer, LIVE](https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Address_Point/FeatureServer/1) | [Layer, LIVE](https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Precincts/FeatureServer/4) |
 | [Shasta](counties/SHASTA.md) 182K | [Layer, LIVE](https://gis.shastacounty.gov/arcgis/rest/services/OpenData/Address_Points/FeatureServer/1) | [Layer, LIVE](https://gis.shastacounty.gov/arcgis/rest/services/Internet/November_2026_General_Election/FeatureServer/8) |
-| [Sierra](counties/SIERRA.md) 3.1K | Request, 11/26 | Request, current |
+| [Sierra](counties/SIERRA.md) 3.1K | Request, 11/26 | Request, 1/22 |
 | [Siskiyou](counties/SISKIYOU.md) 42K | [Layer, LIVE](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_County_Public_Address_Points/FeatureServer/0) | [Layer, LIVE](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/ElectionPrecincts2022/FeatureServer/108)\* |
 | [Solano](counties/SOLANO.md) 455K | [Layer, LIVE](https://services2.arcgis.com/SCn6czzcqKAFwdGU/arcgis/rest/services/Address_Points/FeatureServer/0) | [Layer, LIVE](https://services8.arcgis.com/yZMpWjUY470LlO5I/arcgis/rest/services/current_election_precincts/FeatureServer/0) |
 | [Sonoma](counties/SONOMA.md) 486K | [Layer, LIVE](https://socogis.sonomacounty.ca.gov/map/rest/services/BASEPublic/Addresses_Public/MapServer/0) | [Layer, LIVE](https://socogis.sonomacounty.ca.gov/map/rest/services/rovpublic/Precincts/FeatureServer/0) |
 | [Stanislaus](counties/STANISLAUS.md) 558K | [Layer, LIVE](https://services.arcgis.com/EeYBJFxLdUojipYa/arcgis/rest/services/Addresses_AGOL/FeatureServer/0) | Request, 7/26 |
 | [Sutter](counties/SUTTER.md) 99K | [Layer, LIVE](https://services6.arcgis.com/rHMUPKWdiOvdGXkw/arcgis/rest/services/Address_Points/FeatureServer/0) | [Layer, LIVE](https://services6.arcgis.com/rHMUPKWdiOvdGXkw/arcgis/rest/services/Elections_Precincts/FeatureServer/0) |
-| [Trinity](counties/TRINITY.md) 16K | [Layer, LIVE](https://services2.arcgis.com/32siQkg0O6da8zFF/arcgis/rest/services/Address_Locations/FeatureServer/0) | Request, current |
+| [Trinity](counties/TRINITY.md) 16K | [Layer, LIVE](https://services2.arcgis.com/32siQkg0O6da8zFF/arcgis/rest/services/Address_Locations/FeatureServer/0) | Request, 10/24 |
 | [Tulare](counties/TULARE.md) 485K | [Layer, LIVE](https://services2.arcgis.com/bYBANhmQGwSSLC0l/ArcGIS/rest/services/SiteStructureAddressPoints/FeatureServer/0) | Request, 10/26 |
 | [Ventura](counties/VENTURA.md) 831K | [Layer, LIVE](https://maps.ventura.org/arcgis/rest/services/DataDownloads/Address/FeatureServer/0) | [Layer, LIVE](https://maps.ventura.org/arcgis/rest/services/DataDownloads/Political/MapServer/1) |
 | [Yolo](counties/YOLO.md) 224K | [Layer, LIVE](https://gis.yolocounty.gov/ext/rest/services/Public/Addresses/FeatureServer/0) | [Layer, LIVE](https://gis.yolocounty.gov/ext/rest/services/Public/Elections___Public/FeatureServer/3) |
@@ -86,7 +86,7 @@ reliable, especially in rural areas.
 | County | Parcels | Precincts |
 | --- | --- | --- |
 | [Alpine](counties/ALPINE.md) 1.0K | [Layer, 2025](https://services1.arcgis.com/9z9tEfqo0TExR9C8/arcgis/rest/services/AlpineCountyParcels_Viewer/FeatureServer/0) | [SWDB, 6/26](https://statewidedatabase.org/pub/data/P26/c003/?P=mprec*) |
-| [Colusa](counties/COLUSA.md) 22K | [Layer, 2026](https://services5.arcgis.com/RHVBVx0fVmUtvfJV/arcgis/rest/services/Colusa_County_Tax_Parcels/FeatureServer/0) | Request, current |
+| [Colusa](counties/COLUSA.md) 22K | [Layer, 2026](https://services5.arcgis.com/RHVBVx0fVmUtvfJV/arcgis/rest/services/Colusa_County_Tax_Parcels/FeatureServer/0) | Request, 12/22 |
 | [Del Norte](counties/DEL_NORTE.md) 26K | [Layer, 2026](https://services3.arcgis.com/IkUDY1vRIUWiVvcz/arcgis/rest/services/Parcels_20241125/FeatureServer/0) | [Layer, LIVE](https://services3.arcgis.com/IkUDY1vRIUWiVvcz/arcgis/rest/services/Precincts2021/FeatureServer/0) |
 | [Glenn](counties/GLENN.md) 28K | [Layer, 2023](https://services3.arcgis.com/GUHJKBhKMcD5JjTe/arcgis/rest/services/Zoning_Finder/FeatureServer/0) | [Layer, LIVE](https://services3.arcgis.com/GUHJKBhKMcD5JjTe/arcgis/rest/services/Precincts_2_19_26/FeatureServer/0) |
 | [Humboldt](counties/HUMBOLDT.md) 132K | [Download, 10/26](https://humboldtgov.org/276/GIS-Data-Download) | [Layer, LIVE](https://cty-gis-web.co.humboldt.ca.us/server/rest/services/Web/Jurisdiction_Boundaries_Public/MapServer/18)\* |
@@ -95,7 +95,7 @@ reliable, especially in rural areas.
 | [Lassen](counties/LASSEN.md) 28K | [Census TIGER, 2026](https://www2.census.gov/geo/tiger/TIGER2026/ADDRFEAT/?P=*_06035_*) | [SWDB, 6/26](https://statewidedatabase.org/pub/data/P26/c035/?P=mprec*) |
 | [Modoc](counties/MODOC.md) 8.4K | Request, 2010 | [Layer, LIVE](https://services6.arcgis.com/MIuDOWgDqUpHjCEg/arcgis/rest/services/Voting_Precincts___10_14_25_WFL1/FeatureServer/13) |
 | [Nevada](counties/NEVADA.md) 102K | [Layer, 2026](https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/Open_Data_Layers_Nevada_County/FeatureServer/100) | [Layer, LIVE](https://services1.arcgis.com/UvqJJ6GFv4u5BZQj/arcgis/rest/services/Voter_Precincts_PUBLIC/FeatureServer/0) |
-| [Tuolumne](counties/TUOLUMNE.md) 53K | [Layer, 2026](https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress/FeatureServer/2) | [Download, current](https://www.tuolumnecounty.ca.gov/526/File-Access-List) |
+| [Tuolumne](counties/TUOLUMNE.md) 53K | [Layer, 2026](https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress/FeatureServer/2) | [Download, 9/22](https://www.tuolumnecounty.ca.gov/526/File-Access-List) |
 
 \* Several sources were used; the county's page has the details.\
 † Public GIS layer may reject web browsers.

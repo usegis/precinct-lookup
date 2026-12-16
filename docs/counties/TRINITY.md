@@ -6,9 +6,10 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Trinity Count
 
 ## Where the data comes from
 
-The precinct map is a file from the county, October 2024, which the lookup uses but doesn't post. The addresses are the
-public address layer on the Resource Conservation District's account, placed on that map. The layer also carries a
-precinct number for each address, which agrees with the county's map for 99.6% of them.
+The precinct map is a file from the county, October 2024, which the lookup uses but doesn't post. Elections confirmed
+its lines held for the November 2026 election. The addresses are the public address layer on the Resource Conservation
+District's account, placed on that map. The layer also carries a precinct number for each address, which agrees with the
+county's map for 99.6% of them.
 
 - GIS: https://services2.arcgis.com (the Resource Conservation District)
 - Shapes: a file from the county (Elections), October 2024; used to build the lookup, not posted
