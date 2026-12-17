@@ -6,9 +6,10 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Plumas County
 
 ## Where the data comes from
 
-The precinct map is a file from the county, February 2026, which the lookup uses but doesn't post. The addresses are the
-county's free address point download, July 2026. A precinct layer would keep the lookup current after each redraw
-without a new file.
+The precinct map is a file from the county, February 2026, which the lookup uses but doesn't post. The street ranges
+come from the Elections office's street extract, December 2026, which lists each address with its precinct; the county's
+free address point download, July 2026, and the map fill in streets the extract doesn't list. A precinct layer would
+keep the lookup current after each redraw without a new file.
 
 - Shapes: a file from the county (GIS Coordinator), February 2026; used to build the lookup, not posted
 - Form: [`plumascounty.us Plumas-County-Data-Use-Agreement-2017`](https://www.plumascounty.us/DocumentCenter/View/10339/Plumas-County-Data-Use-Agreement-2017) (data release form)
