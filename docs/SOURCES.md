@@ -79,6 +79,8 @@ counties publishing each address's precinct ahead of each election matters most.
 - **Each address with its precinct:** San Francisco, Monterey, San Benito and Inyo publish it,
   and El Dorado's can be requested. Nothing to guess: the county's own answer, address by
   address.
+  Siskiyou's Registrar shared its street guide, every street range with its precinct, the day
+  it was asked.
 - **Current precincts, ready for the next election:** Los Angeles, San Diego, Sacramento,
   Alameda, Solano, Butte and others keep a live precinct layer; Santa Barbara posts each
   election's shapefile, and Placer sent its September map within days of being asked.

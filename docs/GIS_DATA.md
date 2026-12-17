@@ -25,6 +25,7 @@ election or GIS system, so the lookup gives the county's own answer. This is ext
 | [San Benito](counties/SAN_BENITO.md) 70K | [Layer, LIVE](https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/ArcOnline_Addresses/FeatureServer/0) | [Layer, LIVE](https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/San_Benito_County_Base_Precincts_2026/FeatureServer/2) |
 | [San Francisco](counties/SAN_FRANCISCO.md) 826K | [Download, 10/26](https://sfelections.org/tools/election_data/datasets.php) | [Download, 12/25](https://sfelections.org/tools/election_data/datasets.php) |
 | [San Mateo](counties/SAN_MATEO.md) 744K | Request, 11/26 | [Layer, LIVE](https://gis.smcgov.org/maps25/rest/services/ACRE/ACRE_GIS/MapServer/0) |
+| [Siskiyou](counties/SISKIYOU.md) 42K | Request, 12/26 | [Layer, LIVE](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/ElectionPrecincts2022/FeatureServer/108)\* |
 | [Tehama](counties/TEHAMA.md) 65K | [Layer, 9/25](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Tehama_Voter_Registration_Precincts_2025_UMWjJf/FeatureServer/0) | [Layer, 2025](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Precinct_Blocks_2025_By_Registered_Voters/FeatureServer/0) |
 
 ## Address points
@@ -64,7 +65,6 @@ map; otherwise a (possibly out-of-date) SWDB map is used. This is very accurate.
 | [Santa Cruz](counties/SANTA_CRUZ.md) 259K | [Layer, LIVE](https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Address_Point/FeatureServer/1) | [Layer, LIVE](https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Precincts/FeatureServer/4) |
 | [Shasta](counties/SHASTA.md) 182K | [Layer, LIVE](https://gis.shastacounty.gov/arcgis/rest/services/OpenData/Address_Points/FeatureServer/1) | [Layer, LIVE](https://gis.shastacounty.gov/arcgis/rest/services/Internet/November_2026_General_Election/FeatureServer/8) |
 | [Sierra](counties/SIERRA.md) 3.1K | Request, 11/26 | Request, 1/22 |
-| [Siskiyou](counties/SISKIYOU.md) 42K | [Layer, LIVE](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_County_Public_Address_Points/FeatureServer/0) | [Layer, LIVE](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/ElectionPrecincts2022/FeatureServer/108)\* |
 | [Solano](counties/SOLANO.md) 455K | [Layer, LIVE](https://services2.arcgis.com/SCn6czzcqKAFwdGU/arcgis/rest/services/Address_Points/FeatureServer/0) | [Layer, LIVE](https://services8.arcgis.com/yZMpWjUY470LlO5I/arcgis/rest/services/current_election_precincts/FeatureServer/0) |
 | [Sonoma](counties/SONOMA.md) 486K | [Layer, LIVE](https://socogis.sonomacounty.ca.gov/map/rest/services/BASEPublic/Addresses_Public/MapServer/0) | [Layer, LIVE](https://socogis.sonomacounty.ca.gov/map/rest/services/rovpublic/Precincts/FeatureServer/0) |
 | [Stanislaus](counties/STANISLAUS.md) 558K | [Layer, LIVE](https://services.arcgis.com/EeYBJFxLdUojipYa/arcgis/rest/services/Addresses_AGOL/FeatureServer/0) | Request, 7/26 |
