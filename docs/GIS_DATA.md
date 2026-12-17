@@ -17,17 +17,17 @@ a [list of every county's GIS portal](https://gis.data.ca.gov/pages/local-gov#co
 Each address with its precinct. The county publishes the house number, street, zipcode and precinct from its
 election or GIS system, so the lookup gives the county's own answer. This is extremely accurate.
 
-| County | Streets | Precincts |
-| --- | --- | --- |
-| [El Dorado](counties/EL_DORADO.md) 192K | Request, 11/26 | [Layer, LIVE](https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Precincts/FeatureServer/0) |
-| [Inyo](counties/INYO.md) 18K | [Layer, LIVE](https://gis.inyo.gov/server/rest/services/AttributedAddresses/FeatureServer/0)† | [Layer, LIVE](https://gis.inyo.gov/server/rest/services/Election_Precincts/FeatureServer/1)† |
-| [Monterey](counties/MONTEREY.md) 434K | [Download, 8/26](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/) | [Download, 8/26](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/) |
-| [Plumas](counties/PLUMAS.md) 19K | Request, 12/26 | Request, 2/26 |
-| [San Benito](counties/SAN_BENITO.md) 70K | [Layer, LIVE](https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/ArcOnline_Addresses/FeatureServer/0) | [Layer, LIVE](https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/San_Benito_County_Base_Precincts_2026/FeatureServer/2) |
-| [San Francisco](counties/SAN_FRANCISCO.md) 826K | [Download, 10/26](https://sfelections.org/tools/election_data/datasets.php) | [Download, 12/25](https://sfelections.org/tools/election_data/datasets.php) |
-| [San Mateo](counties/SAN_MATEO.md) 744K | Request, 11/26 | [Layer, LIVE](https://gis.smcgov.org/maps25/rest/services/ACRE/ACRE_GIS/MapServer/0) |
-| [Siskiyou](counties/SISKIYOU.md) 42K | Request, 12/26 | [Layer, LIVE](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/ElectionPrecincts2022/FeatureServer/108)\* |
-| [Tehama](counties/TEHAMA.md) 65K | [Layer, 9/25](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Tehama_Voter_Registration_Precincts_2025_UMWjJf/FeatureServer/0) | [Layer, 2025](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Precinct_Blocks_2025_By_Registered_Voters/FeatureServer/0) |
+| County | Streets | Addresses | Precincts |
+| --- | --- | --- | --- |
+| [El Dorado](counties/EL_DORADO.md) 192K | Request, 11/26 | [Download, 11/26](https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Parcels/FeatureServer/1) | [Layer, LIVE](https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Precincts/FeatureServer/0) |
+| [Inyo](counties/INYO.md) 18K | [Layer, LIVE](https://gis.inyo.gov/server/rest/services/AttributedAddresses/FeatureServer/0)† | [Layer, LIVE](https://gis.inyo.gov/server/rest/services/AddressPoints/FeatureServer/0)† | [Layer, LIVE](https://gis.inyo.gov/server/rest/services/Election_Precincts/FeatureServer/1)† |
+| [Monterey](counties/MONTEREY.md) 434K | [Download, 8/26](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/) | [Layer, LIVE](https://maps.co.monterey.ca.us/server/rest/services/Locations/Addresses/FeatureServer/0) | [Download, 8/26](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/) |
+| [Plumas](counties/PLUMAS.md) 19K | Request, 12/26 | [Download, 7/26](https://plumascounty.us/DocumentCenter/View/8506) | Request, 2/26 |
+| [San Benito](counties/SAN_BENITO.md) 70K | [Layer, LIVE](https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/ArcOnline_Addresses/FeatureServer/0) | [Layer, LIVE](https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/ArcOnline_Addresses/FeatureServer/0) | [Layer, LIVE](https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/San_Benito_County_Base_Precincts_2026/FeatureServer/2) |
+| [San Francisco](counties/SAN_FRANCISCO.md) 826K | [Download, 10/26](https://sfelections.org/tools/election_data/datasets.php) | [Download, daily](https://data.sfgov.org/Geographic-Locations-and-Boundaries/San-Francisco-Addresses-with-Units-Enterprise-Addr/ramy-di5m) | [Download, 12/25](https://sfelections.org/tools/election_data/datasets.php) |
+| [San Mateo](counties/SAN_MATEO.md) 744K | Request, 11/26 | [Layer, LIVE](https://gis.smcgov.org/maps25/rest/services/PLANNING/PLN_LAYERS_DMZ/MapServer/33) | [Layer, LIVE](https://gis.smcgov.org/maps25/rest/services/ACRE/ACRE_GIS/MapServer/0) |
+| [Siskiyou](counties/SISKIYOU.md) 42K | Request, 12/26 | [Layer, LIVE](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_County_Public_Address_Points/FeatureServer/0) | [Layer, LIVE](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/ElectionPrecincts2022/FeatureServer/108)\* |
+| [Tehama](counties/TEHAMA.md) 65K | [Layer, 9/25](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Tehama_Voter_Registration_Precincts_2025_UMWjJf/FeatureServer/0) | [Download, 2026](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Tehama_County_Parcels_Public_2025_11_04/FeatureServer/0) | [Layer, 2025](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Precinct_Blocks_2025_By_Registered_Voters/FeatureServer/0) |
 
 ## Address points
 
