@@ -6,8 +6,10 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Santa Cruz Co
 
 ## Where the data comes from
 
-Both the precinct map and the addresses come from the county's own public map layers, which the lookup reads again each
-time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
+The precinct map is the county's public layer. Each address's precinct comes from the street data extract the county
+sent, December 2026, which the lookup uses but doesn't post; the county's public address points fill in addresses the
+extract doesn't list. A few precincts are newer than the map layer, so they answer without a map until the layer adds
+them.
 
 - GIS: https://services1.arcgis.com
 - Shapes: [`Precincts 4`](https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Precincts/FeatureServer/4) (6/26)
@@ -16,12 +18,12 @@ time it's rebuilt. When the county updates either layer, the lookup follows with
 
 ## Precincts
 
-The 633 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+The 637 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
 highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.
-173,564 of SWDB's 173,935 voters are in a precinct listed here.
+173,935 of SWDB's 173,935 voters are in a precinct listed here.
 
 | No. | Description | Voters |
 | --- | --- | --- |
@@ -233,6 +235,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [20373](https://lookup.usegis.org/#44-20373) | Whiskey Hill Rd | 3 |
 | [20374](https://lookup.usegis.org/#44-20374) | Whiskey Hill Rd | 19 |
 | [20375](https://lookup.usegis.org/#44-20375) | Fiesta Way, Rancho Rd, Highway 1 | 6 |
+| [20376](https://lookup.usegis.org/#44-20376) | Along Whiskey Hill Rd | 5 |
 | [20381](https://lookup.usegis.org/#44-20381) | La Selva Beach; Manresa Beach Rd, Sand Dollar Dr | 137 |
 | [20382](https://lookup.usegis.org/#44-20382) | La Selva Beach; along Oceanview Dr and Gospodnevich Rd | 13 |
 | [20384](https://lookup.usegis.org/#44-20384) | La Selva Beach; McQuaide Dr, Academy Rd | 91 |
@@ -311,7 +314,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [30049](https://lookup.usegis.org/#44-30049) | Braemoor Dr | 2 |
 | [30051](https://lookup.usegis.org/#44-30051) | N Escape Rd, Mill Creek Reservoir, N Escape Trl | 6 |
 | [30052](https://lookup.usegis.org/#44-30052) | China Grade Rd, Old Mill Rd, Huhtala Ln | 1 |
-| [30060](https://lookup.usegis.org/#44-30060) | Felton and Bonny Doon; Chinquapin Rd, Empire Grade | 154 |
+| [30060](https://lookup.usegis.org/#44-30060) | Felton and Bonny Doon; Empire Grade, Chinquapin Rd | 154 |
 | [30069](https://lookup.usegis.org/#44-30069) | Furlong Dr, McGivern Way | 2 |
 | [30070](https://lookup.usegis.org/#44-30070) | Bonny Doon; Feather Ln, Maverick Ct | 69 |
 | [30071](https://lookup.usegis.org/#44-30071) | Bonny Doon; McAmant Dr, Amant Dr | 106 |
@@ -319,6 +322,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [30074](https://lookup.usegis.org/#44-30074) | Bonny Doon; Furlong Dr, McGivern Way | 11 |
 | [30077](https://lookup.usegis.org/#44-30077) | Felton; near Felton Empire Rd | 0 |
 | [30079](https://lookup.usegis.org/#44-30079) | Felton; near Amant Dr | 0 |
+| [30121](https://lookup.usegis.org/#44-30121) | Santa Cruz; Chinquapin Rd, Spring Rd | 16 |
 | [31100](https://lookup.usegis.org/#44-31100) | Santa Cruz; Stanford Ave, Harrison Ave | 674 |
 | [31110](https://lookup.usegis.org/#44-31110) | Santa Cruz; Roxas St, Suburbia Ave | 679 |
 | [31130](https://lookup.usegis.org/#44-31130) | Santa Cruz; Ocean St, Dakota Ave | 151 |
@@ -370,7 +374,8 @@ highways, streets, lakes), linked to the precinct on the map.
 | [31510](https://lookup.usegis.org/#44-31510) | Santa Cruz; Crown Loop, Crown Ln | 355 |
 | [31520](https://lookup.usegis.org/#44-31520) | Santa Cruz; Glenn Coolidge Dr, Hagar Dr | 224 |
 | [31541](https://lookup.usegis.org/#44-31541) | Santa Cruz; Merrill Way, Garden Ct | 174 |
-| [31560](https://lookup.usegis.org/#44-31560) | Santa Cruz; Leonardo Ln, Heller Dr | 143 |
+| [31550](https://lookup.usegis.org/#44-31550) | Santa Cruz; Leonardo Ln, West Ct | 350 |
+| [31560](https://lookup.usegis.org/#44-31560) | Santa Cruz; Leonardo Ln, Engineering Loop | 143 |
 | [31590](https://lookup.usegis.org/#44-31590) | Santa Cruz; McLaughlin Dr, Steinhart Way | 410 |
 | [31600](https://lookup.usegis.org/#44-31600) | Santa Cruz; S Oakes Rd, Dry Pond | 486 |
 | [31601](https://lookup.usegis.org/#44-31601) | Santa Cruz; Beachview Ave, Western Dr | 593 |
@@ -413,6 +418,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [40267](https://lookup.usegis.org/#44-40267) | Mount Madonna Rd | 4 |
 | [40270](https://lookup.usegis.org/#44-40270) | Mount Madonna Rd | 13 |
 | [40300](https://lookup.usegis.org/#44-40300) | Raptor Rd, Green Valley Rd, Old Hazel Dell Rd | 38 |
+| [40301](https://lookup.usegis.org/#44-40301) | Hazel Dell Rd | 0 |
 | [40302](https://lookup.usegis.org/#44-40302) | Hazel Dell Rd, Sweetwood Way, Hazel Dell Hts | 67 |
 | [40303](https://lookup.usegis.org/#44-40303) | Corralitos; Wheelock Rd, Wheelock Way | 99 |
 | [40304](https://lookup.usegis.org/#44-40304) | Smith Rd, Simas Lake, Spring Hills Dr | 467 |
