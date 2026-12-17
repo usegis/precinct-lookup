@@ -391,6 +391,41 @@ describe('lookup', () => {
         expect(answer.text).toBe("There's more than one match. Please add St, Ave, etc.")
       })
     })
+
+    context('and the bare name is a street too', () => {
+      beforeEach(() => {
+        files['41/94015'] = { ...DALY_CITY, 'LYCETT ST': [[1, 99, '4156070']] }
+      })
+
+      context('whose range holds the number', () => {
+        beforeEach(() => { text = '51 Lycett St 94015' })
+
+        it('uses the bare name', () => {
+          expect(answer.text).toBe('56070: San Mateo County')
+        })
+      })
+
+      context('without a range for the number', () => {
+        context('and one street with a direction fits', () => {
+          beforeEach(() => {
+            delete files['41/94015']['S LYCETT ST']
+            text = '151 Lycett St 94015'
+          })
+
+          it('uses that street', () => {
+            expect(answer.text).toBe('56060: San Mateo County')
+          })
+        })
+
+        context('and two streets with a direction fit', () => {
+          beforeEach(() => { text = '151 Lycett St 94015' })
+
+          it('asks for more detail', () => {
+            expect(answer.text).toBe("There's more than one match. Please add St, Ave, etc.")
+          })
+        })
+      })
+    })
   })
 
   context('when a city follows the street without a comma', () => {

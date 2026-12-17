@@ -104,7 +104,7 @@ function matchingStreets (names: string[], typed: string): string[] {
   // Both spellings of a direction count, as data can hold W CIVIC CENTER DR and CIVIC CENTER DR W side by side.
   const moved = /^[NSEW] /.test(typed) ? `${typed.slice(2)} ${typed[0]}` : typed.replace(/^(.+) ([NSEW])$/, '$2 $1')
   const exact = names.filter((name) => name === typed || name === moved)
-  if (!exact.length) exact.push(...names.filter((name) => /^[NSEW] /.test(name) && name.slice(2) === typed))
+  if (!exact.length) exact.push(...withDirection(names, typed))
   if (exact.length) return exact
   const withCity = names.filter((name) => typed.startsWith(`${name} `))
   if (withCity.length) {
@@ -113,6 +113,10 @@ function matchingStreets (names: string[], typed: string): string[] {
   }
   const untyped = names.filter((name) => name.startsWith(`${typed} `))
   return untyped.length ? untyped : otherType(names, typed)
+}
+
+function withDirection (names: string[], typed: string): string[] {
+  return names.filter((name) => /^[NSEW] /.test(name) && name.slice(2) === typed)
 }
 
 // The same street with another type, as Sheriff Cady Ln for the Census's Sheriff Cady Rd.
@@ -144,8 +148,12 @@ function precinctsIn (streets: Streets, { number, street }: Address): string[] {
     const range = streets[name].find(([low, high]) => low % 2 === number % 2 && low <= number && number <= high)
     return range ? [range[2]] : []
   }
-  const found = matchingStreets(names, street).flatMap(inRange)
-  return found.length ? found : sameHighway(names, street).flatMap(inRange)
+  // A bare 11TH AVE without a range for the number gives way to S 11TH AVE.
+  for (const match of [matchingStreets, withDirection, sameHighway]) {
+    const found = match(names, street).flatMap(inRange)
+    if (found.length) return found
+  }
+  return []
 }
 
 export async function lookup (text: string, source: Source): Promise<Answer> {
