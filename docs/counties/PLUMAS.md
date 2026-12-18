@@ -13,8 +13,9 @@ keep the lookup current after each redraw without a new file.
 
 - Shapes: a file from the county (GIS Coordinator), February 2026; used to build the lookup, not posted
 - Form: [`plumascounty.us Plumas-County-Data-Use-Agreement-2017`](https://www.plumascounty.us/DocumentCenter/View/10339/Plumas-County-Data-Use-Agreement-2017) (data release form)
+- Street: a file from the county (Elections, `SGMJ001`), December 2026; used to build the lookup, not posted
 - Address: [`plumascounty.us View/8506`](https://plumascounty.us/DocumentCenter/View/8506) (`Address_Points_7_14_26.kml`, 7/26)
-- Lookup: 99.4% of the county's address points (25,228 of 25,374)
+- Lookup: 99.8%, against the county's own precinct for each address (11,834 of 11,853)
 
 ## Precincts
 
