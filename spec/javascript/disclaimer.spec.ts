@@ -63,6 +63,14 @@ describe('showDisclaimer', () => {
     })
   })
 
+  context('from a precinct with a decimal', () => {
+    beforeEach(() => { history.replaceState(null, '', '/disclaimer.html#41-510100.01') })
+
+    it('returns to the precinct', () => {
+      expect(back().getAttribute('href')).toBe('./#41-510100.01')
+    })
+  })
+
   context('from a county alone', () => {
     beforeEach(() => { history.replaceState(null, '', '/disclaimer.html#41') })
 
