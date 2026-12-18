@@ -18,8 +18,9 @@ most of a Census block's addresses in another precinct, the outline follows the 
 - SWDB: [`mprec_093_p26_v01.geojson.zip`](https://statewidedatabase.org/pub/data/P26/c093/mprec_093_p26_v01.geojson.zip)
 - GIS: https://services3.arcgis.com (siskiyou)
 - Shapes: [`ElectionPrecincts2022 108`](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/ElectionPrecincts2022/FeatureServer/108) (June 2022, patched with SWDB's pieces)
+- Street: a file from the county (Registrar, street guide), December 2026; used to build the lookup, not posted
 - Address: [`Siskiyou_County_Public_Address_Points 0`](https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_County_Public_Address_Points/FeatureServer/0)
-- Lookup: 99.9% of the county's address points (21,522 of 21,523); on the county's layer, patched with SWDB's map
+- Lookup: 99.8%, against the Registrar's street guide (19,790 of 19,830 address points on its streets)
 
 ## Precincts
 
