@@ -14,7 +14,7 @@ praising counties that share well and inviting the rest, never framing one as fa
 - The page reads `716-498`, `651-25` and `73-580` as one house number, then tries the first number; any other hyphenated
   number, like `1-49` or `1234-1236`, is its first number. County abbreviations such as `WY`
   and `TERR` as `WAY` and `TER`, the same as the build.
-- Tehama is built from its own street data (each address with its precinct) and 2025 precincts.
+- Tehama is built from its own addresses with precincts and 2025 precincts.
 - `precinct-lookup` 0.3.0 is on npm (2026-11-21), adding `npx precinct-lookup fetch <county>`; 0.2.1 (2026-11-20)
   brought aliases, hyphenated house numbers, highway names and the abbreviations; 0.2.0 is deprecated.
 - The page is on GitHub Pages at lookup.usegis.org (a CNAME at Network Solutions), since 2026-11-20, when the repo

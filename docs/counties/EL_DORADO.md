@@ -6,9 +6,9 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for El Dorado Cou
 
 ## Where the data comes from
 
-The precinct map is the county's public layer. Each address's precinct comes from the street data the county sent,
+The precinct map is the county's public layer. Each address's precinct comes from the street guide the county sent,
 November 2026, which the lookup uses but doesn't post; the county's public parcels fill in addresses it doesn't list.
-Every address in the street data comes back in its own precinct.
+Every address in the street guide comes back in its own precinct.
 
 - GIS: https://services.arcgis.com (ELDORADOCOUNTY)
 - Shapes: [`services.arcgis.com Precincts 0`](https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Precincts/FeatureServer/0) (8/26)

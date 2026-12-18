@@ -35,7 +35,7 @@ sources stand in for it:
 
 [GIS data by county](GIS_DATA.md) lists what each county publishes and which way it's built.
 
-- **Street data:** the most accurate source, each address with the precinct the county itself
+- **Addresses with precincts:** the most accurate source, each address with the precinct the county itself
   assigns it. Each side of a street starts as TIGER's possible numbers, and the county's addresses
   decide its precinct and where it changes, so no range is wrong for an address the county placed.
 - **Address points:** most counties publish each address with its location, but not its
@@ -57,7 +57,7 @@ sources stand in for it:
 
 - **Live layer or shapefile:** most counties publish their precinct boundaries, as a live map
   layer read at each build, or a shapefile.
-- **Table of addresses:** where a county's street data gives each address's precinct, that
+- **Table of addresses:** where a county gives each address's precinct, that
   decides the ranges, and the shapes only draw the map.
 - **SWDB map:** where a county hasn't published its own, SWDB's map stands in. SWDB builds its
   map after each election from what counties report, so it shows the last election's precincts,
@@ -72,13 +72,13 @@ For each county, the build measures the share of its own addresses the ranges an
 `npm run civic` tries every county's elections office and the largest counties' courthouses and
 jails.
 
-San Francisco's street data, ignored and then used as the answer key, measures the methods
+San Francisco's street guide, ignored and then used as the answer key, measures the methods
 themselves. Estimating from Census ranges and SWDB alone missed about 6,500 of its 223,562 homes:
 corner lots, new homes and houses along a precinct line, the addresses the county already knows.
 
 ```mermaid
 flowchart LR
-  S["Street data<br/>each address's precinct"] --> E(["Exact"])
+  S["Addresses<br/>with precincts"] --> E(["Exact"])
   M["Precinct map"] --> A(["99.9% answered"])
   P["Address points"] --> A
   C["Census and Statewide<br/>Database estimates"] --> X(["About 97% right"])
@@ -119,11 +119,11 @@ keeps anyway:
   they're set. That's when people look up their precinct, and months before SWDB publishes the
   lines. The same file a county sends SWDB for each statewide election is ideal.
 - **Addresses with a location,** as address points or parcels with a site address: house number,
-  street and zipcode, with no voter information.
+  street and zipcode.
 
-Better still is **street data:** every address with its precinct, so the lookup gives the county's
-own answer. Elections offices often have it already, called a street data extract or a street
-index, and a GIS team can publish the same thing as a precinct column on its address points, as
+Better still are **addresses with precincts,** so the lookup gives the county's own answer.
+Elections offices often have them already, in a report called a [street
+guide](https://usegis.org/tools/extract) or street data extract, and a GIS team can publish the same thing as a precinct column on its address points, as
 Inyo does.
 
 Any format works: a shapefile, GeoJSON, a CSV with latitude and longitude, or a link to a public
@@ -133,7 +133,7 @@ map layer.
 
 Three things any county office can do with what it already has:
 
-1. **Post your street index.** Elections systems keep each street's house-number ranges with
+1. **Post your street guide.** Elections systems keep each street's house-number ranges with
    their precinct, and can export them as a spreadsheet. Posted on the county website, it's all
    a lookup needs.
 2. **Share your 9-1-1 address points.** Dispatch keeps every address with its location. A copy

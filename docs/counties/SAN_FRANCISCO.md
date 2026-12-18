@@ -6,9 +6,9 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for San Francisco
 
 ## Where the data comes from
 
-Both come from the Department of Elections' downloads: the precinct shapefile and the street data extract, each address
-with its precinct. So the lookup gives the county's own answer for each address. The files are saved by hand each
-election, since the site turns away scripts.
+Both come from the Department of Elections' downloads: the precinct shapefile and the street guide, each address with
+its precinct. So the lookup gives the county's own answer for each address. The files are saved by hand each election,
+since the site turns away scripts.
 
 - Shapes: [`sfelections.org datasets.php`](https://sfelections.org/tools/election_data/datasets.php) (`SF_DOE_PREC_2025_12_10_pg.zip`, 12/25)
 - Street: [`sfelections.org datasets.php`](https://sfelections.org/tools/election_data/datasets.php) (`SGMJ001_StreetExtract`, 10/26)

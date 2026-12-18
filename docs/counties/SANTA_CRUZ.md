@@ -6,10 +6,9 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Santa Cruz Co
 
 ## Where the data comes from
 
-The precinct map is the county's public layer. Each address's precinct comes from the street data extract the county
-sent, December 2026, which the lookup uses but doesn't post; the county's public address points fill in addresses the
-extract doesn't list. A few precincts are newer than the map layer, so they answer without a map until the layer adds
-them.
+The precinct map is the county's public layer. Each address's precinct comes from the street guide the county sent,
+December 2026, which the lookup uses but doesn't post; the county's public address points fill in addresses the guide
+doesn't list. A few precincts are newer than the map layer, so they answer without a map until the layer adds them.
 
 - GIS: https://services1.arcgis.com
 - Shapes: [`Precincts 4`](https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Precincts/FeatureServer/4) (6/26)

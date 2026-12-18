@@ -6,9 +6,9 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for San Mateo Cou
 
 ## Where the data comes from
 
-The precinct map is the county's public layer. Each address's precinct comes from the street data extract the county
-sent, November 2026, which the lookup uses but doesn't post; the county's public address points fill in addresses the
-extract doesn't list, such as businesses. Every address with a voter comes back in its own precinct.
+The precinct map is the county's public layer. Each address's precinct comes from the street guide the county sent,
+November 2026, which the lookup uses but doesn't post; the county's public address points fill in addresses the guide
+doesn't list, such as businesses. Every address with a voter comes back in its own precinct.
 
 - GIS: https://gis.smcgov.org
 - Shapes: [`ACRE/ACRE_GIS 0`](https://gis.smcgov.org/maps25/rest/services/ACRE/ACRE_GIS/MapServer/0) (no date)

@@ -6,9 +6,9 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Monterey Coun
 
 ## Where the data comes from
 
-Both come from the Elections Department's downloads, August 2026: the precinct shapefile and the street data extract,
-each address with its precinct. So the lookup gives the county's own answer for each address. The files are saved by
-hand each election, since the site turns away scripts.
+Both come from the Elections Department's downloads, August 2026: the precinct shapefile and the street guide, each
+address with its precinct. So the lookup gives the county's own answer for each address. The files are saved by hand
+each election, since the site turns away scripts.
 
 - Shapes: [`countyofmonterey.gov voter-data-and-gis-shape-files`](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/) (`2026-11-03 Precincts.zip`, 8/26)
 - Street: [`countyofmonterey.gov voter-data-and-gis-shape-files`](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/) (`SGMJ001 Street Data.zip`, 8/26)
