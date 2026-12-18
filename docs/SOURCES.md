@@ -99,7 +99,8 @@ flowchart LR
   address.
   Plumas's Elections office sent its street extract within an hour of being asked, Santa
   Cruz's within two hours, and Siskiyou's Registrar shared its street guide, every street range
-  with its precinct, the same day.
+  with its precinct, the same day. Mendocino's Elections office sent the same kind of report
+  the next morning.
 - **Current precincts, ready for the next election:** Los Angeles, San Diego, Sacramento,
   Alameda, Solano, Butte and others keep a live precinct layer; Santa Barbara posts each
   election's shapefile, and Placer sent its September map within days of being asked.

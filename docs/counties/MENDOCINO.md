@@ -6,22 +6,25 @@ Where the [precinct lookup](https://lookup.usegis.org/)'s data for Mendocino Cou
 
 ## Where the data comes from
 
-The precinct map is the county's public layer. The addresses are address points the county sent, November 2026, which
-the lookup uses but doesn't post. The same points as a public layer would keep the lookup current without a new file.
+The precinct map is the county's public layer. The street ranges come from the Elections office's street detail report,
+which lists each street range with its precinct; address points the county sent, November 2026, fill in streets the
+report doesn't list. The lookup doesn't post either file. The same points as a public layer, and a new report after each
+redraw, would keep the lookup current.
 
 - GIS: https://services5.arcgis.com (mendocino-county)
 - Shapes: [`Voter_Precincts_2026_view 0`](https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Voter_Precincts_2026_view/FeatureServer/0) (9/26)
+- Street: a file from the county (Elections, street detail report), December 2026; used to build the lookup, not posted
 - Address: a file from the county (GIS Coordinator), November 2026; used to build the lookup, not posted
-- Lookup: 99.8% of the county's address points (42,751 of 42,801)
+- Lookup: 99.87%, against the Elections office's street detail report (37,877 of 37,926 address points on its streets)
 
 ## Precincts
 
-The 420 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+The 416 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
 highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.
-53,932 of SWDB's 53,994 voters are in a precinct listed here.
+53,953 of SWDB's 53,994 voters are in a precinct listed here.
 
 **Name:** the county's own name for the precinct, as the county writes it.
 
@@ -46,7 +49,6 @@ highways, streets, lakes), linked to the precinct on the map.
 | [110080.01](https://lookup.usegis.org/#23-110080.01) | Norgard South | Ukiah; El Roble Rd, Taylor Dr | 0 |
 | [110081](https://lookup.usegis.org/#23-110081) | Plant Road | Ukiah; Plant Rd | 0 |
 | [110082](https://lookup.usegis.org/#23-110082) | El Roble | Ukiah; Cox Schroeder Rd, El Roble Rd | 13 |
-| [110083](https://lookup.usegis.org/#23-110083) | Hastings | Ukiah; along Hastings Rd and Hastings Frontage Rd | 5 |
 | [110083.01](https://lookup.usegis.org/#23-110083.01) | Airport South | Ukiah; Norgard Ln | 0 |
 | [110110](https://lookup.usegis.org/#23-110110) | Spring Valley | Potter Valley; W Side Potter Valley Rd, Co Rd 240 | 269 |
 | [110111](https://lookup.usegis.org/#23-110111) | Lower Potter | Pine Ave, Burris Ln, Midmountain Rd | 118 |
@@ -102,7 +104,6 @@ highways, streets, lakes), linked to the precinct on the map.
 | [110363](https://lookup.usegis.org/#23-110363) | Fern Canyon | Rosemary Hill Ranch Rd, Vokayo Tribe Ranch Rd, Yokayo Ranch Rd | 178 |
 | [110400](https://lookup.usegis.org/#23-110400) | Forsythe Creek | Uva Dr, Forsythe Dr, Bel Arbres Dr | 280 |
 | [110402](https://lookup.usegis.org/#23-110402) | Vineyard Oaks | Central Ave, Frontage Rd, Uva Dr | 20 |
-| [110406](https://lookup.usegis.org/#23-110406) | Riverbank | Near Westerly Pl | 0 |
 | [110407](https://lookup.usegis.org/#23-110407) | West Fork | Carter Ln, Hollowtree Rd | 0 |
 | [110410](https://lookup.usegis.org/#23-110410) | Lennix | Lorene Rd, Finne Rd, Oman Rd | 82 |
 | [110500](https://lookup.usegis.org/#23-110500) | Hopland | Hopland; Macmillan Dr, Ralph Bettcher Dr | 229 |
@@ -114,6 +115,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [110506](https://lookup.usegis.org/#23-110506) | Pine Mountain | Pine Mountain Rd, Adobe Creek Rd, Old Toll Rd | 20 |
 | [110507](https://lookup.usegis.org/#23-110507) | McNab | Near Nelson Ranch Rd | 0 |
 | [110508](https://lookup.usegis.org/#23-110508) | Russian East | Hopland; Old River Rd, Nelson Ranch Rd | 200 |
+| [110509](https://lookup.usegis.org/#23-110509) | East Feliz | McNab Ranch Rd, Butler Ranch Rd | 8 |
 | [110510](https://lookup.usegis.org/#23-110510) | Roemer Dairy | Romers Dairy Rd, Burke Hill Rd, Burke Hill Dr | 4 |
 | [110511](https://lookup.usegis.org/#23-110511) | South Willow | Butler Ranch Rd, Nelson Ranch Rd, Burke Hill Rd | 8 |
 | [110512](https://lookup.usegis.org/#23-110512) | North Hensley | Doolittle Rd, 1st Ave, Pomo Ln | 118 |
@@ -127,6 +129,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [210011](https://lookup.usegis.org/#23-210011) | Doolin Canyon | Doolan Canyon Dr | 6 |
 | [210012](https://lookup.usegis.org/#23-210012) | Doolin Creek | Helen Ave | 0 |
 | [210014](https://lookup.usegis.org/#23-210014) | Banker | Ukiah | 0 |
+| [210020](https://lookup.usegis.org/#23-210020) | Beltrami | Ukiah; near Banker Blvd | 2 |
 | [210050](https://lookup.usegis.org/#23-210050) | Tokay | Malaga Dr, Tokay Ave, Tokay Ln | 185 |
 | [210051](https://lookup.usegis.org/#23-210051) | Laws | Thompson Ave, Poulos Ct, Beacon Ln | 249 |
 | [210070](https://lookup.usegis.org/#23-210070) | Masonite | Brunner St, Briggs St, Brush St | 69 |
@@ -228,7 +231,6 @@ highways, streets, lakes), linked to the precinct on the map.
 | [320041](https://lookup.usegis.org/#23-320041) | Turner Creek | Foothill, Poonkinney Rd, Cemetery Ln | 0 |
 | [320042](https://lookup.usegis.org/#23-320042) | Vista | Near Covelo Rd | 2 |
 | [320043](https://lookup.usegis.org/#23-320043) | Grist Creek | Covelo; S Airport Rd, Concow Blvd | 191 |
-| [320044](https://lookup.usegis.org/#23-320044) | Etsel | Near East Ln | 0 |
 | [320050](https://lookup.usegis.org/#23-320050) | Round Valley | Co Rte M1, Howard Lake, Mendocino Pass Rd | 138 |
 | [320051](https://lookup.usegis.org/#23-320051) | Dobie | Covelo; Hill Rd, East Ln | 168 |
 | [320052](https://lookup.usegis.org/#23-320052) | Hill Road | Hinman Ln, Eel River Ranch Rd | 1 |
@@ -249,7 +251,6 @@ highways, streets, lakes), linked to the precinct on the map.
 | [410016](https://lookup.usegis.org/#23-410016) | West Walker | Williams Ranch Rd | 5 |
 | [410017](https://lookup.usegis.org/#23-410017) | Bell Springs | Bell Springs Rd, Lundblade Ranch Rd, Registered Guest Rd | 162 |
 | [410018](https://lookup.usegis.org/#23-410018) | Spyrock | Crest View Rd, Yellow Star Rd, Spy Rock Rd | 42 |
-| [410019](https://lookup.usegis.org/#23-410019) | West Burbeck | Redwood Creek Rd | 0 |
 | [410020](https://lookup.usegis.org/#23-410020) | West Swamp | Condor Rd, Eagle, Timber Rd | 18 |
 | [410021](https://lookup.usegis.org/#23-410021) | Blue Jay | Black Bart Dr, Walker Lake Rd, Blue Jay Ln | 81 |
 | [410022](https://lookup.usegis.org/#23-410022) | Three Chop | Rd 1000, Irmulco Rd, Rd 250 | 18 |
@@ -273,10 +274,9 @@ highways, streets, lakes), linked to the precinct on the map.
 | [430051](https://lookup.usegis.org/#23-430051) | Twin Rock | Dann Cr Rd, Little Dan Creek Rd, Arnette Dr | 63 |
 | [430052](https://lookup.usegis.org/#23-430052) | Mad Creek | Hermitage Rd | 5 |
 | [440010](https://lookup.usegis.org/#23-440010) | Caspar | Caspar; Old Caspar Rail Rd, Gibney Ln | 295 |
-| [440011](https://lookup.usegis.org/#23-440011) | Roads End | Mitchell Creek Dr | 0 |
 | [440020](https://lookup.usegis.org/#23-440020) | Caspar Orchard | Caspar Orchard Rd, Little Lake Rd, Caspar Logging | 0 |
 | [440022](https://lookup.usegis.org/#23-440022) | Caspar Town | Caspar; Fern Creek Rd, Caspar Rd | 246 |
-| [440023](https://lookup.usegis.org/#23-440023) | Jug Handle Creek | Miychelcreek Rd, Gibney Ln, Mitchell Creek Dr | 70 |
+| [440023](https://lookup.usegis.org/#23-440023) | Jug Handle Creek | Miychelcreek Rd, Mitchell Creek Dr, Gibney Ln | 70 |
 | [440033](https://lookup.usegis.org/#23-440033) | Russian Gulch | Caspar; Caspar Little Lake Rd, Co Rd 409 | 414 |
 | [440040](https://lookup.usegis.org/#23-440040) | MacKerricher | Cleone; Lake Cleone, Mackerricher State Park Rd | 525 |
 | [440050](https://lookup.usegis.org/#23-440050) | Cleone | Cleone; Nameless Ln, O Bayley Dr | 309 |
@@ -286,8 +286,6 @@ highways, streets, lakes), linked to the precinct on the map.
 | [440071](https://lookup.usegis.org/#23-440071) | Noyo Acres | Noyo Acres Dr, Gorstrom Ln, Camille Dr | 203 |
 | [440072](https://lookup.usegis.org/#23-440072) | Summers | Brush Creek Rd, Thomas Ln, Hanson Rd | 255 |
 | [440074](https://lookup.usegis.org/#23-440074) | South Fork | Fort Bragg; Sangra la Ln, Swithenbank Ln | 181 |
-| [440081](https://lookup.usegis.org/#23-440081) | Bunker Gulch | Caspar Orchard Rd, Hare Creek, Gravel Pit Rd | 0 |
-| [440082](https://lookup.usegis.org/#23-440082) | State Forest | Simpson Ln | 0 |
 | [440083](https://lookup.usegis.org/#23-440083) | Hare Creek | Fort Bragg; Porterfield Ln, Trillium Ln | 306 |
 | [440090](https://lookup.usegis.org/#23-440090) | Alpine | Riley Ridge Rd, Northspur Rd, Fort Bragg-Sherwood Rd | 3 |
 | [440091](https://lookup.usegis.org/#23-440091) | Cedar | Fort Bragg; Dennison Ln, Marsben Ln | 183 |
@@ -337,14 +335,15 @@ highways, streets, lakes), linked to the precinct on the map.
 | [444133](https://lookup.usegis.org/#23-444133) | Noyo Point | Fort Bragg; N Noyo Point Rd, Noyo Point Rd | 5 |
 | [444134](https://lookup.usegis.org/#23-444134) | Canyon View | Fort Bragg | 0 |
 | [444140](https://lookup.usegis.org/#23-444140) | Cypress | Fort Bragg; Kemppe Way, River Dr | 282 |
+| [444150](https://lookup.usegis.org/#23-444150) | Madsen | Fort Bragg | 0 |
 | [444160](https://lookup.usegis.org/#23-444160) | Jackson | Jack of Hearts Rd, Branscomb Rd, Wilderness Lodge Rd | 149 |
 | [510030](https://lookup.usegis.org/#23-510030) | Ridgewood | Walker Lake, Walker Lake Rd, Lakeview Dr | 218 |
 | [510040](https://lookup.usegis.org/#23-510040) | Low Gap | Masonite Industrial Rd, Low Gap Rd, Running Springs Ranch Rd | 93 |
-| [510040.01](https://lookup.usegis.org/#23-510040.01) | Sozzoni South | Ukiah | 0 |
 | [510041](https://lookup.usegis.org/#23-510041) | Pinoleville | Along Pinoleville Rd and Pinoleville Dr | 35 |
 | [510042](https://lookup.usegis.org/#23-510042) | Ackerman Creek | Orr Springs Rd, Lovers Ln, Parducci Rd | 10 |
 | [510043](https://lookup.usegis.org/#23-510043) | Ranch | Near Orr Springs Rd | 2 |
 | [510044](https://lookup.usegis.org/#23-510044) | York Creek | Parducci Rd | 1 |
+| [510045](https://lookup.usegis.org/#23-510045) | Valley View | Near Masonite Industrial Rd | 0 |
 | [510046](https://lookup.usegis.org/#23-510046) | Hensley Creek | Hensley Creek Rd, Pinoleville Rd, Pinoleville Dr | 152 |
 | [510046.01](https://lookup.usegis.org/#23-510046.01) | Hensley South | Lovers Ln | 0 |
 | [510046.02](https://lookup.usegis.org/#23-510046.02) | Hensley North | Near Hensley Creek Rd | 0 |
@@ -354,7 +353,6 @@ highways, streets, lakes), linked to the precinct on the map.
 | [510052](https://lookup.usegis.org/#23-510052) | Fircrest | Crestview Dr, Fircrest Dr | 37 |
 | [510053](https://lookup.usegis.org/#23-510053) | Spanish Canyon | Spanish Canyon Dr, Canyon Ct, Canyon Court Rd | 38 |
 | [510060](https://lookup.usegis.org/#23-510060) | Pine Ridge | Ukiah; Pine Ridge Rd, Low Gap Ranch | 73 |
-| [510070](https://lookup.usegis.org/#23-510070) | Rice | Near Hoe Rd | 0 |
 | [510071](https://lookup.usegis.org/#23-510071) | Russel Brook | Comptche Rd | 4 |
 | [510084](https://lookup.usegis.org/#23-510084) | Russian River | Mountain House Rd, Duncan Springs Rd, Echo Station Rd | 30 |
 | [510090](https://lookup.usegis.org/#23-510090) | West Sanel | Old Hopland Yorkville Rd, Co Rd 110, Mc Nab Creek | 176 |
@@ -375,14 +373,15 @@ highways, streets, lakes), linked to the precinct on the map.
 | [510150](https://lookup.usegis.org/#23-510150) | Jefferson | Adams St, Monroe St, Jefferson Ln | 118 |
 | [510500](https://lookup.usegis.org/#23-510500) | Eldridge Creek | Gold Gulch Rd | 0 |
 | [510501](https://lookup.usegis.org/#23-510501) | Conrad | Conrad Rd, Oman Rd | 9 |
-| [510503](https://lookup.usegis.org/#23-510503) | Vineyard View | Parducci Rd | 0 |
 | [510504](https://lookup.usegis.org/#23-510504) | Feedlot | N Lovers Ln, Millview Rd, Kuki Rd | 56 |
 | [510505](https://lookup.usegis.org/#23-510505) | Zinfandel | Zinfandel Dr, Alicante Ln, George Pl | 197 |
 | [510506](https://lookup.usegis.org/#23-510506) | Ukiah North | Chablis Dr, Sherry Dr, Gamay Pl | 369 |
 | [510507](https://lookup.usegis.org/#23-510507) | Tandy | Ukiah | 0 |
+| [510508](https://lookup.usegis.org/#23-510508) | South Doolin | Crestview Dr | 6 |
 | [510509](https://lookup.usegis.org/#23-510509) | East Forsythe | Lennix Dr, Oman Rd, Bel Arbres Dr | 26 |
 | [510510](https://lookup.usegis.org/#23-510510) | North Doolin | Doolan Canyon Dr | 8 |
 | [510511](https://lookup.usegis.org/#23-510511) | West Tedford | Along Beacon Ln and Beacon Dr | 7 |
+| [510512](https://lookup.usegis.org/#23-510512) | West Gulch | Russian Gulch State Park | 10 |
 | [510514](https://lookup.usegis.org/#23-510514) | Grace Hudson | Blue Bonnet Dr, S Dora St, Fircrest Dr | 70 |
 | [510515](https://lookup.usegis.org/#23-510515) | Fircrest South | Fircrest Dr | 33 |
 | [510516](https://lookup.usegis.org/#23-510516) | Radical Ridge | Fred Macmurray Ln, Radical Ridge Rd, Main Ranch Rd | 50 |
