@@ -67,10 +67,12 @@ county's `DISCLAIMER.txt` with its files.
 
 Each county's ranges come from the best it publishes: each address with its precinct, address
 points or parcels placed on its precinct map, or Census TIGER where there's nothing else.
-[Sources](docs/SOURCES.md) explains the approach, [GIS data by county](docs/GIS_DATA.md) lists what
-each county publishes, and [Public precinct data](docs/PUBLIC_PRECINCT_DATA.md) shows why a county
-publishing each address's precinct matters most. The file layout, build rules and how to make
-ranges for your own area are in [Developer notes](docs/DEVELOPER.md).
+[Sources](docs/SOURCES.md) explains the approach and what a county can share, and
+[GIS data by county](docs/GIS_DATA.md) lists what each county publishes. The file layout, build
+rules and how to make ranges for your own area are in [Developer notes](docs/DEVELOPER.md).
+
+This repo shares the finished street ranges and outlines. The tools that build them aren't here yet,
+while we're still working out the best way to handle each county's data.
 
 The code is MIT; the data in `counties/` is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
 crediting each county's sources, unless a county's `DISCLAIMER.txt` lists its own license.

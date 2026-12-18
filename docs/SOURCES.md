@@ -68,11 +68,29 @@ sources stand in for it:
 
 ## Checking the results
 
-For each county, the build measures the share of its own addresses the ranges answer. San
-Francisco's street data, ignored and then used as the answer key, measures the methods
-themselves; `npm run civic` tries every county's elections office and the largest counties'
-courthouses and jails; and [Public precinct data](PUBLIC_PRECINCT_DATA.md) explains why
-counties publishing each address's precinct ahead of each election matters most.
+For each county, the build measures the share of its own addresses the ranges answer, and
+`npm run civic` tries every county's elections office and the largest counties' courthouses and
+jails.
+
+San Francisco's street data, ignored and then used as the answer key, measures the methods
+themselves. Estimating from Census ranges and SWDB alone missed about 6,500 of its 223,562 homes:
+corner lots, new homes and houses along a precinct line, the addresses the county already knows.
+
+```mermaid
+flowchart LR
+  S["Street data<br/>each address's precinct"] --> E(["Exact"])
+  M["Precinct map"] --> A(["99.9% answered"])
+  P["Address points"] --> A
+  C["Census and Statewide<br/>Database estimates"] --> X(["About 97% right"])
+  classDef good fill:#dff0d8,stroke:#3c763d
+  classDef warn fill:#fff4c2,stroke:#d4a017
+  classDef county fill:#d5f5ef,stroke:#0d9488
+  classDef other fill:#f1f1f1,stroke:#999999
+  class E,A good
+  class X warn
+  class S,M,P county
+  class C other
+```
 
 ## Counties leading the way
 
@@ -96,10 +114,19 @@ precinct, supervisor and districts, and its ranges are 99.9% right.
 Most counties already publish one of the two pieces. The other is usually a layer the county
 keeps anyway:
 
-- **Precincts for the coming election,** as a public layer, as soon as they're set. That's when
-  people look up their precinct, and months before SWDB publishes the lines.
-- **Addresses with a location,** as address points or parcels with a site address. Adding
-  each address's precinct, as Inyo does, makes the county's own answer the lookup's answer.
+- **Precincts for the coming election,** with each precinct's number, as a public layer, as soon as
+  they're set. That's when people look up their precinct, and months before SWDB publishes the
+  lines. The same file a county sends SWDB for each statewide election is ideal.
+- **Addresses with a location,** as address points or parcels with a site address: house number,
+  street and zipcode, with no voter information.
+
+Better still is **street data:** every address with its precinct, so the lookup gives the county's
+own answer. Elections offices often have it already, called a street data extract or a street
+index, and a GIS team can publish the same thing as a precinct column on its address points, as
+Inyo does.
+
+Any format works: a shapefile, GeoJSON, a CSV with latitude and longitude, or a link to a public
+map layer.
 
 ## No GIS? No problem
 
