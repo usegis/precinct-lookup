@@ -20,7 +20,7 @@ line has a file in each county. Which races a precinct votes in is left to whate
 
 ## How the ranges are built
 
-- Where a county publishes addresses with their precincts, the ranges come straight from them.
+- Where a county publishes attributed addresses, each with its precinct, the ranges come straight from them.
 - Otherwise real addresses come first: each address point placed on the county's map, with
   runs of house numbers in one precinct on one side of a street becoming ranges.
 - The rest of a street comes from Census, around those ranges. A side whose whole
@@ -39,7 +39,7 @@ line has a file in each county. Which races a precinct votes in is left to whate
 | SWDB precinct shapes, where the county publishes none | Each precinct's shape, possibly out of date |
 | County address points | Real addresses and where they are |
 | County parcels with site addresses, where there are no address points | Each parcel's middle stands in for an address point |
-| County addresses with precincts, where there are any | Each address's precinct, from the county |
+| County attributed addresses, where there are any | Each address's precinct, from the county |
 
 This repo publishes the ranges and the page that reads them; the build that makes `counties/` isn't part of it.
 

@@ -35,7 +35,7 @@ sources stand in for it:
 
 [GIS data by county](GIS_DATA.md) lists what each county publishes and which way it's built.
 
-- **Addresses with precincts:** the most accurate source, each address with the precinct the county itself
+- **Attributed addresses:** the most accurate source, each site address with the precinct the county itself
   assigns it. Each side of a street starts as TIGER's possible numbers, and the county's addresses
   decide its precinct and where it changes, so no range is wrong for an address the county placed.
 - **Address points:** most counties publish each address with its location, but not its
@@ -78,7 +78,7 @@ corner lots, new homes and houses along a precinct line, the addresses the count
 
 ```mermaid
 flowchart LR
-  S["Addresses<br/>with precincts"] --> E(["Exact"])
+  S["Attributed<br/>addresses"] --> E(["Exact"])
   M["Precinct map"] --> A(["99.9% answered"])
   P["Address points"] --> A
   C["Census and Statewide<br/>Database estimates"] --> X(["About 97% right"])
@@ -121,9 +121,9 @@ keeps anyway:
 - **Addresses with a location,** as address points or parcels with a site address: house number,
   street and zipcode.
 
-Better still are **addresses with precincts,** so the lookup gives the county's own answer.
-Elections offices often have them already, in a report called a [street
-guide](https://usegis.org/tools/extract) or street data extract, and a GIS team can publish the same thing as a precinct column on its address points, as
+Better still are **[attributed addresses](https://usegis.org/tools/attributed),** each site address with
+its precinct, so the lookup gives the county's own answer. Elections offices often have them already,
+in a report called a street guide or street data extract, and a GIS team can publish the same thing as a precinct column on its address points, as
 Inyo does.
 
 Any format works: a shapefile, GeoJSON, a CSV with latitude and longitude, or a link to a public
