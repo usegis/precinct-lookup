@@ -24,7 +24,7 @@ highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.
-53,921 of SWDB's 53,994 voters are in a precinct listed here.
+53,994 of SWDB's 53,994 voters are in a precinct listed here.
 
 **Name:** the county's own name for the precinct, as the county writes it.
 
@@ -45,11 +45,11 @@ highways, streets, lakes), linked to the precinct on the map.
 | [110051](https://lookup.usegis.org/#23-110051) | Coyote Dam | Rafello Dr | 3 |
 | [110052](https://lookup.usegis.org/#23-110052) | Lake Mendocino | Rafello Dr, Deerwood Dr, Lake Mendocino | 13 |
 | [110053](https://lookup.usegis.org/#23-110053) | Lakeview | Lake Mendocino, Lake Ridge Rd, Rafello Dr | 15 |
-| [110070.01](https://lookup.usegis.org/#23-110070.01) | Maverick | Ford Rd, Riverwell St, River St | 0 |
-| [110080.01](https://lookup.usegis.org/#23-110080.01) | Norgard South | Ukiah; El Roble Rd, Taylor Dr | 0 |
+| [110070.01](https://lookup.usegis.org/#23-110070.01) | Maverick | Ford Rd, Riverwell St, River St | 11 |
+| [110080.01](https://lookup.usegis.org/#23-110080.01) | Norgard South | Ukiah; El Roble Rd, Taylor Dr | 25 |
 | [110081](https://lookup.usegis.org/#23-110081) | Plant Road | Ukiah; Plant Rd | 0 |
 | [110082](https://lookup.usegis.org/#23-110082) | El Roble | Ukiah; Cox Schroeder Rd, El Roble Rd | 13 |
-| [110083.01](https://lookup.usegis.org/#23-110083.01) | Airport South | Ukiah; Norgard Ln | 0 |
+| [110083.01](https://lookup.usegis.org/#23-110083.01) | Airport South | Ukiah; Norgard Ln | 5 |
 | [110110](https://lookup.usegis.org/#23-110110) | Spring Valley | Potter Valley; W Side Potter Valley Rd, Co Rd 240 | 269 |
 | [110111](https://lookup.usegis.org/#23-110111) | Lower Potter | Pine Ave, Burris Ln, Midmountain Rd | 118 |
 | [110120](https://lookup.usegis.org/#23-110120) | Power House | Potter Valley; Powerhouse Rd, N Busch Rd | 416 |
@@ -76,11 +76,11 @@ highways, streets, lakes), linked to the precinct on the map.
 | [110220](https://lookup.usegis.org/#23-110220) | River | Ukiah; Ruddick Cunningham Rd, Old River Rd | 113 |
 | [110230](https://lookup.usegis.org/#23-110230) | Riverside | Vista del Lago Rd, Elledge Rd, Old Lake County Rd | 105 |
 | [110231](https://lookup.usegis.org/#23-110231) | Mewhinney Creek | Horseshoe Cir, Middle Mountain Firebreak, Potter Valley Rd | 63 |
-| [110240](https://lookup.usegis.org/#23-110240) | Rogina North | Ukiah; Redemeyer Rd, Fawnwood Dr | 297 |
-| [110240.01](https://lookup.usegis.org/#23-110240.01) | El Dorado | Vista Verde Rd, El Dorado Rd, Sequoia Plz | 0 |
+| [110240](https://lookup.usegis.org/#23-110240) | Rogina North | Ukiah; Redemeyer Rd, Fawnwood Dr | 86 |
+| [110240.01](https://lookup.usegis.org/#23-110240.01) | El Dorado | Vista Verde Rd, El Dorado Rd, Sequoia Plz | 211 |
 | [110240.02](https://lookup.usegis.org/#23-110240.02) | Masonite Mill | Masonite Rd | 0 |
-| [110250](https://lookup.usegis.org/#23-110250) | Rogina South | Watson Rd, Vichy Hills Dr, Quail Dr | 496 |
-| [110250.01](https://lookup.usegis.org/#23-110250.01) | Appolinaris | Appolinaris Dr, Tehuacan Rd, Saint Yorre Ct | 0 |
+| [110250](https://lookup.usegis.org/#23-110250) | Rogina South | Watson Rd, Vichy Hills Dr, Quail Dr | 314 |
+| [110250.01](https://lookup.usegis.org/#23-110250.01) | Appolinaris | Appolinaris Dr, Tehuacan Rd, Saint Yorre Ct | 182 |
 | [110251](https://lookup.usegis.org/#23-110251) | Vichy Spring | Blm Acess Rd, Vichy Springs Rd | 8 |
 | [110252](https://lookup.usegis.org/#23-110252) | Ridge Road | Along Ridge Rd | 1 |
 | [110260](https://lookup.usegis.org/#23-110260) | San Hedrin | Ridgeway Hwy, Oat Gap Rd, Co Rd M6 | 106 |
@@ -93,8 +93,8 @@ highways, streets, lakes), linked to the precinct on the map.
 | [110323](https://lookup.usegis.org/#23-110323) | Coyote Valley | Calpella; Marina Dr, Lake Mendocino | 4 |
 | [110324](https://lookup.usegis.org/#23-110324) | Marina | Calpella; Black Oak Dr, Lake Ridge Rd | 67 |
 | [110325](https://lookup.usegis.org/#23-110325) | Milani | Near E Side Calpella Rd | 0 |
-| [110330](https://lookup.usegis.org/#23-110330) | Deerwood | Deerwood Dr, Wildwood Rd, Hulda Dr | 384 |
-| [110330.01](https://lookup.usegis.org/#23-110330.01) | Nicoll | River View Dr, Twin Rivers Dr | 0 |
+| [110330](https://lookup.usegis.org/#23-110330) | Deerwood | Deerwood Dr, Wildwood Rd, Hulda Dr | 365 |
+| [110330.01](https://lookup.usegis.org/#23-110330.01) | Nicoll | River View Dr, Twin Rivers Dr | 19 |
 | [110331](https://lookup.usegis.org/#23-110331) | Sulphur Creek | Near Rafello Dr | 8 |
 | [110332](https://lookup.usegis.org/#23-110332) | Fawnwood | Rafello Dr, Service Rd, Hulda | 19 |
 | [110340](https://lookup.usegis.org/#23-110340) | Mesa | Redwood Valley; Colony Dr, Road E | 382 |
@@ -161,8 +161,8 @@ highways, streets, lakes), linked to the precinct on the map.
 | [211140](https://lookup.usegis.org/#23-211140) | South Main | Ukiah; S Main St, Mason St | 308 |
 | [211150](https://lookup.usegis.org/#23-211150) | Maple | Ukiah; Maple Ave, Fairway Ave | 310 |
 | [211160](https://lookup.usegis.org/#23-211160) | Mendocino Garden | Ukiah; Mendocino Dr, Banker Blvd | 437 |
-| [211161](https://lookup.usegis.org/#23-211161) | Mendocino Place | Mendocino Pl | 6 |
-| [211161.01](https://lookup.usegis.org/#23-211161.01) | Mendocino West | Ukiah; Mendocino Pl | 0 |
+| [211161](https://lookup.usegis.org/#23-211161) | Mendocino Place | Mendocino Pl | 5 |
+| [211161.01](https://lookup.usegis.org/#23-211161.01) | Mendocino West | Ukiah; Mendocino Pl | 1 |
 | [211170](https://lookup.usegis.org/#23-211170) | Nokomis | Ukiah; Marwen Dr, Nokomis Dr | 258 |
 | [211171](https://lookup.usegis.org/#23-211171) | Rose | Ukiah; Rose Ave, Yokayo Dr | 152 |
 | [211172](https://lookup.usegis.org/#23-211172) | Baywood | Ukiah; Laurel Ave, Baywood Ct | 107 |
@@ -344,12 +344,12 @@ highways, streets, lakes), linked to the precinct on the map.
 | [510043](https://lookup.usegis.org/#23-510043) | Ranch | Near Orr Springs Rd | 2 |
 | [510044](https://lookup.usegis.org/#23-510044) | York Creek | Parducci Rd | 1 |
 | [510045](https://lookup.usegis.org/#23-510045) | Valley View | Near Masonite Industrial Rd | 0 |
-| [510046](https://lookup.usegis.org/#23-510046) | Hensley Creek | Hensley Creek Rd, Pinoleville Rd, Pinoleville Dr | 152 |
-| [510046.01](https://lookup.usegis.org/#23-510046.01) | Hensley South | Lovers Ln | 0 |
+| [510046](https://lookup.usegis.org/#23-510046) | Hensley Creek | Hensley Creek Rd, Pinoleville Rd, Pinoleville Dr | 109 |
+| [510046.01](https://lookup.usegis.org/#23-510046.01) | Hensley South | Lovers Ln | 43 |
 | [510046.02](https://lookup.usegis.org/#23-510046.02) | Hensley North | Near Hensley Creek Rd | 0 |
 | [510050](https://lookup.usegis.org/#23-510050) | Toyon | Gobalet Ln, Toyon Rd, Meadowbrook Ln | 290 |
-| [510051](https://lookup.usegis.org/#23-510051) | Oak Knoll | Oak Knoll Rd | 14 |
-| [510051.01](https://lookup.usegis.org/#23-510051.01) | Spanish Mountain | Oak Knoll Rd, Crestview Dr | 0 |
+| [510051](https://lookup.usegis.org/#23-510051) | Oak Knoll | Oak Knoll Rd | 10 |
+| [510051.01](https://lookup.usegis.org/#23-510051.01) | Spanish Mountain | Oak Knoll Rd, Crestview Dr | 4 |
 | [510052](https://lookup.usegis.org/#23-510052) | Fircrest | Crestview Dr, Fircrest Dr | 37 |
 | [510053](https://lookup.usegis.org/#23-510053) | Spanish Canyon | Spanish Canyon Dr, Canyon Ct, Canyon Court Rd | 38 |
 | [510060](https://lookup.usegis.org/#23-510060) | Pine Ridge | Ukiah; Pine Ridge Rd, Low Gap Ranch | 73 |
@@ -362,8 +362,8 @@ highways, streets, lakes), linked to the precinct on the map.
 | [510095](https://lookup.usegis.org/#23-510095) | Mountain House | Mountain House Rd | 4 |
 | [510096](https://lookup.usegis.org/#23-510096) | Edwards Creek | Near Highway 128 | 0 |
 | [510097](https://lookup.usegis.org/#23-510097) | Feliz Creek | McNab Ranch Rd | 0 |
-| [510100](https://lookup.usegis.org/#23-510100) | Stipp | Stipp Ln, Leland Ln, Donna Dr | 263 |
-| [510100.01](https://lookup.usegis.org/#23-510100.01) | Burke Hill | Frontage Road D, Burke Hill Rd, Bisby Ave | 0 |
+| [510100](https://lookup.usegis.org/#23-510100) | Stipp | Stipp Ln, Leland Ln, Donna Dr | 117 |
+| [510100.01](https://lookup.usegis.org/#23-510100.01) | Burke Hill | Frontage Road D, Burke Hill Rd, Bisby Ave | 146 |
 | [510101](https://lookup.usegis.org/#23-510101) | Robinson Creek | Robinson Creek Rd, Knoxville Rd | 15 |
 | [510103](https://lookup.usegis.org/#23-510103) | Fireside | King Ridge Rd, Woody Glen Ln, Park Creek Ln | 149 |
 | [510104](https://lookup.usegis.org/#23-510104) | Willow | Long Valley Ranch Rd, Butler Ranch Rd, Shepard Ln | 83 |
@@ -387,7 +387,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [510515](https://lookup.usegis.org/#23-510515) | Fircrest South | Fircrest Dr | 33 |
 | [510516](https://lookup.usegis.org/#23-510516) | Radical Ridge | Fred Macmurray Ln, Radical Ridge Rd, Main Ranch Rd | 50 |
 | [510517](https://lookup.usegis.org/#23-510517) | Pine Needle | Oak Knoll Rd | 4 |
-| [510518.01](https://lookup.usegis.org/#23-510518.01) | Spanish Hill | Oak Knoll Rd, Spanish Canyon Dr | 0 |
+| [510518.01](https://lookup.usegis.org/#23-510518.01) | Spanish Hill | Oak Knoll Rd, Spanish Canyon Dr | 32 |
 | [510519](https://lookup.usegis.org/#23-510519) | Franks Canyon | Elkhorn Rd, Hibbard Rd, Elkhorn | 8 |
 | [540010](https://lookup.usegis.org/#23-540010) | Albion | Albion; Albion River, Rd 21 | 350 |
 | [540020](https://lookup.usegis.org/#23-540020) | Albion Ridge | Albion; Middle Ridge Rd, Albion Ridge Rd | 319 |
