@@ -19,12 +19,12 @@ redraw, would keep the lookup current.
 
 ## Precincts
 
-The 416 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+The 417 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
 highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.
-53,953 of SWDB's 53,994 voters are in a precinct listed here.
+53,921 of SWDB's 53,994 voters are in a precinct listed here.
 
 **Name:** the county's own name for the precinct, as the county writes it.
 
@@ -362,7 +362,8 @@ highways, streets, lakes), linked to the precinct on the map.
 | [510095](https://lookup.usegis.org/#23-510095) | Mountain House | Mountain House Rd | 4 |
 | [510096](https://lookup.usegis.org/#23-510096) | Edwards Creek | Near Highway 128 | 0 |
 | [510097](https://lookup.usegis.org/#23-510097) | Feliz Creek | McNab Ranch Rd | 0 |
-| [510100](https://lookup.usegis.org/#23-510100) | Burke Hill, Stipp | Frontage Road D, Burke Hill Rd, Bisby Ave | 263 |
+| [510100](https://lookup.usegis.org/#23-510100) | Stipp | Stipp Ln, Leland Ln, Donna Dr | 263 |
+| [510100.01](https://lookup.usegis.org/#23-510100.01) | Burke Hill | Frontage Road D, Burke Hill Rd, Bisby Ave | 0 |
 | [510101](https://lookup.usegis.org/#23-510101) | Robinson Creek | Robinson Creek Rd, Knoxville Rd | 15 |
 | [510103](https://lookup.usegis.org/#23-510103) | Fireside | King Ridge Rd, Woody Glen Ln, Park Creek Ln | 149 |
 | [510104](https://lookup.usegis.org/#23-510104) | Willow | Long Valley Ranch Rd, Butler Ranch Rd, Shepard Ln | 83 |
@@ -386,7 +387,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [510515](https://lookup.usegis.org/#23-510515) | Fircrest South | Fircrest Dr | 33 |
 | [510516](https://lookup.usegis.org/#23-510516) | Radical Ridge | Fred Macmurray Ln, Radical Ridge Rd, Main Ranch Rd | 50 |
 | [510517](https://lookup.usegis.org/#23-510517) | Pine Needle | Oak Knoll Rd | 4 |
-| [510518](https://lookup.usegis.org/#23-510518) | Spanish Hill | Oak Knoll Rd, Spanish Canyon Dr | 32 |
+| [510518.01](https://lookup.usegis.org/#23-510518.01) | Spanish Hill | Oak Knoll Rd, Spanish Canyon Dr | 0 |
 | [510519](https://lookup.usegis.org/#23-510519) | Franks Canyon | Elkhorn Rd, Hibbard Rd, Elkhorn | 8 |
 | [540010](https://lookup.usegis.org/#23-540010) | Albion | Albion; Albion River, Rd 21 | 350 |
 | [540020](https://lookup.usegis.org/#23-540020) | Albion Ridge | Albion; Middle Ridge Rd, Albion Ridge Rd | 319 |
