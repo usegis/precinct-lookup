@@ -15,8 +15,8 @@ praising counties that share well and inviting the rest, never framing one as fa
   number, like `1-49` or `1234-1236`, is its first number. County abbreviations such as `WY`
   and `TERR` as `WAY` and `TER`, the same as the build.
 - Tehama is built from its own attributed addresses and 2025 precincts.
-- `precinct-lookup` 0.4.0 is on npm (2026-12-18), naming both precincts of a split address (`found.other`); 0.3.0
-  (2026-11-21) added `npx precinct-lookup fetch <county>`; 0.2.1 (2026-11-20)
+- `precinct-lookup` 0.4.1 is on npm (2026-12-18): a street as typed beats a near match in the next county. 0.4.0
+  (2026-12-18) names both precincts of a split address (`found.other`); 0.3.0 (2026-11-21) added `npx precinct-lookup fetch <county>`; 0.2.1 (2026-11-20)
   brought aliases, hyphenated house numbers, highway names and the abbreviations; 0.2.0 is deprecated.
 - The page is on GitHub Pages at lookup.usegis.org (a CNAME at Network Solutions), since 2026-11-20, when the repo
   moved from woodie/street-ranges to usegis/precinct-lookup; precinct.netpress.com redirects there
@@ -85,6 +85,8 @@ reads only the static files, never the build in ca-lookup.
   says "Invalid address".
 - An address the county's records put in two precincts (28 in the nine counties that list each address) names both, with
   both outlined on the map and no Copy link (usegis/precinct-lookup#6). Unit numbers are ignored.
+- Near a county line, the build leaves each house number to the county with a record of the address, and a street as typed
+  beats a near match in the next county (usegis/precinct-lookup#9). 169 addresses, most on record in both, still ask for more.
 - No zipcode fallback: an address the ranges miss says so, rather than guessing from its
   zipcode. Other applications of the data may choose their own fallback; this page answers a
   precinct or nothing.
