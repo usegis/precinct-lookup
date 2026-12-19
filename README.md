@@ -46,7 +46,14 @@ const shape = await outline(answer.found, source)  // GeoJSON
 ```
 
 A few addresses, such as a mobile home park on a precinct line, are in two precincts in the county's own records.
-The answer's text then names both, and `answer.found.other` holds the second.
+The answer's text then names both, and `answer.found.other` holds the second:
+
+```js
+const { found } = await lookup('2395 Delaware Ave, Santa Cruz, CA 95060', source)
+found.number                   // '31613'
+found.other                    // '31631'
+const second = await outline({ ...found, number: found.other }, source)
+```
 
 A page without a build step can load it from a CDN:
 `import { lookup, remoteSource } from 'https://cdn.jsdelivr.net/npm/precinct-lookup/+esm'`.

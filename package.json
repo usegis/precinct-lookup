@@ -1,6 +1,6 @@
 {
   "name": "precinct-lookup",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Find a voter's precinct, and its shape, from a street address, in the browser, using street ranges",
   "license": "MIT",
   "author": "Netpress.com",
