@@ -1,7 +1,8 @@
 // Address to precinct: parse an address, match it against a county's street ranges, and answer with the precinct.
 import type { Feature, FeatureCollection, Polygon } from 'geojson'
 
-export type Range = [low: number, high: number, precinct: string]
+// An address the county lists in two precincts has a range of its own, with the other precinct last.
+export type Range = [low: number, high: number, precinct: string, other?: string]
 export type Streets = Record<string, Range[]>
 export type Index = Record<string, { name: string, zipcodes: string[], aliases?: Record<string, string> }>
 export type Shapes = FeatureCollection<Polygon>
@@ -11,7 +12,7 @@ export interface Source {
   mapIndex: (county: string) => Promise<Record<string, string>>
   maps: (county: string, zip: string) => Promise<Shapes>
 }
-export interface Found { county: string, number: string, zip: string }
+export interface Found { county: string, number: string, zip: string, other?: string }
 export interface Answer { text: string, found?: Found }
 export interface Address { number: number, fallback?: number, street: string, zip: string | null }
 
@@ -142,11 +143,11 @@ function sameHighway (names: string[], typed: string): string[] {
   })
 }
 
-function precinctsIn (streets: Streets, { number, street }: Address): string[] {
+function rangesWith (streets: Streets, { number, street }: Address): Range[] {
   const names = Object.keys(streets)
   const inRange = (name: string) => {
     const range = streets[name].find(([low, high]) => low % 2 === number % 2 && low <= number && number <= high)
-    return range ? [range[2]] : []
+    return range ? [range] : []
   }
   // A bare 11TH AVE without a range for the number gives way to S 11TH AVE.
   for (const match of [matchingStreets, withDirection, sameHighway]) {
@@ -166,14 +167,15 @@ export async function lookup (text: string, source: Source): Promise<Answer> {
   const listed = Object.keys(counties).filter((county) => counties[county].zipcodes.includes(zip))
   if (!listed.length) return { text: 'Invalid address' }
   const files = await Promise.all(listed.map((county) => source.file(county, zip)))
-  const at = (number: number) => new Set(files.flatMap((streets) => precinctsIn(streets, { ...address, number })))
+  const at = (number: number) => new Map(files.flatMap((streets) => rangesWith(streets, { ...address, number })).map((range) => [range[2], range]))
   const joined = at(address.number)
   const found = joined.size || address.fallback === undefined ? joined : at(address.fallback)
   if (found.size > 1) return { text: "There's more than one match. Please add St, Ave, etc." }
-  const [precinct] = found
-  if (!precinct) return { text: "Sorry, that address isn't in the street ranges." }
-  const county = precinct.slice(0, 2)
-  const number = precinct.slice(2).replace(/^0+/, '')
+  const [range] = found.values()
+  if (!range) return { text: "Sorry, that address isn't in the street ranges." }
+  const county = range[2].slice(0, 2)
+  const [number, other] = range.slice(2).map((precinct) => String(precinct).slice(2).replace(/^0+/, ''))
+  if (other) return { text: `This address may be in ${number} or ${other}: ${counties[county].name}`, found: { county, number, zip, other } }
   return { text: `${number}: ${counties[county].name}`, found: { county, number, zip } }
 }
 

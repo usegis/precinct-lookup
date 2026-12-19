@@ -53,7 +53,8 @@ your area, host them anywhere, and pass their address to `remoteSource()`.
   center's, like Ventura's 93009) is read as the one around it: `{"93009": "93003"}`.
 - `<county>/streets/<zip>.json`: each street with its ranges, `[low, high, precinct]`, where `low`
   and `high` are on one side of the street (both odd or both even) and the precinct number starts
-  with the county's key. Run each street name through the package's `normalizeStreet()`, so it
+  with the county's key. An address the county lists in two precincts has a range of its own with both,
+  `[2395, 2395, "4431613", "4431631"]`, and the lookup names both. Run each street name through the package's `normalizeStreet()`, so it
   matches what people type.
 - `<county>/shapes/<zip>.json` and `<county>/shapes/index.json`, if you want a map; the lookup
   answers without them.

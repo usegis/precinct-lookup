@@ -45,6 +45,9 @@ answer.found                   // { county: '41', number: '44013', zip: '94025' 
 const shape = await outline(answer.found, source)  // GeoJSON
 ```
 
+A few addresses, such as a mobile home park on a precinct line, are in two precincts in the county's own records.
+The answer's text then names both, and `answer.found.other` holds the second.
+
 A page without a build step can load it from a CDN:
 `import { lookup, remoteSource } from 'https://cdn.jsdelivr.net/npm/precinct-lookup/+esm'`.
 What a precinct means (its districts, representatives or polling place) is left to your app;
