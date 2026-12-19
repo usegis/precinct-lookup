@@ -370,6 +370,18 @@ describe('lookup', () => {
       })
     })
 
+    context('and the street as typed is in one, and a near match in the other', () => {
+      beforeEach(() => {
+        files['41/94303'] = { 'WILLOW WAY': [[1, 99, '4140010']] }
+        files['43/94303'] = { 'WILLOW DR': [[1, 99, '430002075']] }
+        text = '17 Willow Way 94303'
+      })
+
+      it('answers with the street as typed', () => {
+        expect(answer.text).toBe('40010: San Mateo County')
+      })
+    })
+
     context('and both counties have the number', () => {
       beforeEach(() => { text = '2526 W Bayshore Rd 94303' })
 

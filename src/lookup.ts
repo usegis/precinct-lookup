@@ -100,11 +100,15 @@ export function parseAddress (text: string): Address | null {
   return match && { ...houseNumbers(match[1], match[2]), street: normalizeStreet(match[3]), zip: zipMatch && zipMatch[1] }
 }
 
+// Both spellings of a direction count, as data can hold W CIVIC CENTER DR and CIVIC CENTER DR W side by side.
+function sameStreet (names: string[], typed: string): string[] {
+  const moved = /^[NSEW] /.test(typed) ? `${typed.slice(2)} ${typed[0]}` : typed.replace(/^(.+) ([NSEW])$/, '$2 $1')
+  return names.filter((name) => name === typed || name === moved)
+}
+
 // Exact, or missing its N/S/E/W; then a known street followed by a city; then missing its St/Ave.
 function matchingStreets (names: string[], typed: string): string[] {
-  // Both spellings of a direction count, as data can hold W CIVIC CENTER DR and CIVIC CENTER DR W side by side.
-  const moved = /^[NSEW] /.test(typed) ? `${typed.slice(2)} ${typed[0]}` : typed.replace(/^(.+) ([NSEW])$/, '$2 $1')
-  const exact = names.filter((name) => name === typed || name === moved)
+  const exact = sameStreet(names, typed)
   if (!exact.length) exact.push(...withDirection(names, typed))
   if (exact.length) return exact
   const withCity = names.filter((name) => typed.startsWith(`${name} `))
@@ -143,15 +147,13 @@ function sameHighway (names: string[], typed: string): string[] {
   })
 }
 
-function rangesWith (streets: Streets, { number, street }: Address): Range[] {
-  const names = Object.keys(streets)
-  const inRange = (name: string) => {
-    const range = streets[name].find(([low, high]) => low % 2 === number % 2 && low <= number && number <= high)
-    return range ? [range] : []
-  }
-  // A bare 11TH AVE without a range for the number gives way to S 11TH AVE.
-  for (const match of [matchingStreets, withDirection, sameHighway]) {
-    const found = match(names, street).flatMap(inRange)
+function rangesWith (files: Streets[], { number, street }: Address): Range[] {
+  // The street as typed beats a neighboring county's near match, and 11TH AVE without the number gives way to S 11TH AVE.
+  for (const match of [sameStreet, matchingStreets, withDirection, sameHighway]) {
+    const found = files.flatMap((streets) => match(Object.keys(streets), street).flatMap((name) => {
+      const range = streets[name].find(([low, high]) => low % 2 === number % 2 && low <= number && number <= high)
+      return range ? [range] : []
+    }))
     if (found.length) return found
   }
   return []
@@ -167,7 +169,7 @@ export async function lookup (text: string, source: Source): Promise<Answer> {
   const listed = Object.keys(counties).filter((county) => counties[county].zipcodes.includes(zip))
   if (!listed.length) return { text: 'Invalid address' }
   const files = await Promise.all(listed.map((county) => source.file(county, zip)))
-  const at = (number: number) => new Map(files.flatMap((streets) => rangesWith(streets, { ...address, number })).map((range) => [range[2], range]))
+  const at = (number: number) => new Map(rangesWith(files, { ...address, number }).map((range) => [range[2], range]))
   const joined = at(address.number)
   const found = joined.size || address.fallback === undefined ? joined : at(address.fallback)
   if (found.size > 1) return { text: "There's more than one match. Please add St, Ave, etc." }
