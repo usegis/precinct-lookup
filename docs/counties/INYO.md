@@ -12,7 +12,7 @@ the county's own answer for each address. This is the simplest setup there is, a
 - GIS: https://gis.inyo.gov
 - Shapes: [`Election_Precincts 1`](https://gis.inyo.gov/server/rest/services/Election_Precincts/FeatureServer/1) (no date)
 - Street: [`AttributedAddresses 0`](https://gis.inyo.gov/server/rest/services/AttributedAddresses/FeatureServer/0)
-- Lookup: 100%, against the county's own precinct for each address (9,222 of 9,224)
+- Lookup: 100%, against the county's own precinct for each address (11,061)
 
 ## Precincts
 

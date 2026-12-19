@@ -15,11 +15,11 @@ keep the lookup current after each redraw without a new file.
 - Form: [`plumascounty.us Plumas-County-Data-Use-Agreement-2017`](https://www.plumascounty.us/DocumentCenter/View/10339/Plumas-County-Data-Use-Agreement-2017) (data release form)
 - Street: a file from the county (Elections, `SGMJ001`), December 2026; used to build the lookup, not posted
 - Address: [`plumascounty.us View/8506`](https://plumascounty.us/DocumentCenter/View/8506) (`Address_Points_7_14_26.kml`, 7/26)
-- Lookup: 99.8%, against the county's own precinct for each address (11,834 of 11,853)
+- Lookup: 100%, against the county's own precinct for each address (11,742)
 
 ## Precincts
 
-The 175 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+The 176 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
 highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
@@ -168,6 +168,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [51130](https://lookup.usegis.org/#32-51130) | Mabie East | Delleker; Meadow Ridge Ln, Hallelujah | 0 |
 | [51131](https://lookup.usegis.org/#32-51131) | Delleker | Delleker; Humbug Creek, Bella Vista Dr | 223 |
 | [51142](https://lookup.usegis.org/#32-51142) | Portola Unicorporated | Delleker; W Plumas Ave, Old County Rd | 91 |
+| [52102](https://lookup.usegis.org/#32-52102) | Long Valley Creek NE | Near S Fk Long Valley Creek | 0 |
 | [52210](https://lookup.usegis.org/#32-52210) | Long Valley Outlying North | Rattle Snake Creek Rd | 0 |
 | [52220](https://lookup.usegis.org/#32-52220) | Spring Garden North | Greenhorn and Spring Garden; Greenhorn Ranch Rd, Harrison Rd | 19 |
 | [52221](https://lookup.usegis.org/#32-52221) | Greenhorn Creek | Greenhorn; Greenhorn Rd, Sugar Pine Trl | 185 |

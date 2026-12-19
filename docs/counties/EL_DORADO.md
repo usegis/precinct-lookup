@@ -14,7 +14,7 @@ Every address in the street guide comes back in its own precinct.
 - Shapes: [`services.arcgis.com Precincts 0`](https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Precincts/FeatureServer/0) (8/26)
 - Street: a file from the county (Precinct Planning), November 2026; used to build the lookup, not posted
 - Parcel: [`services.arcgis.com Parcels 1`](https://services.arcgis.com/UHg8l1wC48WQyDSO/arcgis/rest/services/Parcels/FeatureServer/1) (filling in)
-- Lookup: 100%, against the county's own precinct for each address (96,640 of 96,645)
+- Lookup: 100%, against the county's own precinct for each address (96,646)
 
 ## Precincts
 

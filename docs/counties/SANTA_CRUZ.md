@@ -14,7 +14,7 @@ doesn't list. A few precincts are newer than the map layer, so they answer witho
 - Shapes: [`Precincts 4`](https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Precincts/FeatureServer/4) (6/26)
 - Street: a file from the county (Elections Department, `SGMJ001`), December 2026; used to build the lookup, not posted
 - Address: [`Address_Point 1`](https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Address_Point/FeatureServer/1)
-- Lookup: 99.7%, against the county's own precinct for each address (81,433 of 81,625)
+- Lookup: 100%, against the county's own precinct for each residence (81,629)
 
 ## Precincts
 
