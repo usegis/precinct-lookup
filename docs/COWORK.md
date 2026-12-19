@@ -82,6 +82,8 @@ reads only the static files, never the build in ca-lookup.
   addresses); a missing St/Ave, a different street type (Ln for Rd) and either spelling of a
   direction (W Civic Center Dr, Civic Center Dr W) are tried in turn. A zipcode in no county
   says "Invalid address".
+- An address the county's records put in two precincts (28 in the nine counties that list each address) names both, with
+  both outlined on the map and no Copy link (usegis/precinct-lookup#6). Unit numbers are ignored.
 - No zipcode fallback: an address the ranges miss says so, rather than guessing from its
   zipcode. Other applications of the data may choose their own fallback; this page answers a
   precinct or nothing.

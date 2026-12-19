@@ -105,21 +105,22 @@ export function start ({ document, fetch }: Env = globalThis): void {
     const roomy = document.documentElement.classList.contains('printing') ? 0 : 1
     leaflet.setView(bounds.getCenter(), snug - roomy, { animate: false })
   }
-  const showMap = async ({ county, number, zip }: Found, run: number) => {
-    const shape = (await source.maps(county, zip)).features.find((feature: Feature) => feature.id === number)
-    if (run !== latest || !shape) return
+  const showMap = async ({ county, number, zip, other }: Found, run: number) => {
+    const shapes = (await source.maps(county, zip)).features.filter(({ id }) => id === number || id === other)
+    if (run !== latest || !shapes.length) return
     map.classList.add('precinct')
-    map.ariaLabel = `Map of precinct ${number}`
+    map.ariaLabel = other ? `Map of precincts ${number} and ${other}` : `Map of precinct ${number}`
     // Everything but the precinct turns a lighter gray, so the precinct keeps its color and contrast.
-    const outside: Feature<Polygon> = { ...shape, geometry: { type: 'Polygon', coordinates: [WORLD, ...shape.geometry.coordinates] } }
+    const outside: Feature<Polygon> = { ...shapes[0], geometry: { type: 'Polygon', coordinates: [WORLD, ...shapes.flatMap((shape) => shape.geometry.coordinates)] } }
+    const inside: Shapes = { type: 'FeatureCollection', features: shapes }
     veil = L.geoJSON(outside, { style: VEIL, ...drawIn('veil') }).addTo(leaflet)
     fade = L.geoJSON(outside, { style: FADE, ...drawIn('fade') }).addTo(leaflet)
-    boost = L.geoJSON(shape, { style: BOOST, ...drawIn('boost') }).addTo(leaflet)
-    outline = L.geoJSON(shape, { style: PRECINCT, ...drawIn('overlayPane') }).addTo(leaflet)
+    boost = L.geoJSON(inside, { style: BOOST, ...drawIn('boost') }).addTo(leaflet)
+    outline = L.geoJSON(inside, { style: PRECINCT, ...drawIn('overlayPane') }).addTo(leaflet)
     fit()
     copy.href = `${location.pathname}#${county}-${number}`
     copyLabel.textContent = 'Copy link'
-    copy.hidden = false
+    copy.hidden = Boolean(other)// a link names one precinct, so it would drop the other
     print.hidden = false
   }
   form.addEventListener('submit', async (event) => {

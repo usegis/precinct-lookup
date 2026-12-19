@@ -319,6 +319,40 @@ describe('lookup', () => {
     })
   })
 
+  context('when the county lists the address in two precincts', () => {
+    beforeEach(() => {
+      files['43/95116'] = { 'BAMBI LN': [[2301, 2499, '430007904'], [2501, 2501, '430007904', '430007905'], [2503, 2699, '430007904']] }
+    })
+
+    context('and the address has no unit', () => {
+      beforeEach(() => { text = '2501 Bambi Ln 95116' })
+
+      it('names both precincts', () => {
+        expect(answer.text).toBe('This address may be in 7904 or 7905: Santa Clara County')
+      })
+
+      it('gives the app both precincts', () => {
+        expect(answer.found).toEqual({ county: '43', number: '7904', zip: '95116', other: '7905' })
+      })
+    })
+
+    context('and the address has a unit', () => {
+      beforeEach(() => { text = '2501 Bambi Ln Unit 107, San Jose, CA 95116' })
+
+      it('still names both precincts', () => {
+        expect(answer.text).toBe('This address may be in 7904 or 7905: Santa Clara County')
+      })
+    })
+
+    context('and the address is next door', () => {
+      beforeEach(() => { text = '2503 Bambi Ln 95116' })
+
+      it('gives its one precinct', () => {
+        expect(answer.text).toBe('7904: Santa Clara County')
+      })
+    })
+  })
+
   context('when the zip code crosses the county line', () => {
     context('and only San Mateo has the number', () => {
       beforeEach(() => { text = '104 Newell Rd 94303' })
@@ -731,7 +765,7 @@ describe('start', () => {
     })
 
     it('outlines the precinct from the file', () => {
-      expect(drawn.outlines.at(-1)).toEqual(shape('7904'))
+      expect(drawn.outlines.at(-1)).toEqual({ type: 'FeatureCollection', features: [shape('7904')] })
     })
 
     it('fades everything outside it', () => {
@@ -861,7 +895,7 @@ describe('start', () => {
 
       it('swaps the outline and every layer around it', () => {
         expect(drawn.removed).toBe(4)
-        expect(drawn.outlines.at(-1)).toEqual(shape('A101'))
+        expect(drawn.outlines.at(-1)).toEqual({ type: 'FeatureCollection', features: [shape('A101')] })
       })
     })
 
@@ -875,6 +909,37 @@ describe('start', () => {
 
     it('keeps the address out of the URL', () => {
       expect(location.hash).toBe('')
+    })
+  })
+
+  context('when the address may be in two precincts', () => {
+    beforeEach(() => {
+      const files: Record<string, unknown> = {
+        'counties/index.json': indexOf(['43/95116']),
+        'counties/43/streets/95116.json': { 'BAMBI LN': [[2501, 2501, '430007904', '4300A101']] },
+        'counties/43/shapes/95116.json': SHAPES
+      }
+      fetchFile = vi.fn(async (url: string) => reply(files[url] ?? null))
+    })
+
+    it('names both', () => {
+      expect(result()).toBe('This address may be in 7904 or A101: Santa Clara County')
+    })
+
+    it('outlines both on the map', () => {
+      expect(drawn.outlines.at(-1)).toEqual({ type: 'FeatureCollection', features: [shape('7904'), shape('A101')] })
+    })
+
+    it('names both for screen readers', () => {
+      expect(map().ariaLabel).toBe('Map of precincts 7904 and A101')
+    })
+
+    it('offers no link, as a link names only one', () => {
+      expect(document.querySelector<HTMLAnchorElement>('#copy')!.hidden).toBe(true)
+    })
+
+    it('still offers to print it', () => {
+      expect(document.querySelector<HTMLAnchorElement>('#print')!.hidden).toBe(false)
     })
   })
 
