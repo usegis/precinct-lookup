@@ -14,7 +14,7 @@ doesn't list, such as businesses. Every address with a voter comes back in its o
 - Shapes: [`ACRE/ACRE_GIS 0`](https://gis.smcgov.org/maps25/rest/services/ACRE/ACRE_GIS/MapServer/0) (no date)
 - Street: a file from the county (Elections, `SGMJ001`), November 2026; used to build the lookup, not posted
 - Address: [`PLANNING/PLN_LAYERS_DMZ 33`](https://gis.smcgov.org/maps25/rest/services/PLANNING/PLN_LAYERS_DMZ/MapServer/33) (filling in)
-- Lookup: 100%, against the county's own precinct for each address with voters (169,255); 99.9% of the county's address points (188,564 of 188,565)
+- Lookup: 100%, against the county's own precinct for each residence (201,900); 99.9% of the county's address points (188,563 of 188,565)
 
 ## Precincts
 
@@ -565,7 +565,6 @@ highways, streets, lakes), linked to the precinct on the map.
 | [37008](https://lookup.usegis.org/#41-37008) | Don Ct, Yorkshire Ln, Acacia Ln | 116 |
 | [37011](https://lookup.usegis.org/#41-37011) | Summit Way | 7 |
 | [37012](https://lookup.usegis.org/#41-37012) | Emerald Lake Hills; Emerald Lake, Jefferson Ave | 17 |
-| [37013](https://lookup.usegis.org/#41-37013) | Edmond Dr, Hassler Rd | 0 |
 | [37030](https://lookup.usegis.org/#41-37030) | Palomar Rd, Palomar Dr, S Palomar Dr | 499 |
 | [37032](https://lookup.usegis.org/#41-37032) | Edgewood Rd, Hubbard Ave, Scenic Dr | 148 |
 | [37034](https://lookup.usegis.org/#41-37034) | Along Loma Rd | 6 |
@@ -670,6 +669,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [37918](https://lookup.usegis.org/#41-37918) | Along Highway 35 | 8 |
 | [37919](https://lookup.usegis.org/#41-37919) | Along Skyline Blvd and Forest Rd | 8 |
 | [37922](https://lookup.usegis.org/#41-37922) | Along W Maple Way | 8 |
+| [37924](https://lookup.usegis.org/#41-37924) | Along Skyline Blvd and Highway 35 | 0 |
 | [37925](https://lookup.usegis.org/#41-37925) | Near Sneath Ln | 0 |
 | [37927](https://lookup.usegis.org/#41-37927) | Highlands; Upper Crystal Reservoir, Old Canada Rd | 0 |
 | [37928](https://lookup.usegis.org/#41-37928) | Upper Crystal Reservoir, Highway 92 | 0 |

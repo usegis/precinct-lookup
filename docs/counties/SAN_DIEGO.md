@@ -16,7 +16,7 @@ time it's rebuilt. When the county updates either layer, the lookup follows with
 
 ## Precincts
 
-The 7,252 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
+The 7,253 precinct outlines the lookup uses, each with a description from Census TIGER 2026 (towns,
 highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
@@ -2639,6 +2639,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [409530](https://lookup.usegis.org/#37-409530) | Carlsbad; Cam Arena, Pso Esmerado | 385 |
 | [409560](https://lookup.usegis.org/#37-409560) | Carlsbad; Foxtail Loop, Palmer Way | 526 |
 | [409561](https://lookup.usegis.org/#37-409561) | Carlsbad; Sunny Creek Rd | 16 |
+| [409570](https://lookup.usegis.org/#37-409570) | Carlsbad; Squires Dam Reservoir | 0 |
 | [409590](https://lookup.usegis.org/#37-409590) | Carlsbad; Unicornio St, Abedul St | 711 |
 | [409591](https://lookup.usegis.org/#37-409591) | Carlsbad; Goldstone Rd, Citrine Dr | 494 |
 | [409600](https://lookup.usegis.org/#37-409600) | Carlsbad; Frost Ave, Ashberry Rd | 651 |
