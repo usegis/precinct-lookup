@@ -15,7 +15,8 @@ praising counties that share well and inviting the rest, never framing one as fa
   number, like `1-49` or `1234-1236`, is its first number. County abbreviations such as `WY`
   and `TERR` as `WAY` and `TER`, the same as the build.
 - Tehama is built from its own attributed addresses and 2025 precincts.
-- `precinct-lookup` 0.3.0 is on npm (2026-11-21), adding `npx precinct-lookup fetch <county>`; 0.2.1 (2026-11-20)
+- `precinct-lookup` 0.4.0 is on npm (2026-12-18), naming both precincts of a split address (`found.other`); 0.3.0
+  (2026-11-21) added `npx precinct-lookup fetch <county>`; 0.2.1 (2026-11-20)
   brought aliases, hyphenated house numbers, highway names and the abbreviations; 0.2.0 is deprecated.
 - The page is on GitHub Pages at lookup.usegis.org (a CNAME at Network Solutions), since 2026-11-20, when the repo
   moved from woodie/street-ranges to usegis/precinct-lookup; precinct.netpress.com redirects there

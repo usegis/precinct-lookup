@@ -29,7 +29,7 @@
     }
   },
   "bin": {
-    "precinct-lookup": "./bin/precinct-lookup.js"
+    "precinct-lookup": "bin/precinct-lookup.js"
   },
   "module": "./dist/precinct-lookup.js",
   "types": "./dist/lookup.d.ts",
