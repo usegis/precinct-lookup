@@ -12,7 +12,7 @@ time it's rebuilt. When the county updates either layer, the lookup follows with
 - GIS: https://services8.arcgis.com (solano-county), https://services2.arcgis.com (DoITGIS)
 - Shapes: [`services8.arcgis.com current_election_precincts 0`](https://services8.arcgis.com/yZMpWjUY470LlO5I/arcgis/rest/services/current_election_precincts/FeatureServer/0) (10/26)
 - Address: [`services2.arcgis.com Address_Points 0`](https://services2.arcgis.com/SCn6czzcqKAFwdGU/arcgis/rest/services/Address_Points/FeatureServer/0)
-- Lookup: 99.9% of the county's address points (153,155 of 153,235)
+- Lookup: 99.9% of the county's address points (151,059 of 151,137)
 
 ## Precincts
 

@@ -12,7 +12,7 @@ each election, since the site turns away scripts.
 
 - Shapes: [`countyofmonterey.gov voter-data-and-gis-shape-files`](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/) (`2026-11-03 Precincts.zip`, 8/26)
 - Street: [`countyofmonterey.gov voter-data-and-gis-shape-files`](https://www.countyofmonterey.gov/government/departments-a-h/elections/candidates/voter-data-and-gis-shape-files/) (`SGMJ001 Street Data.zip`, 8/26)
-- Lookup: 100%, against the county's own precinct for each address (116,261 of 116,263)
+- Lookup: 100%, against the county's own precinct for each address (116,262 of 116,263)
 
 ## Precincts
 

@@ -12,7 +12,7 @@ Both come from the county's public layers: its current precinct layer and its pa
 - GIS: https://services7.arcgis.com (IMPERIALCOUNTY)
 - Shapes: [`ElectionGeography_public_15dd531d79d148a29be12ba72c150cc2 1`](https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/ElectionGeography_public_15dd531d79d148a29be12ba72c150cc2/FeatureServer/1) (10/26)
 - Parcel: [`Parcels_Oct_2023 0`](https://services7.arcgis.com/RomaVqqozKczDNgd/arcgis/rest/services/Parcels_Oct_2023/FeatureServer/0)
-- Lookup: 99.9% of the county's parcel addresses (62,966 of 62,980); the parcels are from 2023, so newer homes fall back on road ranges
+- Lookup: 99.9% of the county's parcel addresses (62,968 of 62,982); the parcels are from 2023, so newer homes fall back on road ranges
 
 ## Precincts
 

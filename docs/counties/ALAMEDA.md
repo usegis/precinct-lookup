@@ -12,7 +12,7 @@ time it's rebuilt. When the county updates either layer, the lookup follows with
 - GIS: https://services5.arcgis.com
 - Shapes: [`Voter_Precincts 0`](https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/ArcGIS/rest/services/Voter_Precincts/FeatureServer/0) (10/26)
 - Address: [`Address_Points 0`](https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/ArcGIS/rest/services/Address_Points/FeatureServer/0)
-- Lookup: 99.9% of the county's address points (469,602 of 469,631)
+- Lookup: 99.9% of the county's address points (469,529 of 469,557)
 
 ## Precincts
 

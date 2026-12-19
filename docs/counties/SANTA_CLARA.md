@@ -16,7 +16,7 @@ would cover new homes directly.
 - Address: [`opendata/SCCGISHUB 8`](https://maps.santaclaracounty.gov/server/rest/services/opendata/SCCGISHUB/MapServer/8) (2020)
 - Parcel: [`data.sccgov.org Parcels`](https://data.sccgov.org/Government/Parcels/ubcd-cewv/about_data) (filling in)
 - Form: [`gis.santaclaracounty.gov request-gis-map-data`](https://gis.santaclaracounty.gov/access-countywide-gis-map-data/request-gis-map-data) (current address points)
-- Lookup: 99.9% of the county's 2020 address points and FY2026 parcel addresses (468,260 of 468,455)
+- Lookup: 99.9% of the county's 2020 address points and FY2026 parcel addresses (468,128 of 468,348)
 
 ## Precincts
 
