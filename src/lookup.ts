@@ -145,6 +145,12 @@ function otherType (names: string[], typed: string): string[] {
   return typedBase ? names.filter((name) => base(name) === typedBase) : []
 }
 
+// The street after a unit letter, as 514 A McCloud Ave. A direction stays, and so does the letter of A St.
+function withoutUnit (street: string): string | undefined {
+  const rest = street.match(/^[A-DF-MO-RT-VX-Z] (.+)$/)?.[1]
+  return rest && !TYPES.test(normalizeStreet(street).slice(2).replace(/ [NSEW]$/, '')) ? rest : undefined
+}
+
 // A state or US highway by any of its names: Hwy 139, CA-139, State Rte 139. Not Old Hwy 49 or Co Hwy 20.
 const HIGHWAY = /^(?:([NSEW]) )?(?:(?:(?:STATE|ST|CA|CALIFORNIA|US) )?(?:HWY|RTE|RT|ROUTE) |(?:STATE|CALIFORNIA) |(?:SR|CA|US)[ -])(\d+[A-Z]?)(?: (?:HWY|RD|ST|AVE))?(?: ([NSEW]))?$/
 function sameHighway (names: string[], typed: string): string[] {
@@ -188,9 +194,11 @@ export async function lookup (text: string, source: Source): Promise<Answer> {
   if (!address.zip) return { text: 'Please include the zip code.' }
   const { counties, zip, files } = await filesFor(address.zip, source)
   if (!files.length) return { text: 'Invalid address' }
-  const at = (number: number) => new Map(rangesWith(files, { ...address, number }).map((range) => [range[2], range]))
-  const joined = at(address.number)
-  const found = joined.size || address.fallback === undefined ? joined : at(address.fallback)
+  const at = (number: number, street = address.street) => new Map(rangesWith(files, { ...address, number, street }).map((range) => [range[2], range]))
+  let found = at(address.number)
+  if (!found.size && address.fallback !== undefined) found = at(address.fallback)
+  const street = withoutUnit(address.street)
+  if (!found.size && street) found = at(address.number, street)
   if (found.size > 1) return { text: "There's more than one match. Please add St, Ave, etc." }
   const [range] = found.values()
   if (!range) return { text: "Sorry, that address isn't in the street ranges." }
@@ -227,11 +235,12 @@ export async function suggest (text: string, source: Source): Promise<string[]> 
   const typed = parts.street.replace(/[.'’]/g, '').replace(UNIT, '')
   const { number, fallback } = houseNumbers(parts.first, parts.after)
   const { files } = await filesFor(parts.zip, source)
+  const tries: [number | undefined, string | undefined][] = [[number, typed], [fallback, typed], [number, withoutUnit(typed)]]
   const ranks = new Map<string, { name: string, rank: number }>()
-  for (const at of [number, fallback]) {
-    if (at === undefined || ranks.size) continue
+  for (const [at, street] of tries) {
+    if (at === undefined || street === undefined || ranks.size) continue
     for (const name of files.flatMap((streets) => Object.keys(streets).filter((street) => rangeAt(streets[street], at)))) {
-      const [rank, key] = [fit(name, typed), oneSpelling(name)]
+      const [rank, key] = [fit(name, street), oneSpelling(name)]
       if (rank !== undefined && (!ranks.has(key) || name === key)) ranks.set(key, { name, rank })
     }
   }

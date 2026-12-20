@@ -538,6 +538,40 @@ describe('lookup', () => {
     })
   })
 
+  context('when a unit letter comes before the street', () => {
+    beforeEach(() => { text = '703 A Woodland Avenue 94025' })
+
+    it('reads the building', () => {
+      expect(answer.text).toBe('44009: San Mateo County')
+    })
+
+    context('and a street starts with that letter', () => {
+      beforeEach(() => { files['41/94025'] = { ...files['41/94025'], 'A WOODLAND AVE': [[701, 799, '4144010']] } })
+
+      it('keeps the street as typed', () => {
+        expect(answer.text).toBe('44010: San Mateo County')
+      })
+    })
+  })
+
+  context('when the street is named with a letter', () => {
+    beforeEach(() => { files['41/94025'] = { ...files['41/94025'], 'A ST': [[1, 99, '4144010']], 'N ST': [[1, 999, '4144011']], 'S ST': [[1, 999, '4144011']] } })
+
+    context('and has the number', () => {
+      beforeEach(() => { text = '51 A St 94025' })
+
+      it('finds the street', () => {
+        expect(answer.text).toBe('44010: San Mateo County')
+      })
+    })
+
+    context("and doesn't have the number", () => {
+      it.each(['703 A St 94025', '703 A Street 94025', '703 A St S 94025'])('is not in the ranges: %s', async (address) => {
+        expect((await lookup(address, sourceFor(files))).found).toBeUndefined()
+      })
+    })
+  })
+
   context('when the typed street has another type than the data', () => {
     beforeEach(() => { text = '703 Woodland Rd 94025' })
 
@@ -627,7 +661,8 @@ describe('suggest', () => {
     ['two spellings of one street', '51 S Jack 94025', ['51 S Jackson St 94025']],
     ['only the other spelling has the number', '151 Jackson 94025', ['151 So Jackson St 94025']],
     ['a whole street that is also part of another', '51 Jackson St 94025', ['51 Jackson St 94025', '51 S Jackson St 94025']],
-    ['a hyphenated number', '322-326 Oak C 94025', ['322-326 Oak Ct 94025']]
+    ['a hyphenated number', '322-326 Oak C 94025', ['322-326 Oak Ct 94025']],
+    ['a unit letter before the street', '322 A Oak C 94025', ['322 Oak Ct 94025']]
   ])('reads %s', async (_, text, addresses) => {
     expect(await suggested(text)).toEqual(addresses)
   })
@@ -636,6 +671,7 @@ describe('suggest', () => {
     ['the street is complete', '322 Oak Ct 94025'],
     ['no street has the house number', '5000 Oak 94025'],
     ['no street fits', '322 Nowhere 94025'],
+    ['a street named with a letter lacks the number', '322 A St 94025'],
     ['the zipcode is in no county', '322 Oak 90210'],
     ['there is no street yet', '322 94025']
   ])('lists nothing when %s', async (_, text) => {
