@@ -87,6 +87,9 @@ reads only the static files, never the build in ca-lookup.
   both outlined on the map and no Copy link (usegis/precinct-lookup#6). Unit numbers are ignored.
 - Near a county line, the build leaves each house number to the county with a record of the address, and a street as typed
   beats a near match in the next county (usegis/precinct-lookup#9). 169 addresses, most on record in both, still ask for more.
+- Suggestions (usegis/precinct-lookup#13): once there is a house number, part of a street and a valid zipcode, the page lists up to
+  eight streets with a range for that number. Two spellings of one street are listed once; a street and the same name with a
+  direction are both listed. `suggest()` is in `src/lookup.ts`, so the next npm release has it too.
 - No zipcode fallback: an address the ranges miss says so, rather than guessing from its
   zipcode. Other applications of the data may choose their own fallback; this page answers a
   precinct or nothing.

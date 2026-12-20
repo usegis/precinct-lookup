@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { justBeforeEach } from 'penultimate'
-import { lookup, lookupLink, normalizeStreet, parseAddress, start } from '../../src/main.ts'
+import { lookup, lookupLink, normalizeStreet, parseAddress, start, suggest } from '../../src/main.ts'
 import type { Address, Answer, Index, Shapes, Source, Streets } from '../../src/main.ts'
 
 const drawn = vi.hoisted(() => ({ maps: 0, outlines: [] as unknown[], removed: 0, fitted: 0, loading: false, zoom: '', level: 0, center: [] as unknown }))
@@ -201,6 +201,18 @@ describe('parseAddress', () => {
 
     it('keeps the first five digits', () => {
       expect(address?.zip).toBe('94303')
+    })
+  })
+
+  context('with a street that ends in the letters of the state', () => {
+    beforeEach(() => { text = '16600 Via Pacifica, Pacific Palisades,CA 90272' })
+
+    it('drops only the state', () => {
+      expect(address?.street).toBe('VIA PACIFICA')
+    })
+
+    it('keeps the street when no state follows', () => {
+      expect(parseAddress('16600 Via Pacifica 90272')?.street).toBe('VIA PACIFICA')
     })
   })
 
@@ -577,6 +589,66 @@ describe('lookup', () => {
   })
 })
 
+describe('suggest', () => {
+  const OAKS: Streets = {
+    'MENLO OAKS DR': [[200, 998, '4147480']],
+    'OAK GROVE AVE': [[200, 598, '4144014']],
+    'OAK CT': [[100, 498, '4144007']],
+    'OAK AVE': [[1600, 1998, '4144020']],
+    'OAK HILL RD': [[301, 399, '4144021']],
+    'N OAK ST': [[300, 398, '4144022']],
+    'WOODLAND AVE': [[300, 398, '4144009']],
+    'W OAK ST': [[300, 398, '4144009']],
+    '1ST ST': [[300, 398, '4144009']],
+    '11TH ST': [[300, 398, '4144009']],
+    '2ND ST': [[300, 398, '4144009']],
+    'US HWY 101': [[300, 398, '4144009']],
+    'S JACKSON ST': [[1, 99, '4144009']],
+    'SO JACKSON ST': [[1, 199, '4144009']],
+    'JACKSON ST': [[1, 99, '4144010']],
+    "O'BRIEN DR": [[1, 99, '4144010']]
+  }
+  const suggested = (text: string) => suggest(text, sourceFor({ '41/94025': OAKS }))
+
+  it('lists the streets with the house number, those that start with the name first', async () => {
+    expect(await suggested('322 OAK 94025')).toEqual([
+      '322 Oak Ct 94025', '322 Oak Grove Ave 94025', '322 N Oak St 94025', '322 W Oak St 94025', '322 Menlo Oaks Dr 94025'
+    ])
+  })
+
+  it.each([
+    ['part of a word', '322 Oak G 94025', ['322 Oak Grove Ave 94025']],
+    ['an odd house number', '321 Oak 94025', ['321 Oak Hill Rd 94025']],
+    ['a word the data abbreviates', '322 First 94025', ['322 1st St 94025']],
+    ['a direction spelled out', '322 West 94025', ['322 W Oak St 94025']],
+    ['a half number', '322 1/2 Oak C 94025', ['322 1/2 Oak Ct 94025']],
+    ['a city before the zipcode', '322 oak c, Menlo Park, CA 94025', ['322 Oak Ct 94025']],
+    ['a US highway', '322 us 94025', ['322 US Hwy 101 94025']],
+    ['two spellings of one street', '51 S Jack 94025', ['51 S Jackson St 94025']],
+    ['only the other spelling has the number', '151 Jackson 94025', ['151 So Jackson St 94025']],
+    ['a whole street that is also part of another', '51 Jackson St 94025', ['51 Jackson St 94025', '51 S Jackson St 94025']],
+    ['a hyphenated number', '322-326 Oak C 94025', ['322-326 Oak Ct 94025']]
+  ])('reads %s', async (_, text, addresses) => {
+    expect(await suggested(text)).toEqual(addresses)
+  })
+
+  it.each([
+    ['the street is complete', '322 Oak Ct 94025'],
+    ['no street has the house number', '5000 Oak 94025'],
+    ['no street fits', '322 Nowhere 94025'],
+    ['the zipcode is in no county', '322 Oak 90210'],
+    ['there is no street yet', '322 94025']
+  ])('lists nothing when %s', async (_, text) => {
+    expect(await suggested(text)).toEqual([])
+  })
+
+  it('reads nothing before there is a zipcode', async () => {
+    const index = vi.fn(async () => ({}))
+    expect(await suggest('322 Oak', { ...sourceFor({}), index })).toEqual([])
+    expect(index).not.toHaveBeenCalled()
+  })
+})
+
 describe('the page before anything is typed', () => {
   beforeEach(() => {
     document.documentElement.innerHTML = readFileSync('public/index.html', 'utf8')
@@ -684,6 +756,210 @@ describe('start', () => {
 
     it('shows the data links', () => {
       expect(countyData().hidden).toBe(false)
+    })
+  })
+
+  context('when the typed street could be several', () => {
+    const list = () => document.querySelector<HTMLElement>('#suggestions')!
+    const options = () => [...list().querySelectorAll('li')]
+    const listed = () => options().map((option) => option.textContent)
+    const chosen = () => options().findIndex((option) => option.ariaSelected === 'true')
+    const press = (key: string) => {
+      const event = new KeyboardEvent('keydown', { key, cancelable: true })
+      box().dispatchEvent(event)
+      return event
+    }
+    let streets: Streets
+
+    beforeEach(() => {
+      typed = ''
+      streets = { 'BAMBI LN': [[2301, 2699, '430007904']], 'BAMBOO CT': [[2501, 2599, '430007904']] }
+      const others = fetchFile.getMockImplementation() as (url: string) => Promise<unknown>
+      fetchFile = vi.fn(async (url: string) => url === 'counties/43/streets/95116.json' ? reply(streets) : others(url))
+    })
+
+    justBeforeEach(async () => {
+      retype('2501 Bamb 95116')
+      await settled()
+    })
+
+    it('lists them', () => {
+      expect(listed()).toEqual(['2501 Bambi Ln 95116', '2501 Bamboo Ct 95116'])
+    })
+
+    it('tells screen readers the list is open', () => {
+      expect([list().hidden, box().getAttribute('aria-expanded')]).toEqual([false, 'true'])
+    })
+
+    it('fetches only the index and the file for that zip code', () => {
+      expect(fetchFile.mock.calls.map(([url]) => url)).toEqual(['counties/index.json', 'counties/43/streets/95116.json'])
+    })
+
+    it('keeps the cursor in the box when the list is pressed', () => {
+      const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+      options()[0].dispatchEvent(event)
+      expect(event.defaultPrevented).toBe(true)
+    })
+
+    context('and more is typed', () => {
+      justBeforeEach(async () => {
+        retype('2501 Bambo 95116')
+        await settled()
+      })
+
+      it('lists only what still fits', () => {
+        expect(listed()).toEqual(['2501 Bamboo Ct 95116'])
+      })
+
+      it('fetches nothing again', () => {
+        expect(fetchFile).toHaveBeenCalledTimes(2)
+      })
+    })
+
+    context('and the box changes before the list is ready', () => {
+      justBeforeEach(async () => {
+        retype('2501 Bambo 95116')
+        retype('2501 Bambi 95116')
+        await settled()
+      })
+
+      it('lists only the latest', () => {
+        expect(listed()).toEqual(['2501 Bambi Ln 95116'])
+      })
+    })
+
+    context('and one is clicked', () => {
+      justBeforeEach(async () => {
+        options()[1].click()
+        await settled()
+      })
+
+      it('fills in the address', () => {
+        expect(box().value).toBe('2501 Bamboo Ct 95116')
+      })
+
+      it('looks it up', () => {
+        expect(result()).toBe('7904: Santa Clara County')
+      })
+
+      it('closes the list', () => {
+        expect([list().hidden, box().getAttribute('aria-expanded')]).toEqual([true, 'false'])
+      })
+    })
+
+    context('and the space around them is clicked', () => {
+      justBeforeEach(() => { list().click() })
+
+      it('keeps the list open', () => {
+        expect(list().hidden).toBe(false)
+      })
+    })
+
+    context('and the arrow keys are pressed', () => {
+      it('moves down, then around to the first', () => {
+        expect(['ArrowDown', 'ArrowDown', 'ArrowDown'].map((key) => { press(key); return chosen() })).toEqual([0, 1, 0])
+      })
+
+      it('moves up from the last', () => {
+        expect(['ArrowUp', 'ArrowUp', 'ArrowUp'].map((key) => { press(key); return chosen() })).toEqual([1, 0, 1])
+      })
+
+      it('names the one chosen for screen readers', () => {
+        press('ArrowDown')
+        expect(box().getAttribute('aria-activedescendant')).toBe(options()[0].id)
+      })
+    })
+
+    context('and Enter is pressed on one', () => {
+      justBeforeEach(async () => {
+        press('ArrowDown')
+        press('Enter')
+        await settled()
+      })
+
+      it('looks it up', () => {
+        expect([box().value, result()]).toEqual(['2501 Bambi Ln 95116', '7904: Santa Clara County'])
+      })
+    })
+
+    context('and Enter is pressed before choosing', () => {
+      it('leaves the key to the form', () => {
+        expect(press('Enter').defaultPrevented).toBe(false)
+      })
+    })
+
+    context('and the address is looked up before choosing', () => {
+      beforeEach(() => { streets['BAMBOO CT'] = [[2501, 2599, '430007905']] })
+
+      justBeforeEach(async () => {
+        document.querySelector('form')!.requestSubmit()
+        await settled()
+      })
+
+      it('lists them again', () => {
+        expect(listed()).toEqual(['2501 Bambi Ln 95116', '2501 Bamboo Ct 95116'])
+      })
+    })
+
+    context('and Escape is pressed', () => {
+      justBeforeEach(() => { press('Escape') })
+
+      it('closes the list', () => {
+        expect(list().hidden).toBe(true)
+      })
+
+      it('leaves the arrow keys alone', () => {
+        expect(press('ArrowDown').defaultPrevented).toBe(false)
+      })
+    })
+
+    context('and the visitor leaves the box', () => {
+      justBeforeEach(() => { box().dispatchEvent(new Event('blur')) })
+
+      it('closes the list', () => {
+        expect(list().hidden).toBe(true)
+      })
+    })
+
+    context('and the visitor resets', () => {
+      justBeforeEach(() => { resetButton().click() })
+
+      it('closes the list', () => {
+        expect(list().hidden).toBe(true)
+      })
+    })
+
+    context('and more streets fit than the list holds', () => {
+      beforeEach(() => {
+        streets = Object.fromEntries('ABCDEFGHIJ'.split('').map((letter) => [`BAMB${letter} ST`, [[2501, 2599, '430007904']]]))
+      })
+
+      it('lists the first eight', () => {
+        expect(listed()).toHaveLength(8)
+      })
+    })
+  })
+
+  context('when the street ranges fail to load while typing', () => {
+    beforeEach(() => {
+      typed = ''
+      const others = fetchFile
+      fetchFile = vi.fn(others).mockRejectedValueOnce(new Error('offline'))
+    })
+
+    justBeforeEach(async () => {
+      retype('2501 Bamb 95116')
+      await settled()
+    })
+
+    it('lists nothing', () => {
+      expect(document.querySelector<HTMLElement>('#suggestions')!.hidden).toBe(true)
+    })
+
+    it('tries again with the next letter', async () => {
+      retype('2501 Bambi 95116')
+      await settled()
+      expect(document.querySelector('#suggestions')!.textContent).toBe('2501 Bambi Ln 95116')
     })
   })
 
