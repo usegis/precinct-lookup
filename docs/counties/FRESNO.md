@@ -10,9 +10,9 @@ Both the precinct map and the addresses come from the county's own public map la
 time it's rebuilt. When the county updates either layer, the lookup follows without anyone sending a file.
 
 - GIS: https://services3.arcgis.com (cofgisonline)
-- Shapes: [`ELECTIONS_PRECINCT_VW 15`](https://services3.arcgis.com/ibgDyuD2DLBge82s/arcgis/rest/services/ELECTIONS_PRECINCT_VW/FeatureServer/15) (11/26)
+- Shapes: [`ELECTIONS_PRECINCT_VW 15`](https://services3.arcgis.com/ibgDyuD2DLBge82s/arcgis/rest/services/ELECTIONS_PRECINCT_VW/FeatureServer/15) (12/26)
 - Address: [`REGIONAL_ADDRESS_VW 1`](https://services3.arcgis.com/ibgDyuD2DLBge82s/arcgis/rest/services/REGIONAL_ADDRESS_VW/FeatureServer/1)
-- Lookup: 99.9% of the county's address points (301,227 of 301,249)
+- Lookup: 99.9% of the county's address points (301,232 of 301,249)
 
 ## Precincts
 
@@ -37,7 +37,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [3-C](https://lookup.usegis.org/#10-3-C) | Fresno; E Dorothy Ave, E Vine Ave | 24 |
 | [4-A](https://lookup.usegis.org/#10-4-A) | Fresno; S Parkway Dr, S Cedar Ave | 1 |
 | [4-C](https://lookup.usegis.org/#10-4-C) | Fresno; Golden State Front Rd, Jensen Frontage Rd | 6 |
-| [4-D](https://lookup.usegis.org/#10-4-D) | Fresno; S East Ave, E North Ave | 1 |
+| [4-D](https://lookup.usegis.org/#10-4-D) | Fresno; E North Ave, S East Ave | 1 |
 | [4-E](https://lookup.usegis.org/#10-4-E) | Fresno; near S East Ave | 0 |
 | [4-G](https://lookup.usegis.org/#10-4-G) | Fresno; along E Central | 0 |
 | [5-A](https://lookup.usegis.org/#10-5-A) | Fresno; S Holly Ave, S Lotus Ave | 537 |
@@ -1050,7 +1050,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [570-A](https://lookup.usegis.org/#10-570-A) | N Friant Rd | 0 |
 | [571](https://lookup.usegis.org/#10-571) | N Locan Ave, N Maine Ave, E Paul Ave | 199 |
 | [572-A](https://lookup.usegis.org/#10-572-A) | N Linda Ln, E Teague Ave, E Lebanon Ave | 486 |
-| [572-C](https://lookup.usegis.org/#10-572-C) | Ticonderoga Ave, Perrin Rd, Lexington Ave | 265 |
+| [572-C](https://lookup.usegis.org/#10-572-C) | Ticonderoga Ave, N Fowler Ave, N Sunnyside Ave | 265 |
 | [572-D](https://lookup.usegis.org/#10-572-D) | Near E Shepherd Ave | 13 |
 | [572-E](https://lookup.usegis.org/#10-572-E) | E Copper Ave, E International Ave, N Carson Ave | 649 |
 | [573-A](https://lookup.usegis.org/#10-573-A) | Along E Behymer Ave and N Peach Ave | 6 |
@@ -1414,13 +1414,13 @@ highways, streets, lakes), linked to the precinct on the map.
 | [679-J](https://lookup.usegis.org/#10-679-J) | S McCall Ave, S Dockery Ave | 14 |
 | [679-K](https://lookup.usegis.org/#10-679-K) | E Annadale Ave, S Dockery Ave, E Annadale | 28 |
 | [679-L](https://lookup.usegis.org/#10-679-L) | Along S McCall Ave | 0 |
-| [679-M](https://lookup.usegis.org/#10-679-M) | E Muscat Ave, E North Ave, S Leonard Ave | 74 |
-| [680-A](https://lookup.usegis.org/#10-680-A) | S Indianola Ave, E North Ave, Academy Ave | 171 |
+| [679-M](https://lookup.usegis.org/#10-679-M) | E North Ave, E Muscat Ave, S Leonard Ave | 74 |
+| [680-A](https://lookup.usegis.org/#10-680-A) | S Indianola Ave, Academy Ave, Swan Ave | 171 |
 | [680-B](https://lookup.usegis.org/#10-680-B) | Del Rey; S Portola Ave, S Wildwood Ave | 240 |
 | [680-C](https://lookup.usegis.org/#10-680-C) | Del Rey; S Oak Lane Ave, S San Juan Ave | 95 |
 | [680-E](https://lookup.usegis.org/#10-680-E) | Orchid Ave | 28 |
 | [680-F](https://lookup.usegis.org/#10-680-F) | Sanger; E Annadale Ave | 16 |
-| [680-G](https://lookup.usegis.org/#10-680-G) | Along E North Ave and E Annadale Ave | 0 |
+| [680-G](https://lookup.usegis.org/#10-680-G) | Along E Annadale Ave | 0 |
 | [680-H](https://lookup.usegis.org/#10-680-H) | Del Rey; S Greenwood Ave, E Adams Ave | 127 |
 | [680-I](https://lookup.usegis.org/#10-680-I) | Del Rey | 0 |
 | [680-J](https://lookup.usegis.org/#10-680-J) | Del Rey; S Autumn, S Zelkovia | 167 |
@@ -2252,7 +2252,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [900-A](https://lookup.usegis.org/#10-900-A) | Clovis; Glen Kippen Ln, E Shepherd Ave | 651 |
 | [900-B](https://lookup.usegis.org/#10-900-B) | Clovis; N Burl Ave, E Powers Ave | 75 |
 | [900-C](https://lookup.usegis.org/#10-900-C) | Clovis; N Bundy Ave, Quincy Ave | 304 |
-| [900-D](https://lookup.usegis.org/#10-900-D) | Clovis; N Sunnyside Ave | 122 |
+| [900-D](https://lookup.usegis.org/#10-900-D) | Clovis; Lexington Ave, N Sunnyside Ave | 122 |
 | [901-A](https://lookup.usegis.org/#10-901-A) | Clovis; Enterprise Ave, Kenosha Ave | 765 |
 | [901-B](https://lookup.usegis.org/#10-901-B) | Clovis; Everglade, Powers | 892 |
 | [901-C](https://lookup.usegis.org/#10-901-C) | Clovis; Owens Mountain Pkwy, Muse Way | 263 |

@@ -28,7 +28,7 @@ highways, streets, lakes), linked to the precinct on the map.
 
 **Voters:** registered voters for the June 2, 2026 primary, from the [Statewide Database](https://statewidedatabase.org/)
 (SWDB), which counts them for each precinct in the county's voter file, matched here by precinct number.
-460,603 of SWDB's 460,638 voters are in a precinct listed here.
+460,607 of SWDB's 460,638 voters are in a precinct listed here.
 
 **Name:** the county's own name for the precinct, as the county writes it.
 
@@ -223,7 +223,6 @@ highways, streets, lakes), linked to the precinct on the map.
 | [12587](https://lookup.usegis.org/#15-12587) | Mc Farland 87 | McFarland; San Lucas St, San Pedro St | 119 |
 | [12588](https://lookup.usegis.org/#15-12588) | Mc Farland 88 | McFarland; Wiley St, Marshall St | 118 |
 | [12589](https://lookup.usegis.org/#15-12589) | Mc Farland | McFarland; Mast Ave, Nill Ave | 0 |
-| [12590](https://lookup.usegis.org/#15-12590) | Mc Farland 0 | McFarland; near Elmo Hwy | 0 |
 | [12591](https://lookup.usegis.org/#15-12591) | Mc Farland 1 | McFarland; San Lucas St, San Pedro St | 181 |
 | [12592](https://lookup.usegis.org/#15-12592) | Mc Farland 2 | McFarland; E Sherwood Ave, Wiley St | 157 |
 | [12593](https://lookup.usegis.org/#15-12593) | Mc Farland 3 | McFarland; Taylor Ave, Hanawalt Ave | 315 |
@@ -734,7 +733,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [22471](https://lookup.usegis.org/#15-22471) | Mojave 21 | California City; Snake Ave, 20th St | 0 |
 | [22472](https://lookup.usegis.org/#15-22472) | Mojave 22 | Arroyo Ave | 0 |
 | [22475](https://lookup.usegis.org/#15-22475) | Mojave 25 | Ave 22, Meyer St, Rosewood Blvd | 0 |
-| [22478](https://lookup.usegis.org/#15-22478) | Mojave 28 | Mojave; United St | 4 |
+| [22478](https://lookup.usegis.org/#15-22478) | Mojave 28 | Mojave; United St, 4th St | 4 |
 | [22480](https://lookup.usegis.org/#15-22480) | Monolith 1 | Pine Canyon Rd, Hackmore Rd, Umtali Rd | 498 |
 | [22482](https://lookup.usegis.org/#15-22482) | Monolith 2 | Tehachapi; Indian Creek Rd, Stevenson Rd | 1 |
 | [22483](https://lookup.usegis.org/#15-22483) | Monolith 3 | Highway 58 | 0 |
@@ -1795,6 +1794,7 @@ highways, streets, lakes), linked to the precinct on the map.
 | [52145](https://lookup.usegis.org/#15-52145) | Kerrnita 5 | Redbank Rd | 40 |
 | [52146](https://lookup.usegis.org/#15-52146) | Kerrnita 6 | Choate St, Prata St, Hinsley St | 95 |
 | [52148](https://lookup.usegis.org/#15-52148) | Kerrnita 8 | Near Muller Rd | 2 |
+| [52149](https://lookup.usegis.org/#15-52149) | Kerrnita 9 | Along Vineyard Rd | 4 |
 | [52180](https://lookup.usegis.org/#15-52180) | Lamont 1 | Lamont; San Gorgonio St, Letty Ave | 509 |
 | [52182](https://lookup.usegis.org/#15-52182) | Lamont 2 | Lamont; Stobaugh St, San Fernando St | 730 |
 | [52183](https://lookup.usegis.org/#15-52183) | Lamont 3 | Lamont; Gregory Ave, Far Hills Ave | 563 |
