@@ -1,7 +1,7 @@
 import * as L from 'leaflet'
 import leafletStyle from 'leaflet/dist/leaflet.css?inline'
 import type { Feature, Polygon, Position } from 'geojson'
-import { lookup, lookupLink } from './lookup.ts'
+import { lookup, lookupLink, suggest } from './lookup.ts'
 import type { Found, Shapes, Source } from './lookup.ts'
 
 export * from './lookup.ts'
@@ -16,6 +16,7 @@ const TILES = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street
 const ATTRIBUTION = 'Esri, HERE, Garmin, USGS, Intermap, INCREMENT P, NRCan, Esri Japan, METI, Esri China (Hong Kong), ' +
   'Esri Korea, Esri (Thailand), NGCC, &copy; OpenStreetMap contributors, and the GIS User Community'
 const DEEPEST = 19
+const MOST_SUGGESTIONS = 8
 const DEEPEST_START = 18
 const PRECINCT = { color: '#000', weight: 1, fill: false, interactive: false }
 const VEIL = { stroke: false, fillColor: '#808080', fillOpacity: 1, interactive: false }
@@ -42,6 +43,7 @@ export function start ({ document, fetch }: Env = globalThis): void {
   document.head.append(Object.assign(document.createElement('style'), { textContent: leafletStyle }))
   const form = document.querySelector('form')!
   const input = document.querySelector('input')!
+  const list = document.querySelector<HTMLElement>('#suggestions')!
   const result = document.getElementById('result')!
   const apply = document.querySelector<HTMLButtonElement>('button[type=submit]')!
   const reset = document.querySelector<HTMLButtonElement>('button[type=reset]')!
@@ -58,6 +60,8 @@ export function start ({ document, fetch }: Env = globalThis): void {
   let applied = ''
   let shownPrecinct = ''
   let latest = 0
+  let latestTyped = 0
+  let active = -1
   let outline: L.GeoJSON | undefined
   let veil: L.GeoJSON | undefined
   let fade: L.GeoJSON | undefined
@@ -67,10 +71,18 @@ export function start ({ document, fetch }: Env = globalThis): void {
     renderers[pane] ??= L.svg({ pane, padding: WIDE })
     return { pane, renderer: renderers[pane] }
   }
-  const get = (path: string) => fetch(`counties/${path}.json`).then((reply) => {
+  const load = (path: string) => fetch(`counties/${path}.json`).then((reply) => {
     if (!reply.ok) throw new Error(`${reply.status} ${path}`)
     return reply.json()
   })
+  // Each file is fetched once, however many letters are typed; one that failed is tried again.
+  const loaded = new Map<string, ReturnType<typeof load>>()
+  const get = (path: string) => {
+    const file = loaded.get(path) ?? load(path)
+    loaded.set(path, file)
+    file.catch(() => loaded.delete(path))
+    return file
+  }
   // A county with no shapes is not a failure.
   const getShapes = <T>(path: string, none: T): Promise<T> => fetch(`counties/${path}.json`).then((reply) => reply.ok ? reply.json() : none)
   const source: Source = {
@@ -123,8 +135,55 @@ export function start ({ document, fetch }: Env = globalThis): void {
     copy.hidden = Boolean(other)// a link names one precinct, so it would drop the other
     print.hidden = false
   }
+  const options = () => [...list.querySelectorAll<HTMLElement>('[role=option]')]
+  const setActive = (index: number) => {
+    active = index
+    options().forEach((option, i) => { option.ariaSelected = String(i === index) })
+    if (index < 0) input.removeAttribute('aria-activedescendant')
+    else input.setAttribute('aria-activedescendant', options()[index].id)
+  }
+  const showSuggestions = (addresses: string[]) => {
+    list.replaceChildren(...addresses.map((address, i) => {
+      const option = Object.assign(document.createElement('li'), { id: `suggestion-${i}`, textContent: address })
+      option.setAttribute('role', 'option')
+      return option
+    }))
+    list.hidden = !addresses.length
+    input.setAttribute('aria-expanded', String(!list.hidden))
+    setActive(-1)
+  }
+  const hideSuggestions = () => {
+    latestTyped++
+    showSuggestions([])
+  }
+  const suggestStreets = async () => {
+    const run = ++latestTyped
+    const addresses = await suggest(input.value, source).catch(() => [])
+    if (run === latestTyped) showSuggestions(addresses.slice(0, MOST_SUGGESTIONS))
+  }
+  const choose = (option: HTMLElement) => {
+    input.value = option.textContent!
+    form.requestSubmit()
+  }
+  list.addEventListener('mousedown', (event) => { event.preventDefault() })// keeps the cursor in the box
+  list.addEventListener('click', (event) => {
+    const option = (event.target as HTMLElement).closest<HTMLElement>('[role=option]')
+    if (option) choose(option)
+  })
+  input.addEventListener('blur', hideSuggestions)
+  input.addEventListener('keydown', (event) => {
+    if (list.hidden) return
+    const count = options().length
+    if (event.key === 'ArrowDown') setActive(active + 1 < count ? active + 1 : 0)
+    else if (event.key === 'ArrowUp') setActive(active > 0 ? active - 1 : count - 1)
+    else if (event.key === 'Escape') hideSuggestions()
+    else if (event.key === 'Enter' && active >= 0) choose(options()[active])
+    else return
+    event.preventDefault()
+  })
   form.addEventListener('submit', async (event) => {
     event.preventDefault()
+    hideSuggestions()
     const run = ++latest
     const typed = input.value.trim()
     const link = typed.match(LINK)
@@ -143,7 +202,7 @@ export function start ({ document, fetch }: Env = globalThis): void {
         apply.disabled = true
         showCountyData(answer.found)
         await showMap(answer.found, run)
-      }
+      } else await suggestStreets()
     } catch {
       result.textContent = "Sorry, the street ranges couldn't be loaded. Please try again."
     }
@@ -154,9 +213,11 @@ export function start ({ document, fetch }: Env = globalThis): void {
     apply.disabled = !typed || typed === applied
     // The URL only ever names a precinct, never an address.
     if (location.hash !== `#${typed}`) clearHash()
+    suggestStreets()
   })
   form.addEventListener('reset', () => {
     latest++
+    hideSuggestions()
     applied = ''
     apply.disabled = true
     result.textContent = ''

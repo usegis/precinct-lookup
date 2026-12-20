@@ -89,15 +89,21 @@ function houseNumbers (first: string, after = ''): Pick<Address, 'number' | 'fal
   return joined ? { number: parseInt(first + after.padStart(3, '0'), 10), fallback: parseInt(first, 10) } : { number: parseInt(first, 10) }
 }
 
-export function parseAddress (text: string): Address | null {
+// The house number as typed, its one or two parts, the street, and the zipcode.
+function splitAddress (text: string) {
   let rest = text.toUpperCase().replace(/\s+/g, ' ').trim()
   const zipMatch = rest.match(/\b(\d{5})(-\d{4})?$/)
   if (zipMatch) rest = rest.slice(0, zipMatch.index).trim()
-  rest = rest.replace(/,?\s*(CA|CALIFORNIA)$/, '').trim()
+  rest = rest.replace(/[\s,]+(CA|CALIFORNIA)$/, '').trim()
   // A place name first, as Google Maps copies it ("Modoc Medical Center, 1111 N Nagle St"), is skipped.
   const part = rest.split(',').map((piece) => piece.trim()).find((piece) => /^\d/.test(piece)) ?? ''
-  const match = part.match(/^(\d+)(?:-(\d+))?\S*(?:\s+(?:1\/2|½))?\s+(.+)$/)
-  return match && { ...houseNumbers(match[1], match[2]), street: normalizeStreet(match[3]), zip: zipMatch && zipMatch[1] }
+  const match = part.match(/^((\d+)(?:-(\d+))?\S*(?:\s+(?:1\/2|½))?)\s+(.+)$/)
+  return match && { typed: match[1], first: match[2], after: match[3], street: match[4], zip: zipMatch && zipMatch[1] }
+}
+
+export function parseAddress (text: string): Address | null {
+  const parts = splitAddress(text)
+  return parts && { ...houseNumbers(parts.first, parts.after), street: normalizeStreet(parts.street), zip: parts.zip }
 }
 
 // Both spellings of a direction count, as data can hold W CIVIC CENTER DR and CIVIC CENTER DR W side by side.
@@ -151,11 +157,15 @@ function sameHighway (names: string[], typed: string): string[] {
   })
 }
 
+function rangeAt (ranges: Range[], number: number): Range | undefined {
+  return ranges.find(([low, high]) => low % 2 === number % 2 && low <= number && number <= high)
+}
+
 function rangesWith (files: Streets[], { number, street }: Address): Range[] {
   // The street as typed beats a neighboring county's near match, and a street without the number gives way: 11TH AVE to S 11TH AVE, JACKSON to JACKSON ST.
   for (const match of [sameStreet, matchingStreets, withDirection, withType, sameHighway]) {
     const found = files.flatMap((streets) => match(Object.keys(streets), street).flatMap((name) => {
-      const range = streets[name].find(([low, high]) => low % 2 === number % 2 && low <= number && number <= high)
+      const range = rangeAt(streets[name], number)
       return range ? [range] : []
     }))
     if (found.length) return found
@@ -163,16 +173,21 @@ function rangesWith (files: Streets[], { number, street }: Address): Range[] {
   return []
 }
 
+// The street files for a zipcode, from each county that has it.
+async function filesFor (typed: string, source: Source) {
+  const counties = await source.index()
+  // A county-only zipcode (92415, 93009) is read as the one around it.
+  const zip = Object.values(counties).map((c) => c.aliases?.[typed]).find(Boolean) ?? typed
+  const listed = Object.keys(counties).filter((county) => counties[county].zipcodes.includes(zip))
+  return { counties, zip, files: await Promise.all(listed.map((county) => source.file(county, zip))) }
+}
+
 export async function lookup (text: string, source: Source): Promise<Answer> {
   const address = parseAddress(text)
   if (!address) return { text: 'Please enter a street address, starting with the house number.' }
   if (!address.zip) return { text: 'Please include the zip code.' }
-  const counties = await source.index()
-  // A county-only zipcode (92415, 93009) is read as the one around it.
-  const zip = Object.values(counties).map((c) => c.aliases?.[address.zip as string]).find(Boolean) ?? address.zip
-  const listed = Object.keys(counties).filter((county) => counties[county].zipcodes.includes(zip))
-  if (!listed.length) return { text: 'Invalid address' }
-  const files = await Promise.all(listed.map((county) => source.file(county, zip)))
+  const { counties, zip, files } = await filesFor(address.zip, source)
+  if (!files.length) return { text: 'Invalid address' }
   const at = (number: number) => new Map(rangesWith(files, { ...address, number }).map((range) => [range[2], range]))
   const joined = at(address.number)
   const found = joined.size || address.fallback === undefined ? joined : at(address.fallback)
@@ -183,6 +198,46 @@ export async function lookup (text: string, source: Source): Promise<Answer> {
   const [number, other] = range.slice(2).map((precinct) => String(precinct).slice(2).replace(/^0+/, ''))
   if (other) return { text: `This address may be in ${number} or ${other}: ${counties[county].name}`, found: { county, number, zip, other } }
   return { text: `${number}: ${counties[county].name}`, found: { county, number, zip } }
+}
+
+// S JACKSON ST for SO JACKSON ST and JACKSON ST S, so one street is suggested once.
+function oneSpelling (name: string): string {
+  return name.replace(/^([NS])O /, '$1 ').replace(/^(.+) ([NSEW])$/, '$2 $1')
+}
+
+function readable (name: string): string {
+  return name.toLowerCase().replace(/(^|[^a-z0-9'])([a-z])/g, (_, before, letter) => before + letter.toUpperCase()).replace(/^Us\b/, 'US')
+}
+
+// How well a street fits what's typed so far: 0 starts with it, 1 after a direction, 2 at a later word; undefined doesn't.
+function fit (name: string, typed: string): number | undefined {
+  const street = normalizeStreet(typed)
+  const whole = street.split(' ').at(-1) !== typed.split(' ').at(-1)// WEST, now W, is a whole word, not the start of WOODLAND
+  const starts = (text: string) => text.startsWith(typed) || (whole ? `${text} `.startsWith(`${street} `) : text.startsWith(street))
+  const words = name.split(' ')
+  const at = words.findIndex((_, i) => starts(words.slice(i).join(' ')))
+  if (at < 0) return undefined
+  return at === 1 && /^(?:[NSEW]|NO|SO)$/.test(words[0]) ? 1 : Math.min(at * 2, 2)
+}
+
+// Whole addresses for a house number, the start of a street and a zipcode: 322 Oak 94025 could be 322 Oak Ct 94025.
+export async function suggest (text: string, source: Source): Promise<string[]> {
+  const parts = splitAddress(text)
+  if (!parts?.zip) return []
+  const typed = parts.street.replace(/[.'’]/g, '').replace(UNIT, '')
+  const { number, fallback } = houseNumbers(parts.first, parts.after)
+  const { files } = await filesFor(parts.zip, source)
+  const ranks = new Map<string, { name: string, rank: number }>()
+  for (const at of [number, fallback]) {
+    if (at === undefined || ranks.size) continue
+    for (const name of files.flatMap((streets) => Object.keys(streets).filter((street) => rangeAt(streets[street], at)))) {
+      const [rank, key] = [fit(name, typed), oneSpelling(name)]
+      if (rank !== undefined && (!ranks.has(key) || name === key)) ranks.set(key, { name, rank })
+    }
+  }
+  const streets = [...ranks.values()].sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, 'en', { numeric: true }))
+  if (streets.length === 1 && oneSpelling(streets[0].name) === oneSpelling(normalizeStreet(typed))) return []
+  return streets.map(({ name }) => `${parts.typed} ${readable(name)} ${parts.zip}`)
 }
 
 export async function lookupLink (county: string, number: string, source: Source): Promise<Answer> {
