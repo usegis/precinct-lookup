@@ -55,6 +55,16 @@ found.other                    // '31631'
 const second = await outline({ ...found, number: found.other }, source)
 ```
 
+To suggest streets as someone types, call `suggest` with what's in the box. It lists the addresses that fit once there
+is a house number, part of a street and a zipcode, and an empty list before that:
+
+```js
+import { suggest } from 'precinct-lookup'
+
+await suggest('322 Oak 94025', source)
+// ['322 Oak Ct 94025', '322 Oak Grove Ave 94025', '322 Oakhurst Pl 94025', '322 Oakwood Pl 94025', '322 Menlo Oaks Dr 94025']
+```
+
 A page without a build step can load it from a CDN:
 `import { lookup, remoteSource } from 'https://cdn.jsdelivr.net/npm/precinct-lookup/+esm'`.
 What a precinct means (its districts, representatives or polling place) is left to your app;
