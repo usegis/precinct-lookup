@@ -85,7 +85,8 @@ reads only the static files, never the build in ca-lookup.
   direction (W Civic Center Dr, Civic Center Dr W) are tried in turn. A zipcode in no county
   says "Invalid address".
 - An address the county's records put in two precincts (28 in the nine counties that list each address) names both, with
-  both outlined on the map and no Copy link (usegis/precinct-lookup#6). Unit numbers are ignored.
+  both outlined on the map and no Copy link (usegis/precinct-lookup#6). Unit numbers are ignored, and so is a
+  unit letter before the street, as in 514 A McCloud Ave (usegis/precinct-lookup#17); A St keeps its letter.
 - Near a county line, the build leaves each house number to the county with a record of the address, and a street as typed
   beats a near match in the next county (usegis/precinct-lookup#9). 169 addresses, most on record in both, still ask for more.
 - Suggestions (usegis/precinct-lookup#13): once there is a house number, part of a street and a valid zipcode, the page lists up to
