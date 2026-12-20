@@ -15,7 +15,7 @@ redraw, would keep the lookup current.
 - Shapes: [`Voter_Precincts_2026_view 0`](https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Voter_Precincts_2026_view/FeatureServer/0) (9/26)
 - Street: a file from the county (Elections, street detail report), December 2026; used to build the lookup, not posted
 - Address: a file from the county (GIS Coordinator), November 2026; used to build the lookup, not posted
-- Lookup: 99.87%, against the Elections office's street detail report (37,877 of 37,926 address points on its streets)
+- Lookup: 99.88%, against the Elections office's street detail report (38,450 of 38,495 address points on its streets)
 
 ## Precincts
 
