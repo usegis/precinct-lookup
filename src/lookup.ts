@@ -96,7 +96,7 @@ export function parseAddress (text: string): Address | null {
   rest = rest.replace(/,?\s*(CA|CALIFORNIA)$/, '').trim()
   // A place name first, as Google Maps copies it ("Modoc Medical Center, 1111 N Nagle St"), is skipped.
   const part = rest.split(',').map((piece) => piece.trim()).find((piece) => /^\d/.test(piece)) ?? ''
-  const match = part.match(/^(\d+)(?:-(\d+))?\S*\s+(.+)$/)
+  const match = part.match(/^(\d+)(?:-(\d+))?\S*(?:\s+(?:1\/2|½))?\s+(.+)$/)
   return match && { ...houseNumbers(match[1], match[2]), street: normalizeStreet(match[3]), zip: zipMatch && zipMatch[1] }
 }
 

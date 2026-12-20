@@ -212,6 +212,26 @@ describe('parseAddress', () => {
     })
   })
 
+  context('with a half after the house number', () => {
+    beforeEach(() => { text = '1206 1/2 1st St, Corning, CA 96021' })
+
+    it('keeps the whole number', () => {
+      expect(address?.number).toBe(1206)
+    })
+
+    it('leaves the half out of the street', () => {
+      expect(address?.street).toBe('1ST ST')
+    })
+  })
+
+  context('with the half as one character', () => {
+    beforeEach(() => { text = '1206 ½ 1st St, Corning, CA 96021' })
+
+    it('leaves the half out of the street', () => {
+      expect(address?.street).toBe('1ST ST')
+    })
+  })
+
   context('with a hyphen in the house number', () => {
     beforeEach(() => { text = '716-498 Hyatt Ln, Janesville, CA 96114' })
 
