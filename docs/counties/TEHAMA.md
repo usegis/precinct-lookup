@@ -13,7 +13,7 @@ so the lookup gives the county's own answer for each address; 2026 parcels fill 
 - Shapes: [`Precinct_Blocks_2025_By_Registered_Voters 0`](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Precinct_Blocks_2025_By_Registered_Voters/FeatureServer/0) (9/25)
 - Street: [`Tehama_Voter_Registration_Precincts_2025_UMWjJf 0`](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Tehama_Voter_Registration_Precincts_2025_UMWjJf/FeatureServer/0)
 - Parcel: [`Tehama_County_Parcels_Public_2025_11_04 0`](https://services2.arcgis.com/3iNbxbY9zhyxPvde/arcgis/rest/services/Tehama_County_Parcels_Public_2025_11_04/FeatureServer/0) (filling in)
-- Lookup: 100%, against the county's own precinct for each address (20,501 of 20,504)
+- Lookup: 100%, against the county's own precinct for each address (20,532 of 20,537)
 
 ## Precincts
 
