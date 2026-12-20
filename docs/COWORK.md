@@ -15,7 +15,8 @@ praising counties that share well and inviting the rest, never framing one as fa
   number, like `1-49` or `1234-1236`, is its first number. County abbreviations such as `WY`
   and `TERR` as `WAY` and `TER`, the same as the build.
 - Tehama is built from its own attributed addresses and 2025 precincts.
-- `precinct-lookup` 0.4.1 is on npm (2026-12-18): a street as typed beats a near match in the next county. 0.4.0
+- `precinct-lookup` 0.5.0 is on npm (2026-12-19): `suggest()`, half numbers (1206 1/2), streets typed without their St or Ave,
+  and names ending in CA. 0.4.1 (2026-12-18): a street as typed beats a near match in the next county. 0.4.0
   (2026-12-18) names both precincts of a split address (`found.other`); 0.3.0 (2026-11-21) added `npx precinct-lookup fetch <county>`; 0.2.1 (2026-11-20)
   brought aliases, hyphenated house numbers, highway names and the abbreviations; 0.2.0 is deprecated.
 - The page is on GitHub Pages at lookup.usegis.org (a CNAME at Network Solutions), since 2026-11-20, when the repo
@@ -66,7 +67,7 @@ After a copy:
 `src/lookup.ts` is the npm package `precinct-lookup`: parse, match, `remoteSource()` for the published
 files and `outline()` for a precinct's shape. No map, districts or races. `src/main.ts` is the
 page, built on it. `npm run package` builds `dist/` (not committed); publishing runs the full
-check first. Woodie publishes, or says yes first.
+check first. Woodie publishes, or says yes first. A 404 from `npm publish` means the Mac isn't signed in: `npm login` as `johnwoodell`.
 
 `bin/precinct-lookup.js` is `npx precinct-lookup fetch <county>`: plain Node with no dependencies. It
 copies a county's published files from lookup.usegis.org into a local `counties/` folder, in the same
@@ -89,7 +90,7 @@ reads only the static files, never the build in ca-lookup.
   beats a near match in the next county (usegis/precinct-lookup#9). 169 addresses, most on record in both, still ask for more.
 - Suggestions (usegis/precinct-lookup#13): once there is a house number, part of a street and a valid zipcode, the page lists up to
   eight streets with a range for that number. Two spellings of one street are listed once; a street and the same name with a
-  direction are both listed. `suggest()` is in `src/lookup.ts`, so the next npm release has it too.
+  direction are both listed. `suggest()` is in `src/lookup.ts`, part of the npm package since 0.5.0.
 - No zipcode fallback: an address the ranges miss says so, rather than guessing from its
   zipcode. Other applications of the data may choose their own fallback; this page answers a
   precinct or nothing.
