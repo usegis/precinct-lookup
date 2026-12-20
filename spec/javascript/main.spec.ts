@@ -508,6 +508,22 @@ describe('lookup', () => {
     it('finds the street', () => {
       expect(answer.text).toBe('44009: San Mateo County')
     })
+
+    context('and the bare name is a street without the number', () => {
+      beforeEach(() => { files['41/94025'] = { ...files['41/94025'], WOODLAND: [[1, 99, '4144010']] } })
+
+      it('finds the street with the type', () => {
+        expect(answer.text).toBe('44009: San Mateo County')
+      })
+    })
+
+    context('and the bare name with a direction is a street without the number', () => {
+      beforeEach(() => { files['41/94025'] = { ...files['41/94025'], 'S WOODLAND': [[1, 99, '4144010']] } })
+
+      it('finds the street with the type', () => {
+        expect(answer.text).toBe('44009: San Mateo County')
+      })
+    })
   })
 
   context('when the typed street has another type than the data', () => {

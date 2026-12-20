@@ -116,12 +116,16 @@ function matchingStreets (names: string[], typed: string): string[] {
     const longest = Math.max(...withCity.map((name) => name.length))
     return withCity.filter((name) => name.length === longest)
   }
-  const untyped = names.filter((name) => name.startsWith(`${typed} `))
+  const untyped = withType(names, typed)
   return untyped.length ? untyped : otherType(names, typed)
 }
 
 function withDirection (names: string[], typed: string): string[] {
   return names.filter((name) => /^[NSEW] /.test(name) && name.slice(2) === typed)
+}
+
+function withType (names: string[], typed: string): string[] {
+  return names.filter((name) => name.startsWith(`${typed} `))
 }
 
 // The same street with another type, as Sheriff Cady Ln for the Census's Sheriff Cady Rd.
@@ -148,8 +152,8 @@ function sameHighway (names: string[], typed: string): string[] {
 }
 
 function rangesWith (files: Streets[], { number, street }: Address): Range[] {
-  // The street as typed beats a neighboring county's near match, and 11TH AVE without the number gives way to S 11TH AVE.
-  for (const match of [sameStreet, matchingStreets, withDirection, sameHighway]) {
+  // The street as typed beats a neighboring county's near match, and a street without the number gives way: 11TH AVE to S 11TH AVE, JACKSON to JACKSON ST.
+  for (const match of [sameStreet, matchingStreets, withDirection, withType, sameHighway]) {
     const found = files.flatMap((streets) => match(Object.keys(streets), street).flatMap((name) => {
       const range = streets[name].find(([low, high]) => low % 2 === number % 2 && low <= number && number <= high)
       return range ? [range] : []
