@@ -4,7 +4,8 @@
 
 ## Files
 
-Everything in `counties/` is published under `https://lookup.usegis.org/counties/`.
+Each county's files are in its zip in [usegis/data](https://github.com/usegis/data)'s releases, and served under
+`https://lookup.usegis.org/counties/`, which `remoteSource()` reads by default.
 
 | File | What it holds |
 | --- | --- |
@@ -41,7 +42,7 @@ line has a file in each county. Which races a precinct votes in is left to whate
 | County parcels with site addresses, where there are no address points | Each parcel's middle stands in for an address point |
 | County attributed addresses, where there are any | Each address's precinct, from the county |
 
-This repo publishes the ranges and the page that reads them; the build that makes `counties/` isn't part of it.
+This repo is the package that reads the ranges; the build that makes them isn't part of it.
 
 ## Street ranges for your area
 
@@ -65,6 +66,6 @@ place to start.
 
 ## Publishing
 
-The sample app is `public/`, with `public/main.js` built from `src/`. Pushing changes to `public/`
-or `counties/` deploys it to GitHub Pages, using `.github/workflows/pages.yml`. The npm package is built from
-`src/lookup.ts`; its page on npm shows this repo's README as of each publish.
+The npm package is built from `src/lookup.ts` by `npm run build`, into `dist/`, and `bin/precinct-lookup.js` is its
+`fetch` command. `make check` lints, type-checks, runs the specs at 100% coverage and builds; `npm publish` runs it
+first. The package's page on npm shows this repo's README as of each publish.

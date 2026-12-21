@@ -2,7 +2,7 @@
 
 A county can run its own address lookup, showing whatever it wants for each precinct (supervisor
 district, school and fire districts, a polling place), on a free host. The
-lookup reads the street ranges published here, which are rebuilt from the county's own public
+lookup reads the street ranges published in [usegis/data](https://github.com/usegis/data), which are rebuilt from the county's own public
 layers, so the county keeps its data current and owns the page.
 
 ## 1. Keep two public layers current
