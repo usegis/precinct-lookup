@@ -7,15 +7,15 @@
 Finding a voter's precinct from an address usually means sending the address to an API.
 Counties already publish the required information.
 
-`precinct-lookup` turns a street address into a precinct, and the precinct's shape for a map, right
+The `precinct-lookup` package turns a street address into a precinct, and the precinct's shape for a map, right
 in the browser. It reads small static files of street ranges, built for all 58 California counties
-from each county's public data. The [sample app](https://lookup.usegis.org/) shows each
-precinct on a map.
+from each county's public data.
 
-<p>
-  <img align="top" src="docs/41-46126.png" alt="Redwood City City Hall in San Mateo County precinct 46126" width="49%">
-  <img align="top" src="docs/43-7461.png" alt="San Jose City Hall in Santa Clara County precinct 7461" width="49%">
-</p>
+- **Data:** [usegis/data](https://github.com/usegis/data) publishes each county's files, as a zip in each release.
+- **Sample app:** [lookup.usegis.org](https://lookup.usegis.org/) shows each precinct on a map; its code is
+  [usegis/lookup](https://github.com/usegis/lookup).
+- **Simple counties:** [usegis/street-ranges](https://github.com/usegis/street-ranges) builds ranges from a county's
+  public layers.
 
 - **Compact data:** a zipcode's ranges are one small JSON file, on any static host. No database,
   no server.
@@ -119,8 +119,6 @@ points or parcels placed on its precinct map, or Census TIGER where there's noth
 [Sources](https://usegis.org/data/ca/sources) explains the approach and what a county can share. The file layout, build
 rules and how to make ranges for your own area are in [Developer notes](docs/DEVELOPER.md).
 
-This repo shares the finished street ranges and outlines. The tools that build them aren't here yet,
-while we're still working out the best way to handle each county's data.
-
-The code is MIT; the data in `counties/` is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
-crediting each county's sources, unless a county's `DISCLAIMER.txt` lists its own license.
+The code is MIT. The data is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), crediting each county's
+sources, unless a county's `DISCLAIMER.txt` lists its own license; its home is
+[usegis/data](https://github.com/usegis/data).
