@@ -84,10 +84,11 @@ found.county                   // 'nv-031'
 ```
 
 The zipcode says which state an address is in, so nobody picks one. Links work the same way: `parseLink` reads
-`41-44007` as a home-state precinct, and `nv-031-8110` as one in Nevada, for `lookupLink`:
+`41-44007` as a home-state precinct, and `nv-031-8110` as one in Nevada, for `lookupLink`. Given the home state, it
+also reads `ca-41-44007` as `41-44007`, so links can always name their state:
 
 ```js
-const { county, number } = parseLink('nv-031-8110')
+const { county, number } = parseLink('nv-031-8110', 'ca')
 const answer = await lookupLink(county, number, source)
 ```
 
