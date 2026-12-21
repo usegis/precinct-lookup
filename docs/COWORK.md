@@ -24,8 +24,9 @@ Git history still holds `counties/`, `public/` and the page's code.
   dropped, and adds the county to the local `index.json`.
 - `make check` lints, type-checks, runs the specs at 100% coverage and builds `dist/` (not committed). Run it before
   every commit that touches `src/` or `bin/`.
-- Woodie publishes, or says yes first. A 404 from `npm publish` means the Mac isn't signed in: `npm login` as
-  `johnwoodell`. Keep code comments to one line.
+- A `v*` tag publishes: `ci.yml`'s publish job runs `npm publish` with npm trusted publishing (no token), after
+  checking the tag matches `package.json`'s version. Woodie pushes the tag, or says yes first. Keep code comments to
+  one line.
 
 ## Matching
 

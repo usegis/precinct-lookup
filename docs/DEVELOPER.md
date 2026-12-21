@@ -69,3 +69,7 @@ place to start.
 The npm package is built from `src/lookup.ts` by `npm run build`, into `dist/`, and `bin/precinct-lookup.js` is its
 `fetch` command. `make check` lints, type-checks, runs the specs at 100% coverage and builds; `npm publish` runs it
 first. The package's page on npm shows this repo's README as of each publish.
+
+To release, bump `version` in `package.json`, commit, and push a matching tag (`v0.6.2` for `0.6.2`). The publish job
+in `.github/workflows/ci.yml` runs after the checks pass and publishes with npm's trusted publishing, so no token is
+stored anywhere. It stops if the tag doesn't match the version, and skips a version that's already on npm.
