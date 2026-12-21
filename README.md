@@ -65,6 +65,34 @@ await suggest('322 Oak 94025', source)
 // ['322 Oak Ct 94025', '322 Oak Grove Ave 94025', '322 Oakhurst Pl 94025', '322 Oakwood Pl 94025', '322 Menlo Oaks Dr 94025']
 ```
 
+### More than one state
+
+Each state's files are their own folder, with their own county numbers, so California's 31 (Placer) and Nevada's 031
+(Washoe) don't collide. To look up addresses in several states, give `statesSource` a source for each one, and say which
+is home. The home state's counties keep their plain numbers; every other state's start with the state:
+
+```js
+import { lookup, lookupLink, parseLink, remoteSource, statesSource } from 'precinct-lookup'
+
+const source = statesSource({
+  ca: remoteSource('https://your.copy/ca/counties/'),
+  nv: remoteSource('https://your.copy/nv/counties/'),
+  az: remoteSource('https://your.copy/az/counties/')
+}, 'ca')
+const { found } = await lookup('5 State Route 28, Crystal Bay, NV 89402', source)
+found.county                   // 'nv-031'
+```
+
+The zipcode says which state an address is in, so nobody picks one. Links work the same way: `parseLink` reads
+`41-44007` as a home-state precinct, and `nv-031-8110` as one in Nevada, for `lookupLink`:
+
+```js
+const { county, number } = parseLink('nv-031-8110')
+const answer = await lookupLink(county, number, source)
+```
+
+A county's number can be two digits or three; each precinct number in its files starts with it.
+
 A page without a build step can load it from a CDN:
 `import { lookup, remoteSource } from 'https://cdn.jsdelivr.net/npm/precinct-lookup/+esm'`.
 What a precinct means (its districts, representatives or polling place) is left to your app;

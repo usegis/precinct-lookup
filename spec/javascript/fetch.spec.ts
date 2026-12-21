@@ -116,6 +116,10 @@ describe('findCounty', () => {
     expect(findCounty({ '01': { name: 'Alameda County' } }, '1')).toBe('01')
   })
 
+  it('reads a three-digit number with or without its zero', () => {
+    expect(findCounty({ '031': { name: 'Washoe County' } }, '31')).toBe('031')
+  })
+
   it('reads a hyphenated name', () => {
     expect(findCounty(INDEX, 'santa-clara')).toBe('43')
   })

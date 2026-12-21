@@ -19,7 +19,8 @@ Then point the lookup at your copy: remoteSource('https://your.site/counties/').
 // A county's number from "41", "San Mateo" or "san-mateo-county".
 export function findCounty (index, wanted) {
   const key = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/ county$/, '').trim()
-  if (index[wanted.padStart(2, '0')]) return wanted.padStart(2, '0')
+  const number = [wanted, wanted.padStart(2, '0'), wanted.padStart(3, '0')].find((padded) => index[padded])
+  if (number) return number
   return Object.keys(index).find((county) => key(index[county].name) === key(wanted))
 }
 

@@ -167,12 +167,14 @@ function rangeAt (ranges: Range[], number: number): Range | undefined {
   return ranges.find(([low, high]) => low % 2 === number % 2 && low <= number && number <= high)
 }
 
-function rangesWith (files: Streets[], { number, street }: Address): Range[] {
+interface CountyStreets { county: string, streets: Streets }
+
+function rangesWith (files: CountyStreets[], { number, street }: Address): { county: string, range: Range }[] {
   // The street as typed beats a neighboring county's near match, and a street without the number gives way: 11TH AVE to S 11TH AVE, JACKSON to JACKSON ST.
   for (const match of [sameStreet, matchingStreets, withDirection, withType, sameHighway]) {
-    const found = files.flatMap((streets) => match(Object.keys(streets), street).flatMap((name) => {
+    const found = files.flatMap(({ county, streets }) => match(Object.keys(streets), street).flatMap((name) => {
       const range = rangeAt(streets[name], number)
-      return range ? [range] : []
+      return range ? [{ county, range }] : []
     }))
     if (found.length) return found
   }
@@ -185,7 +187,7 @@ async function filesFor (typed: string, source: Source) {
   // A county-only zipcode (92415, 93009) is read as the one around it.
   const zip = Object.values(counties).map((c) => c.aliases?.[typed]).find(Boolean) ?? typed
   const listed = Object.keys(counties).filter((county) => counties[county].zipcodes.includes(zip))
-  return { counties, zip, files: await Promise.all(listed.map((county) => source.file(county, zip))) }
+  return { counties, zip, files: await Promise.all(listed.map(async (county) => ({ county, streets: await source.file(county, zip) }))) }
 }
 
 export async function lookup (text: string, source: Source): Promise<Answer> {
@@ -194,16 +196,18 @@ export async function lookup (text: string, source: Source): Promise<Answer> {
   if (!address.zip) return { text: 'Please include the zip code.' }
   const { counties, zip, files } = await filesFor(address.zip, source)
   if (!files.length) return { text: 'Invalid address' }
-  const at = (number: number, street = address.street) => new Map(rangesWith(files, { ...address, number, street }).map((range) => [range[2], range]))
+  const at = (number: number, street = address.street) => new Map(rangesWith(files, { ...address, number, street }).map((found) => [found.range[2], found]))
   let found = at(address.number)
   if (!found.size && address.fallback !== undefined) found = at(address.fallback)
   const street = withoutUnit(address.street)
   if (!found.size && street) found = at(address.number, street)
   if (found.size > 1) return { text: "There's more than one match. Please add St, Ave, etc." }
-  const [range] = found.values()
-  if (!range) return { text: "Sorry, that address isn't in the street ranges." }
-  const county = range[2].slice(0, 2)
-  const [number, other] = range.slice(2).map((precinct) => String(precinct).slice(2).replace(/^0+/, ''))
+  const [first] = found.values()
+  if (!first) return { text: "Sorry, that address isn't in the street ranges." }
+  const { county, range } = first
+  // Each precinct number starts with its county's code, two digits or three: 41 in 4144007, 031 in 0318110.
+  const code = county.replace(/^[a-z]+-/, '')
+  const [number, other] = range.slice(2).map((precinct) => String(precinct).slice(code.length).replace(/^0+/, ''))
   if (other) return { text: `This address may be in ${number} or ${other}: ${counties[county].name}`, found: { county, number, zip, other } }
   return { text: `${number}: ${counties[county].name}`, found: { county, number, zip } }
 }
@@ -239,7 +243,7 @@ export async function suggest (text: string, source: Source): Promise<string[]> 
   const ranks = new Map<string, { name: string, rank: number }>()
   for (const [at, street] of tries) {
     if (at === undefined || street === undefined || ranks.size) continue
-    for (const name of files.flatMap((streets) => Object.keys(streets).filter((street) => rangeAt(streets[street], at)))) {
+    for (const name of files.flatMap(({ streets }) => Object.keys(streets).filter((street) => rangeAt(streets[street], at)))) {
       const [rank, key] = [fit(name, street), oneSpelling(name)]
       if (rank !== undefined && (!ranks.has(key) || name === key)) ranks.set(key, { name, rank })
     }
@@ -247,6 +251,14 @@ export async function suggest (text: string, source: Source): Promise<string[]> 
   const streets = [...ranks.values()].sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, 'en', { numeric: true }))
   if (streets.length === 1 && oneSpelling(streets[0].name) === oneSpelling(normalizeStreet(typed))) return []
   return streets.map(({ name }) => `${parts.typed} ${readable(name)} ${parts.zip}`)
+}
+
+// A link to a precinct: 41-44007, 42-10-0512, or another state's county with its state first, as nv-031-8110.
+const LINK = /^((?:[a-z]{2}-)?\d{2,3})-0*([0-9a-z][0-9a-z.-]*)$/i
+
+export function parseLink (text: string): { county: string, number: string } | null {
+  const match = text.trim().match(LINK)
+  return match && { county: match[1].toLowerCase(), number: match[2].toUpperCase() }
 }
 
 export async function lookupLink (county: string, number: string, source: Source): Promise<Answer> {
@@ -268,6 +280,25 @@ export function remoteSource (base: string = DATA, fetcher: (url: string) => Pro
     file: (county, zip) => get(`${county}/streets/${zip}`, {}),
     mapIndex: (county) => get(`${county}/shapes/index`, {}),
     maps: (county, zip) => get(`${county}/shapes/${zip}`, NO_SHAPES)
+  }
+}
+
+// Several states' sources as one: the home state's counties keep their keys (41), and another state's start with it (nv-031).
+export function statesSource (states: Record<string, Source>, home: string): Source {
+  const named = (state: string, county: string) => state === home ? county : `${state}-${county}`
+  const split = (county: string): [Source, string] => {
+    const state = Object.keys(states).find((name) => name !== home && county.startsWith(`${name}-`))
+    return state ? [states[state], county.slice(state.length + 1)] : [states[home], county]
+  }
+  return {
+    index: async () => {
+      const indexes = await Promise.all(Object.entries(states).map(async ([state, source]) =>
+        Object.entries(await source.index()).map(([county, entry]) => [named(state, county), entry] as const)))
+      return Object.fromEntries(indexes.flat())
+    },
+    file: (county, zip) => { const [source, key] = split(county); return source.file(key, zip) },
+    mapIndex: (county) => { const [source, key] = split(county); return source.mapIndex(key) },
+    maps: (county, zip) => { const [source, key] = split(county); return source.maps(key, zip) }
   }
 }
 
