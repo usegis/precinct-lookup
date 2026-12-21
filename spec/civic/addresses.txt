@@ -1,5 +1,5 @@
 # County elections offices, courthouses and jails: the place, then its address, under its county.
-# Each county line names its precinct map, then its addresses (docs/SOURCES.md has more).
+# Each county line names its precinct map, then its addresses (usegis.org/data/ca/sources has more).
 # `npm run civic` checks each one; copy any line into the lookup to try it by hand.
 
 # Alameda: Live map layer, Live address points

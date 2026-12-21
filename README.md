@@ -87,8 +87,8 @@ county's `DISCLAIMER.txt` with its files.
 
 Each county's ranges come from the best it publishes: each address with its precinct, address
 points or parcels placed on its precinct map, or Census TIGER where there's nothing else.
-[Sources](docs/SOURCES.md) explains the approach and what a county can share, and
-[GIS data by county](docs/GIS_DATA.md) lists what each county publishes. The file layout, build
+[UseGIS data](https://usegis.org/data/) has a page for each county, saying where its data comes from, and
+[Sources](https://usegis.org/data/ca/sources) explains the approach and what a county can share. The file layout, build
 rules and how to make ranges for your own area are in [Developer notes](docs/DEVELOPER.md).
 
 This repo shares the finished street ranges and outlines. The tools that build them aren't here yet,

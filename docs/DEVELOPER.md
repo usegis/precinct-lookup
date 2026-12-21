@@ -59,7 +59,7 @@ your area, host them anywhere, and pass their address to `remoteSource()`.
 - `<county>/shapes/<zip>.json` and `<county>/shapes/index.json`, if you want a map; the lookup
   answers without them.
 
-Build them from the best source you have, as [Sources](SOURCES.md) describes. Using a confidential voter file to
+Build them from the best source you have, as [Sources](https://usegis.org/data/ca/sources) describes. Using a confidential voter file to
 generate street ranges may not be an acceptable use of it; check with your county first. Public GIS layers are the safe
 place to start.
 
