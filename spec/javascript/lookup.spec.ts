@@ -107,6 +107,14 @@ describe('parseLink', () => {
     expect(parseLink('NV-031-8110')).toEqual({ county: 'nv-031', number: '8110' })
   })
 
+  it('reads the home state first as no state at all', () => {
+    expect(parseLink('ca-10-3-B', 'ca')).toEqual({ county: '10', number: '3-B' })
+  })
+
+  it('keeps another state when the home state is given', () => {
+    expect(parseLink('nv-031-8110', 'ca')).toEqual({ county: 'nv-031', number: '8110' })
+  })
+
   it('reads an address as no link', () => {
     expect(parseLink('238 OConnor St 94025')).toBeNull()
   })

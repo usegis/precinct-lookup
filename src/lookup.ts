@@ -256,9 +256,12 @@ export async function suggest (text: string, source: Source): Promise<string[]> 
 // A link to a precinct: 41-44007, 42-10-0512, or another state's county with its state first, as nv-031-8110.
 const LINK = /^((?:[a-z]{2}-)?\d{2,3})-0*([0-9a-z][0-9a-z.-]*)$/i
 
-export function parseLink (text: string): { county: string, number: string } | null {
+// A link with the home state first, as ca-41-44007, names the same precinct as 41-44007.
+export function parseLink (text: string, home?: string): { county: string, number: string } | null {
   const match = text.trim().match(LINK)
-  return match && { county: match[1].toLowerCase(), number: match[2].toUpperCase() }
+  if (!match) return null
+  const county = match[1].toLowerCase()
+  return { county: home && county.startsWith(`${home}-`) ? county.slice(home.length + 1) : county, number: match[2].toUpperCase() }
 }
 
 export async function lookupLink (county: string, number: string, source: Source): Promise<Answer> {
