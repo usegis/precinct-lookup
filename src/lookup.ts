@@ -76,7 +76,7 @@ const LAST_WORDS: Record<string, string> = {
 const UNIT = /\s+(?:(?:APT|UNIT|STE|SUITE|SPC|OFC|BLDG|RM|FL|LOT|TRLR|LOWR|UPPR|REAR|FRNT|BSMT|PH)\b|#).*$/
 
 export function normalizeStreet (street: string): string {
-  const words = street.toUpperCase().replace(/[.'’]/g, '').replace(UNIT, '')
+  const words = street.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[.'’]/g, '').replace(UNIT, '')
     .split(/\s+/).filter(Boolean).map((word) => STREET_WORDS[word] ?? word)
   if (words[0] === 'SAINT') words[0] = 'ST'
   if (words.length > 1) words[words.length - 1] = LAST_WORDS[words[words.length - 1]] ?? words[words.length - 1]

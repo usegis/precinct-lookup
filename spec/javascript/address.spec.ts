@@ -52,6 +52,14 @@ describe('normalizeStreet', () => {
     })
   })
 
+  context('when the name has accents', () => {
+    beforeEach(() => { typed = 'Vía del Viñedo' })
+
+    it('drops them, as the ranges do', () => {
+      expect(street).toBe('VIA DEL VINEDO')
+    })
+  })
+
   context('when a county abbreviates the type its own way', () => {
     beforeEach(() => { typed = 'Sunset Wy' })
 
