@@ -57,6 +57,9 @@ your area, host them anywhere, and pass their address to `remoteSource()`.
   with the county's key. An address the county lists in two precincts has a range of its own with both,
   `[2395, 2395, "4431613", "4431631"]`, and the lookup names both. Run each street name through the package's `normalizeStreet()`, so it
   matches what people type.
+- One address that names two places in a zipcode isn't supported: the files have no way to say which place a range is
+  for. List that house number once, with both precincts, and the lookup names both. Census ranges can hide these, since
+  their numbers don't overlap, so look for the same address far apart in the county's address points.
 - `<county>/shapes/<zip>.json` and `<county>/shapes/index.json`, if you want a map; the lookup
   answers without them.
 

@@ -55,6 +55,15 @@ found.other                    // '31631'
 const second = await outline({ ...found, number: found.other }, source)
 ```
 
+### Not supported: the same address twice in one zipcode
+
+An address is a house number, street and zipcode, and very rarely that names two places. Google Maps shows two of
+220 Highland Ave, Media, PA 19063, in different townships about three miles apart. Even the town is the same, so
+nothing a person types would tell them apart. If a county's files give both precincts, the lookup names both, as above.
+If they only have one of the places, it answers for that one.
+
+### Suggest streets
+
 To suggest streets as someone types, call `suggest` with what's in the box. It lists the addresses that fit once there
 is a house number, part of a street and a zipcode, and an empty list before that:
 
