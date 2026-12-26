@@ -55,12 +55,13 @@ found.other                    // '31631'
 const second = await outline({ ...found, number: found.other }, source)
 ```
 
-### Not supported: the same address twice in one zipcode
+### Not supported yet: the same address in two towns
 
-An address is a house number, street and zipcode, and very rarely that names two places. Google Maps shows two of
-220 Highland Ave, Media, PA 19063, in different townships about three miles apart. Even the town is the same, so
-nothing a person types would tell them apart. If a county's files give both precincts, the lookup names both, as above.
-If they only have one of the places, it answers for that one.
+Two towns can share a zipcode and each have the same street, with the same house numbers. Google Maps shows two of
+220 Highland Ave, Media, PA 19063, about three miles apart: one in Middletown Township, the other in Upper Providence
+Township. Both use Media as their mailing address, so the lookup can't choose between them. If a county's files give
+both precincts, it names both, as above. If they only have one of the places, it answers for that one.
+[Issue 26](https://github.com/usegis/precinct-lookup/issues/26) has a proposed format.
 
 ### Suggest streets
 
