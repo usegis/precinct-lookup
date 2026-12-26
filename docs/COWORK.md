@@ -38,6 +38,9 @@ Git history still holds `counties/`, `public/` and the page's code.
 - Unit numbers are ignored, and so is a unit letter before the street, as in 514 A McCloud Ave (#17); A St keeps its
   letter.
 - Near a county line, a street as typed beats a near match in the next county (#9).
+- An address in two towns (#26) isn't a split one: a split address is one place in two precincts, and this is two places.
+  Its street's ranges are inside each town's name, and `suggest()` offers each. Release the package, then update the
+  lookup page, before any published file uses the shape: 0.6.2 throws on it.
 - No zipcode fallback: an address the ranges miss says so, rather than guessing from its zipcode.
 
 ## The README's Sources section

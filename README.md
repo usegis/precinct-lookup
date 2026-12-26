@@ -55,13 +55,21 @@ found.other                    // '31631'
 const second = await outline({ ...found, number: found.other }, source)
 ```
 
-### Not supported yet: the same address in two towns
+### The same address in two towns
 
-Two towns can share a zipcode and each have the same street, with the same house numbers. Google Maps shows two of
-220 Highland Ave, Media, PA 19063, about three miles apart: one in Middletown Township, the other in Upper Providence
-Township. Both use Media as their mailing address, so the lookup can't choose between them. If a county's files give
-both precincts, it names both, as above. If they only have one of the places, it answers for that one.
-[Issue 26](https://github.com/usegis/precinct-lookup/issues/26) has a proposed format.
+Two towns can share a zipcode and each have the same street, with the same house numbers. In 90274, there's a 3717
+Palos Verdes Dr N in Palos Verdes Estates and another in Rolling Hills Estates. Where a county's files list the towns,
+the answer says which is which, and `found.towns` has each one with its precinct, so an app can ask:
+
+```js
+const { text, found } = await lookup('3717 Palos Verdes Dr N 90274', source)
+// text: 'This address may be in 5050012D (Palos Verdes Estates) or 5730001A (Rolling Hills Estates): Los Angeles County'
+// found.towns: [{ town: 'Palos Verdes Estates', number: '5050012D' }, { town: 'Rolling Hills Estates', number: '5730001A' }]
+```
+
+With the town typed, as `3717 Palos Verdes Dr N, Rolling Hills Estates 90274`, it answers from that one. `suggest`,
+below, lists the address once for each town. The published California files don't list towns yet: they give both
+precincts, as for a split address.
 
 ### Suggest streets
 
