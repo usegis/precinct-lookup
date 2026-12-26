@@ -57,9 +57,21 @@ your area, host them anywhere, and pass their address to `remoteSource()`.
   with the county's key. An address the county lists in two precincts has a range of its own with both,
   `[2395, 2395, "4431613", "4431631"]`, and the lookup names both. Run each street name through the package's `normalizeStreet()`, so it
   matches what people type.
-- One address in two towns that share a zipcode isn't supported yet: the files have no way to say which town a range is
-  for. List that house number once, with both precincts, and the lookup names both. Census ranges can miss these, so
-  look for the same address far apart in the county's own address points or road centerlines.
+- Where two towns in a zipcode have the same address in different precincts, that street's ranges go inside each town's
+  name, written as people should read it. Every other street keeps its plain list:
+
+  ```json
+  {
+    "PALOS VERDES DR N": {
+      "Palos Verdes Estates": [[2901, 3721, "195050012D"]],
+      "Rolling Hills Estates": [[2721, 3799, "195730001A"]]
+    }
+  }
+  ```
+
+  Name the town each address is in, which may not be the post office's name for it. Version 0.6.2 and earlier can't
+  read this shape, so update the package before publishing files that use it. Census ranges can miss these streets: look
+  for the same address far apart in the county's own address points or road centerlines.
 - `<county>/shapes/<zip>.json` and `<county>/shapes/index.json`, if you want a map; the lookup
   answers without them.
 

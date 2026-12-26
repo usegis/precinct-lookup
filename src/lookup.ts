@@ -3,7 +3,9 @@ import type { Feature, FeatureCollection, Polygon } from 'geojson'
 
 // An address the county lists in two precincts has a range of its own, with the other precinct last.
 export type Range = [low: number, high: number, precinct: string, other?: string]
-export type Streets = Record<string, Range[]>
+// Where two towns in a zipcode have the same address, a street's ranges are inside each town's name.
+export type Towns = Record<string, Range[]>
+export type Streets = Record<string, Range[] | Towns>
 export type Index = Record<string, { name: string, zipcodes: string[], aliases?: Record<string, string> }>
 export type Shapes = FeatureCollection<Polygon>
 export interface Source {
@@ -12,7 +14,14 @@ export interface Source {
   mapIndex: (county: string) => Promise<Record<string, string>>
   maps: (county: string, zip: string) => Promise<Shapes>
 }
-export interface Found { county: string, number: string, zip: string, other?: string }
+export interface Found {
+  county: string
+  number: string
+  zip: string
+  other?: string
+  // An address in more than one town: each one, with its precinct.
+  towns?: { town: string, number: string }[]
+}
 export interface Answer { text: string, found?: Found }
 export interface Address { number: number, fallback?: number, street: string, zip: string | null }
 
@@ -96,9 +105,11 @@ function splitAddress (text: string) {
   if (zipMatch) rest = rest.slice(0, zipMatch.index).trim()
   rest = rest.replace(/[\s,]+(CA|CALIFORNIA)$/, '').trim()
   // A place name first, as Google Maps copies it ("Modoc Medical Center, 1111 N Nagle St"), is skipped.
-  const part = rest.split(',').map((piece) => piece.trim()).find((piece) => /^\d/.test(piece)) ?? ''
+  const pieces = rest.split(',').map((piece) => piece.trim())
+  const at = pieces.findIndex((piece) => /^\d/.test(piece))
+  const part = pieces[at] ?? ''
   const match = part.match(/^((\d+)(?:-(\d+))?\S*(?:\s+(?:1\/2|½))?)\s+(.+)$/)
-  return match && { typed: match[1], first: match[2], after: match[3], street: match[4], zip: zipMatch && zipMatch[1] }
+  return match && { typed: match[1], first: match[2], after: match[3], street: match[4], places: pieces.slice(at + 1), zip: zipMatch && zipMatch[1] }
 }
 
 export function parseAddress (text: string): Address | null {
@@ -167,14 +178,24 @@ function rangeAt (ranges: Range[], number: number): Range | undefined {
   return ranges.find(([low, high]) => low % 2 === number % 2 && low <= number && number <= high)
 }
 
-interface CountyStreets { county: string, streets: Streets }
+// The range with a house number, or one for each town that has it, unless a town's whole name is typed.
+function rangesAt (ranges: Range[] | Towns, number: number, places: string[]): { range: Range, town?: string }[] {
+  if (Array.isArray(ranges)) return [rangeAt(ranges, number)].flatMap((range) => range ? [{ range }] : [])
+  const found = Object.entries(ranges).flatMap(([town, inside]) => [rangeAt(inside, number)].flatMap((range) => range ? [{ range, town }] : []))
+  const named = found.filter(({ town }) => places.includes(town.toUpperCase()))
+  return named.length ? named : found
+}
 
-function rangesWith (files: CountyStreets[], { number, street }: Address): { county: string, range: Range }[] {
+interface CountyStreets { county: string, streets: Streets }
+interface Match { county: string, name: string, range: Range, town?: string }
+
+function rangesWith (files: CountyStreets[], { number, street }: Address, places: string[]): Match[] {
   // The street as typed beats a neighboring county's near match, and a street without the number gives way: 11TH AVE to S 11TH AVE, JACKSON to JACKSON ST.
   for (const match of [sameStreet, matchingStreets, withDirection, withType, sameHighway]) {
     const found = files.flatMap(({ county, streets }) => match(Object.keys(streets), street).flatMap((name) => {
-      const range = rangeAt(streets[name], number)
-      return range ? [{ county, range }] : []
+      // The town can follow with no comma: "220 Highland Ave Middletown Township".
+      const after = street.startsWith(`${name} `) ? [street.slice(name.length + 1)] : []
+      return rangesAt(streets[name], number, [...places, ...after]).map((found) => ({ county, name, ...found }))
     }))
     if (found.length) return found
   }
@@ -196,18 +217,25 @@ export async function lookup (text: string, source: Source): Promise<Answer> {
   if (!address.zip) return { text: 'Please include the zip code.' }
   const { counties, zip, files } = await filesFor(address.zip, source)
   if (!files.length) return { text: 'Invalid address' }
-  const at = (number: number, street = address.street) => new Map(rangesWith(files, { ...address, number, street }).map((found) => [found.range[2], found]))
+  const places = splitAddress(text)!.places
+  const at = (number: number, street = address.street) => new Map(rangesWith(files, { ...address, number, street }, places).map((found) => [found.range[2], found]))
   let found = at(address.number)
   if (!found.size && address.fallback !== undefined) found = at(address.fallback)
   const street = withoutUnit(address.street)
   if (!found.size && street) found = at(address.number, street)
-  if (found.size > 1) return { text: "There's more than one match. Please add St, Ave, etc." }
-  const [first] = found.values()
+  const [first, ...rest] = found.values()
   if (!first) return { text: "Sorry, that address isn't in the street ranges." }
   const { county, range } = first
+  if (rest.some(({ town, name, county: other }) => !town || name !== first.name || other !== county)) return { text: "There's more than one match. Please add St, Ave, etc." }
   // Each precinct number starts with its county's code, two digits or three: 41 in 4144007, 031 in 0318110.
   const code = county.replace(/^[a-z]+-/, '')
-  const [number, other] = range.slice(2).map((precinct) => String(precinct).slice(code.length).replace(/^0+/, ''))
+  const plain = (precinct?: string | number) => String(precinct).slice(code.length).replace(/^0+/, '')
+  if (rest.length) {
+    const towns = [first, ...rest].map(({ range, town }) => ({ town: town!, number: plain(range[2]) }))
+    const text = towns.map(({ town, number }) => `${number} (${town})`).join(' or ')
+    return { text: `This address may be in ${text}: ${counties[county].name}`, found: { county, number: towns[0].number, zip, other: towns[1].number, towns } }
+  }
+  const [number, other] = range.slice(2).map(plain)
   if (other) return { text: `This address may be in ${number} or ${other}: ${counties[county].name}`, found: { county, number, zip, other } }
   return { text: `${number}: ${counties[county].name}`, found: { county, number, zip } }
 }
@@ -232,7 +260,12 @@ function fit (name: string, typed: string): number | undefined {
   return at === 1 && /^(?:[NSEW]|NO|SO)$/.test(words[0]) ? 1 : Math.min(at * 2, 2)
 }
 
-// Whole addresses for a house number, the start of a street and a zipcode: 322 Oak 94025 could be 322 Oak Ct 94025.
+// The towns to choose between, when an address is in more than one precinct across them.
+function townsApart (found: { range: Range, town?: string }[]): string[] {
+  return new Set(found.map(({ range }) => range[2])).size > 1 ? found.map(({ town }) => town!) : []
+}
+
+// Whole addresses for a house number, the start of a street and a zipcode: 322 Oak 94025 could be 322 Oak Ct 94025, listed once for each town that has it.
 export async function suggest (text: string, source: Source): Promise<string[]> {
   const parts = splitAddress(text)
   if (!parts?.zip) return []
@@ -240,17 +273,18 @@ export async function suggest (text: string, source: Source): Promise<string[]> 
   const { number, fallback } = houseNumbers(parts.first, parts.after)
   const { files } = await filesFor(parts.zip, source)
   const tries: [number | undefined, string | undefined][] = [[number, typed], [fallback, typed], [number, withoutUnit(typed)]]
-  const ranks = new Map<string, { name: string, rank: number }>()
+  const ranks = new Map<string, { name: string, rank: number, towns: string[] }>()
   for (const [at, street] of tries) {
     if (at === undefined || street === undefined || ranks.size) continue
-    for (const name of files.flatMap(({ streets }) => Object.keys(streets).filter((street) => rangeAt(streets[street], at)))) {
+    const matches = files.flatMap(({ streets }) => Object.keys(streets).map((name) => ({ name, found: rangesAt(streets[name], at, parts.places) })))
+    for (const { name, found } of matches.filter(({ found }) => found.length)) {
       const [rank, key] = [fit(name, street), oneSpelling(name)]
-      if (rank !== undefined && (!ranks.has(key) || name === key)) ranks.set(key, { name, rank })
+      if (rank !== undefined && (!ranks.has(key) || name === key)) ranks.set(key, { name, rank, towns: townsApart(found) })
     }
   }
   const streets = [...ranks.values()].sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, 'en', { numeric: true }))
-  if (streets.length === 1 && oneSpelling(streets[0].name) === oneSpelling(normalizeStreet(typed))) return []
-  return streets.map(({ name }) => `${parts.typed} ${readable(name)} ${parts.zip}`)
+  if (streets.length === 1 && !streets[0].towns.length && oneSpelling(streets[0].name) === oneSpelling(normalizeStreet(typed))) return []
+  return streets.flatMap(({ name, towns }) => (towns.length ? towns.map((town) => `, ${town}`) : ['']).map((town) => `${parts.typed} ${readable(name)}${town} ${parts.zip}`))
 }
 
 // A link to a precinct: 41-44007, 42-10-0512, or another state's county with its state first, as nv-031-8110.
