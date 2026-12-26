@@ -68,8 +68,8 @@ const { text, found } = await lookup('3717 Palos Verdes Dr N 90274', source)
 ```
 
 With the town typed, as `3717 Palos Verdes Dr N, Rolling Hills Estates 90274`, it answers from that one. `suggest`,
-below, lists the address once for each town. The published California files don't list towns yet: they give both
-precincts, as for a split address.
+below, lists the address once for each town. The published California files list towns for this street and for
+Cedar Rd in 96091.
 
 ### Suggest streets
 
