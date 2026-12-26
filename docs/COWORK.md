@@ -9,6 +9,7 @@ Git history still holds `counties/`, `public/` and the page's code.
 
 ## Where things stand (2026-12-21)
 
+- 0.7.0: two towns with the same address, with ranges inside each town's name, `found.towns`, and a suggestion for each.
 - 0.6.0 (2026-12-21): two- or three-digit county keys, `statesSource()` for more than one state (`nv-031`), and
   `parseLink()`. 0.5.0 (2026-12-19): `suggest()`, half numbers (1206 1/2), streets typed without their St or Ave, and
   names ending in CA. 0.4.1: a street as typed beats a near match in the next county. 0.4.0: both precincts of a split
