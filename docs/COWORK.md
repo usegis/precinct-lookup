@@ -27,6 +27,9 @@ Git history still holds `counties/`, `public/` and the page's code.
   every commit that touches `src/` or `bin/`.
 - Woodie publishes, or says yes first. A 404 from `npm publish` means the Mac isn't signed in: `npm login` as
   `johnwoodell`. Keep code comments to one line.
+- With the next change here, move the specs from `spec/javascript/` up into `spec/`, as street-ranges has them
+  (Woodie, 2026-12-26). Only a repo with Ruby specs too needs the extra folder. Update the paths in `vitest.config.js`,
+  `tsconfig.json` and the specs' own imports.
 
 ## Matching
 
