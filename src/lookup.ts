@@ -174,6 +174,42 @@ function sameHighway (names: string[], typed: string): string[] {
   })
 }
 
+const SHORT_WORDS: Record<string, string> = { CREEK: 'CRK', HEIGHTS: 'HTS', MOUNTAIN: 'MTN', RANCH: 'RNCH', SERVICE: 'SVC' }
+
+// The same letters however they're spaced or shortened: Stone Wall Rd for Stonewall Rd, Oak Heights Dr for Oak Hts Dr.
+function sameLetters (names: string[], typed: string): string[] {
+  const letters = (name: string) => name.split(' ').map((word) => SHORT_WORDS[word] ?? word).join('').replace(/[^A-Z0-9]/g, '')
+  return names.filter((name) => letters(name) === letters(typed))
+}
+
+// A county road by its letter and number: County B-7 Rd, Co Rd B7, Co Hwy B-7.
+function sameCountyRoad (names: string[], typed: string): string[] {
+  const road = (name: string) => name.match(/^(?:COUNTY|CO) (?:.* )?([A-Z])-?(\d+)\b/)?.slice(1).join('')
+  return road(typed) ? names.filter((name) => road(name) === road(typed)) : []
+}
+
+function edits (a: string, b: string): number {
+  let row = Array.from({ length: b.length + 1 }, (_, i) => i)
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i]
+    for (let j = 1; j <= b.length; j++) next.push(Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)))
+    row = next
+  }
+  return row[b.length]
+}
+
+// A name one letter off, or two in a long name, with the same first letter and type: Woodlend Ave for Woodland Ave. Only suggested, as it can be another street.
+function nearSpelling (names: string[], typed: string): string[] {
+  const parts = (name: string) => { const at = name.lastIndexOf(' '); return TYPES.test(name.slice(at + 1)) ? [name.slice(0, at), name.slice(at + 1)] : [name, ''] }
+  const [base, type] = parts(typed)
+  const most = base.length > 8 ? 2 : base.length > 4 ? 1 : 0
+  if (!most || /\d|^CO /.test(base)) return [] // CO RD P and CO RD PP are two roads
+  return names.filter((name) => {
+    const [other, otherType] = parts(name)
+    return otherType === type && other[0] === base[0] && !/\d/.test(other) && edits(base, other) <= most
+  })
+}
+
 function rangeAt (ranges: Range[], number: number): Range | undefined {
   return ranges.find(([low, high]) => low % 2 === number % 2 && low <= number && number <= high)
 }
@@ -189,15 +225,20 @@ function rangesAt (ranges: Range[] | Towns, number: number, places: string[]): {
 interface CountyStreets { county: string, streets: Streets }
 interface Match { county: string, name: string, range: Range, town?: string }
 
-function rangesWith (files: CountyStreets[], { number, street }: Address, places: string[]): Match[] {
-  // The street as typed beats a neighboring county's near match, and a street without the number gives way: 11TH AVE to S 11TH AVE, JACKSON to JACKSON ST.
-  for (const match of [sameStreet, matchingStreets, withDirection, withType, sameHighway]) {
+type Matcher = (names: string[], typed: string) => string[]
+// The street as typed beats a neighboring county's near match, and a street without the number gives way: 11TH AVE to S 11TH AVE, JACKSON to JACKSON ST.
+const MATCHERS: Matcher[] = [sameStreet, matchingStreets, withDirection, withType, sameHighway]
+// Another spelling counts only when nothing above matches, and only one street fits.
+const SPELLINGS: Matcher[] = [sameCountyRoad, sameLetters]
+
+function rangesWith (files: CountyStreets[], { number, street }: Address, places: string[], matchers = MATCHERS): Match[] {
+  for (const match of matchers) {
     const found = files.flatMap(({ county, streets }) => match(Object.keys(streets), street).flatMap((name) => {
       // The town can follow with no comma: "220 Highland Ave Middletown Township".
       const after = street.startsWith(`${name} `) ? [street.slice(name.length + 1)] : []
       return rangesAt(streets[name], number, [...places, ...after]).map((found) => ({ county, name, ...found }))
     }))
-    if (found.length) return found
+    if (found.length) return matchers === SPELLINGS && new Set(found.map(({ name }) => name)).size > 1 ? [] : found
   }
   return []
 }
@@ -211,6 +252,11 @@ async function filesFor (typed: string, source: Source) {
   return { counties, zip, files: await Promise.all(listed.map(async (county) => ({ county, streets: await source.file(county, zip) }))) }
 }
 
+async function otherZipcodes (files: CountyStreets[], counties: Index, zip: string, source: Source): Promise<CountyStreets[]> {
+  return Promise.all(files.flatMap(({ county }) => counties[county].zipcodes.filter((other) => other !== zip)
+    .map(async (other) => ({ county, streets: await source.file(county, other) }))))
+}
+
 export async function lookup (text: string, source: Source): Promise<Answer> {
   const address = parseAddress(text)
   if (!address) return { text: 'Please enter a street address, starting with the house number.' }
@@ -218,11 +264,14 @@ export async function lookup (text: string, source: Source): Promise<Answer> {
   const { counties, zip, files } = await filesFor(address.zip, source)
   if (!files.length) return { text: 'Invalid address' }
   const places = splitAddress(text)!.places
-  const at = (number: number, street = address.street) => new Map(rangesWith(files, { ...address, number, street }, places).map((found) => [found.range[2], found]))
+  const at = (number: number, street = address.street, matchers = MATCHERS, from = files) => new Map(rangesWith(from, { ...address, number, street }, places, matchers).map((found) => [found.range[2], found]))
   let found = at(address.number)
   if (!found.size && address.fallback !== undefined) found = at(address.fallback)
   const street = withoutUnit(address.street)
   if (!found.size && street) found = at(address.number, street)
+  if (!found.size) found = at(address.number, address.street, SPELLINGS)
+  // Six-digit rural numbers are map coordinates, so the same road in a neighboring zipcode is the same place.
+  if (!found.size && address.number >= 100000) found = at(address.number, address.street, [sameStreet], await otherZipcodes(files, counties, zip, source))
   const [first, ...rest] = found.values()
   if (!first) return { text: "Sorry, that address isn't in the street ranges." }
   const { county, range } = first
@@ -280,6 +329,14 @@ export async function suggest (text: string, source: Source): Promise<string[]> 
     for (const { name, found } of matches.filter(({ found }) => found.length)) {
       const [rank, key] = [fit(name, street), oneSpelling(name)]
       if (rank !== undefined && (!ranks.has(key) || name === key)) ranks.set(key, { name, rank, towns: townsApart(found) })
+    }
+  }
+  if (!ranks.size) {
+    for (const { streets } of files) {
+      for (const name of nearSpelling(Object.keys(streets), normalizeStreet(typed))) {
+        const found = rangesAt(streets[name], number, parts.places)
+        if (found.length) ranks.set(oneSpelling(name), { name, rank: 2, towns: townsApart(found) })
+      }
     }
   }
   const streets = [...ranks.values()].sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name, 'en', { numeric: true }))

@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { justBeforeEach } from 'penultimate'
-import { findCounty, main, writeIndex } from '../../bin/precinct-lookup.js'
+import { findCounty, main, writeIndex } from '../bin/precinct-lookup.js'
 
 const BASE = 'https://example.test/counties/'
 const INDEX = {

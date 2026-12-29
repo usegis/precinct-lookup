@@ -27,9 +27,6 @@ Git history still holds `counties/`, `public/` and the page's code.
   every commit that touches `src/` or `bin/`.
 - Woodie publishes, or says yes first. A 404 from `npm publish` means the Mac isn't signed in: `npm login` as
   `johnwoodell`. Keep code comments to one line.
-- With the next change here, move the specs from `spec/javascript/` up into `spec/`, as street-ranges has them
-  (Woodie, 2026-12-26). Only a repo with Ruby specs too needs the extra folder. Update the paths in `vitest.config.js`,
-  `tsconfig.json` and the specs' own imports.
 
 ## Matching
 
@@ -39,13 +36,17 @@ Git history still holds `counties/`, `public/` and the page's code.
 - `716-498`, `651-25` and `73-580` are one house number, then the first number is tried; any other hyphenated number,
   like `1-49` or `1234-1236`, is its first number. County abbreviations such as `WY` and `TERR` read as `WAY` and
   `TER`, the same as the build.
+- Only when nothing else matches: other spacing or a short word (Stone Wall Rd, Stonewall Rd), a county road by its letter
+  and number (County B-7 Rd, Co Rd B7), then, for house numbers of six digits, the same road in the county's other zipcodes.
+  Those numbers are map coordinates, so it's the same place; a short number can be another town.
+- A name a letter or two off is only suggested, never answered, since it can be another street.
 - Unit numbers are ignored, and so is a unit letter before the street, as in 514 A McCloud Ave (#17); A St keeps its
   letter.
 - Near a county line, a street as typed beats a near match in the next county (#9).
 - An address in two towns (#26) isn't a split one: a split address is one place in two precincts, and this is two places.
   Its street's ranges are inside each town's name, and `suggest()` offers each. Release the package, then update the
   lookup page, before any published file uses the shape: 0.6.2 throws on it.
-- No zipcode fallback: an address the ranges miss says so, rather than guessing from its zipcode.
+- No other zipcode fallback: an address the ranges miss says so, rather than guessing from its zipcode.
 
 ## The README's Sources section
 

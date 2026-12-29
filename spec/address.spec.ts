@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { justBeforeEach } from 'penultimate'
-import { lookup, normalizeStreet, parseAddress, suggest } from '../../src/lookup.ts'
-import type { Address, Answer, Index, Source, Streets } from '../../src/lookup.ts'
+import { lookup, normalizeStreet, parseAddress, suggest } from '../src/lookup.ts'
+import type { Address, Answer, Index, Source, Streets } from '../src/lookup.ts'
 
 const MENLO_PARK: Streets = {
   'OCONNOR ST': [[1, 233, '4144007'], [2, 498, '4144007'], [235, 483, '4144031'], [485, 499, '4144043']],
@@ -326,6 +326,71 @@ describe('lookup', () => {
     })
   })
 
+  context('when the street is listed with other spacing or a short word', () => {
+    beforeEach(() => { files['41/94025'] = { 'STONEWALL HTS RD': [[2, 98, '4144007']] } })
+
+    context('and one street fits', () => {
+      beforeEach(() => { text = '10 Stone Wall Heights Rd 94025' })
+
+      it('gives its precinct', () => {
+        expect(answer.text).toBe('44007: San Mateo County')
+      })
+    })
+
+    context('and two streets fit', () => {
+      beforeEach(() => {
+        files['41/94025'] = { 'STONEWALL HTS RD': [[2, 98, '4144007']], 'STONE WALLHTS RD': [[2, 98, '4144007']] }
+        text = '10 Stone Wall Heights Rd 94025'
+      })
+
+      it('finds no range', () => {
+        expect(answer.text).toBe("Sorry, that address isn't in the street ranges.")
+      })
+    })
+  })
+
+  context('when a county road is written another way', () => {
+    beforeEach(() => {
+      files['41/94025'] = { 'CO RD B7': [[2, 98, '4144007']], 'CO RD B70': [[2, 98, '4144009']] }
+      text = '10 County B-7 Rd 94025'
+    })
+
+    it('matches its letter and number', () => {
+      expect(answer.text).toBe('44007: San Mateo County')
+    })
+  })
+
+  context('when the street is spelled one letter off', () => {
+    beforeEach(() => { text = '301 Woodlend Ave 94025' })
+
+    it('finds no range, as it may be another street', () => {
+      expect(answer.text).toBe("Sorry, that address isn't in the street ranges.")
+    })
+  })
+
+  context('when the road is listed in another of the county zipcodes', () => {
+    beforeEach(() => {
+      files['41/94025'] = {}
+      files['41/94015'] = { 'RURAL RD': [[10, 98, '4156060'], [716400, 716598, '4156060']] }
+    })
+
+    context('and the number is a rural one', () => {
+      beforeEach(() => { text = '716-498 Rural Rd 94025' })
+
+      it('gives its precinct', () => {
+        expect(answer.text).toBe('56060: San Mateo County')
+      })
+    })
+
+    context('and the number is a short one', () => {
+      beforeEach(() => { text = '20 Rural Rd 94025' })
+
+      it('finds no range, as it may be another town', () => {
+        expect(answer.text).toBe("Sorry, that address isn't in the street ranges.")
+      })
+    })
+  })
+
   context('when the county lists the address in two precincts', () => {
     beforeEach(() => {
       files['43/95116'] = { 'BAMBI LN': [[2301, 2499, '430007904'], [2501, 2501, '430007904', '430007905'], [2503, 2699, '430007904']] }
@@ -637,13 +702,19 @@ describe('suggest', () => {
     ['only the other spelling has the number', '151 Jackson 94025', ['151 So Jackson St 94025']],
     ['a whole street that is also part of another', '51 Jackson St 94025', ['51 Jackson St 94025', '51 S Jackson St 94025']],
     ['a hyphenated number', '322-326 Oak C 94025', ['322-326 Oak Ct 94025']],
-    ['a unit letter before the street', '322 A Oak C 94025', ['322 Oak Ct 94025']]
+    ['a unit letter before the street', '322 A Oak C 94025', ['322 Oak Ct 94025']],
+    ['a name one letter off', '322 Woodlend Ave 94025', ['322 Woodland Ave 94025']],
+    ['a long name two letters off', '322 Menla Oakes Dr 94025', ['322 Menlo Oaks Dr 94025']]
   ])('reads %s', async (_, text, addresses) => {
     expect(await suggested(text)).toEqual(addresses)
   })
 
   it.each([
     ['the street is complete', '322 Oak Ct 94025'],
+    ['a short name is one letter off', '322 Oat Ct 94025'],
+    ['a name with a number is one off', '322 21st St 94025'],
+    ['a name one letter off has another type', '322 Woodlend Ln 94025'],
+    ['a name one letter off has no such number', '901 Woodlend Ave 94025'],
     ['no street has the house number', '5000 Oak 94025'],
     ['no street fits', '322 Nowhere 94025'],
     ['a street named with a letter lacks the number', '322 A St 94025'],
