@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { justBeforeEach } from 'penultimate'
-import { lookup, suggest } from '../../src/lookup.ts'
-import type { Answer, Index, Source, Streets } from '../../src/lookup.ts'
+import { lookup, suggest } from '../src/lookup.ts'
+import type { Answer, Index, Source, Streets } from '../src/lookup.ts'
 
 const PALOS_VERDES: Streets = {
   'PALOS VERDES DR N': {

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { justBeforeEach } from 'penultimate'
-import { DATA, lookup, lookupLink, outline, parseLink, remoteSource, statesSource } from '../../src/lookup.ts'
-import type { Answer, Found, Index, Source, Streets } from '../../src/lookup.ts'
+import { DATA, lookup, lookupLink, outline, parseLink, remoteSource, statesSource } from '../src/lookup.ts'
+import type { Answer, Found, Index, Source, Streets } from '../src/lookup.ts'
 
 const SHAPE = { type: 'Feature', id: '44007', properties: {}, geometry: { type: 'Polygon', coordinates: [] } }
 const FILES: Record<string, unknown> = {
