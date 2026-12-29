@@ -7,8 +7,10 @@ Since 2026-12-21 (ca-lookup#50) this repo is the package only. The lookup page m
 (lookup.usegis.org), the data to usegis/data (a zip per county in each release), and the old Pages site here is off.
 Git history still holds `counties/`, `public/` and the page's code.
 
-## Where things stand (2026-12-21)
+## Where things stand (2026-12-29)
 
+- 0.8.0 (2026-12-29): more ways of writing a road, only when nothing else matches: other spacing, county road numbers, and
+  another zipcode for six-digit rural numbers. A name a letter or two off is suggested.
 - 0.7.0: two towns with the same address, with ranges inside each town's name, `found.towns`, and a suggestion for each.
 - 0.6.0 (2026-12-21): two- or three-digit county keys, `statesSource()` for more than one state (`nv-031`), and
   `parseLink()`. 0.5.0 (2026-12-19): `suggest()`, half numbers (1206 1/2), streets typed without their St or Ave, and
