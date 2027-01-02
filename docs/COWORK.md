@@ -9,6 +9,8 @@ Git history still holds `counties/`, `public/` and the page's code.
 
 ## Where things stand (2026-12-29)
 
+- 0.8.1 (2027-01-02): the same code as 0.8.0, and the first release from GitHub. npm drops a new trusted publisher that
+  hasn't published within two days, and keeps it after that.
 - 0.8.0 (2026-12-29): more ways of writing a road, only when nothing else matches: other spacing, county road numbers, and
   another zipcode for six-digit rural numbers. A name a letter or two off is suggested.
 - 0.7.0: two towns with the same address, with ranges inside each town's name, `found.towns`, and a suggestion for each.
